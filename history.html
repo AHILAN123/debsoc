@@ -67,13 +67,19 @@
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
 <body class="history-page">
-  <div class="history-masthead">
+  <header class="history-masthead">
     <div class="history-masthead-inner">
-      <p class="history-kicker">The DebSoc archive</p>
-      <h1>History<br><span>in session.</span></h1>
-      <p class="history-intro">A living record of the debates, delegations, people and moments that shaped our society.</p>
+      <div>
+        <h1>History</h1>
+        <p class="history-intro">Every debate, MUN and session we have on record, newest first. Tap a photo to see it full size, or a name to see their profile.</p>
+      </div>
+      <ul class="history-stats" id="history-stats" aria-label="Archive totals">
+        <li><b data-stat="events">–</b> events</li>
+        <li><b data-stat="awards">–</b> awards</li>
+        <li><a href="timeline.html">Full timeline since 2013</a></li>
+      </ul>
     </div>
-  </div>
+  </header>
 
   <main id="feed" class="history-feed" aria-live="polite">
     <div class="history-state">Loading the archive…</div>
@@ -161,16 +167,28 @@
         </div>`;
     };
 
-    const renderAwards = (awards) => {
-      if (!awards.length) return "";
+    const countLabel = (count) => `${count} ${count === 1 ? "award" : "awards"}`;
+
+    // Profile photo, or the person's initial when there is none (or it fails to load).
+    const renderAvatar = (user, name) => {
+      const initial = escapeHTML([...name][0] || "?");
+      const src = typeof user.profileImage === "string" && /^https:\/\//.test(user.profileImage) ? user.profileImage : "";
+      // Cloudinary serves a small square instead of the full upload.
+      const small = src.startsWith("https://res.cloudinary.com/") ? src.replace("/image/upload/", "/image/upload/c_fill,w_72,h_72,q_auto,f_auto/") : src;
+      return `<span class="award-avatar" aria-hidden="true">${initial}${small
+        ? `<img src="${escapeHTML(small)}" alt="" width="36" height="36" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
+    };
+
+    const renderAwards = (awards, awardCount) => {
+      if (!awards.length) return awardCount ? `<p class="award-pill">${escapeHTML(countLabel(awardCount))}</p>` : "";
       return `
         <section class="event-awards" aria-label="Awards">
-          <p class="section-label">Recognitions <span>${String(awards.length).padStart(2, "0")}</span></p>
+          <p class="section-label">Recognitions <span class="award-pill">${escapeHTML(countLabel(awardCount || awards.length))}</span></p>
           <div class="award-list">
             ${awards.map((award) => {
               const user = award.user || {};
               const name = user.displayName || "Verified Awardee";
-              const content = `<span class="award-mark" aria-hidden="true">✳</span>
+              const content = `${renderAvatar(user, name)}
                 <span><b>${escapeHTML(award.position || "Recognition")}</b><small>${escapeHTML(name)}</small></span>`;
               return user.username
                 ? `<a class="award-item" href="profile.html?u=${encodeURIComponent(user.username)}">${content}</a>`
@@ -205,8 +223,7 @@
             </div>
             <div class="entry-copy">
               ${description ? `<p class="entry-description">${escapeHTML(description)}</p>` : ""}
-              ${awardCount ? `<p class="award-count"><b>${escapeHTML(awardCount)}</b> ${awardCount === 1 ? "award" : "awards"} recorded</p>` : ""}
-              ${renderAwards(awards)}
+              ${renderAwards(awards, awardCount)}
             </div>
           </div>
         </article>`;
@@ -218,6 +235,13 @@
         feed.innerHTML = `<div class="history-state">Nothing in the archive yet.<small>Check back after the next session.</small></div>`;
         return;
       }
+      const totals = {
+        events: events.length,
+        awards: events.reduce((sum, event) => sum + (event.awardCount || (event.achievements || []).length), 0)
+      };
+      Object.entries(totals).forEach(([key, value]) => {
+        document.querySelector(`[data-stat="${key}"]`).textContent = value;
+      });
       const sorted = [...events].sort((a, b) => new Date(b.eventDate) - new Date(a.eventDate));
       feed.innerHTML = sorted.map(renderEvent).join("");
     };
