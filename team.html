@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
 <script src="assets/js/session.js"></script>
   <meta charset="UTF-8">
@@ -18,10 +18,10 @@
   <meta name="twitter:title" content="Team &amp; Office Bearers | DebSoc IIEST Shibpur">
   <meta name="twitter:description" content="Meet the office bearers and members of the Debating Club of IIEST Shibpur (DebSoc IIEST), listed by batch, with the General Secretary and Treasurer.">
   <meta name="twitter:image" content="https://debsociiests.in/assets/images/brand/debsoc-logo.jpg">
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <link rel="stylesheet" href="assets/css/pages/team.css">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/press-start-2p-v16-latin-regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-v24-latin-variable.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/placard.css">
+  <link rel="stylesheet" href="assets/css/pages/team.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,137 +50,276 @@
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
 
-<body>
+<body class="team-body">
 <div class="team-page">
   <main class="team-stage" aria-label="DebSoc Team">
-    <div class="stage-grain" aria-hidden="true"></div>
     <header class="team-head">
-      <img class="team-logo" src="assets/images/brand/debsoc-logo-pixel.webp" alt="DebSoc crest" width="320" height="320">
+      <img class="team-logo" src="assets/images/brand/debsoc-logo-pixel.webp" alt="DebSoc crest" width="352" height="352">
       <div>
         <h1 class="team-title">The Team</h1>
+        <p class="team-sub">Batches 2027 to 2029/30</p>
       </div>
     </header>
-    <!-- Central Clock Tower Landmark -->
-    <figure class="central-print" id="centralPrint" aria-label="IIEST Shibpur clock tower" data-title="IIEST Shibpur Clock Tower" data-subtitle="Historic Campus Landmark">
-      <img id="clockImage" src="assets/images/site/clock-tower.webp" alt="IIEST Shibpur clock tower" width="1080" height="1350" onerror="this.onerror=null; this.src='https://placehold.co/600x800/111/eee?text=IIEST+Clock+Tower';">
-    </figure>
 
-    <!-- Portrait Pool Container -->
-    <section class="portrait-pool" id="portraitPool" aria-label="DebSoc Team Members">
-      <!-- 2027 Executive Batch -->
-      <figure class="pool-item" data-batch="2027" data-order="1">
-        <div class="pool-photo"><img src="assets/images/team/anurag-rajeshkumar-singh.webp" alt="Anurag Rajeshkumar Singh" onerror="this.src='https://placehold.co/300x400/222/fff?text=Anurag'"></div>
-        <figcaption class="pool-label">Anurag R. Singh</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2027" data-order="2">
-        <div class="pool-photo"><img src="assets/images/team/ankita-singh.webp" alt="Ankita Singh" onerror="this.src='https://placehold.co/300x400/222/fff?text=Ankita'"></div>
-        <figcaption class="pool-label">Ankita Singh</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2027" data-order="3">
-        <div class="pool-photo"><img src="assets/images/team/pranjal-diwakar.webp" alt="Pranjal Diwakar" onerror="this.src='https://placehold.co/300x400/222/fff?text=Pranjal'"></div>
-        <figcaption class="pool-label">Pranjal Diwakar</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2027" data-order="4">
-        <div class="pool-photo"><img src="assets/images/team/arun-kumar.webp" alt="Arun Kumar" onerror="this.src='https://placehold.co/300x400/222/fff?text=Arun'"></div>
-        <figcaption class="pool-label">Arun Kumar</figcaption>
-      </figure>
-      
+    <!-- Photos with the name or batch still visible on the image at card size. The files are kept as they
+         are; these members need a clean re-export:
+         Anik Chakraborty, Pranjal Diwakar, Shrutika Tiwari, Md. Nabeel Nishat, Kahini Thakur,
+         Srijani Singha, Sampriti Karmakar, Ashutosh Tripathi.
+         Most other photos have a printed strip along the bottom, which the card crops out (it still
+         shows in the full-size view). -->
 
-      <!-- 2028 Batch -->
-      <figure class="pool-item" data-batch="2028" data-order="1">
-        <div class="pool-photo"><img src="assets/images/team/karan-mandal.webp" alt="Karan Mandal" onerror="this.src='https://placehold.co/300x400/222/fff?text=Karan'"></div>
-        <figcaption class="pool-label">Karan Mandal<span>General Secretary</span></figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2028" data-order="2">
-        <div class="pool-photo"><img src="assets/images/team/ahana-pal.webp" alt="Ahana Pal" onerror="this.src='https://placehold.co/300x400/222/fff?text=Ahana'"></div>
-        <figcaption class="pool-label">Ahana Pal</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2028" data-order="3">
-        <div class="pool-photo"><img src="assets/images/team/anik-chakraborty.webp" alt="Anik Chakraborty" onerror="this.src='https://placehold.co/300x400/222/fff?text=Anik'"></div>
-        <figcaption class="pool-label">Anik Chakraborty<span>Treasurer</span></figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2028" data-order="4">
-        <div class="pool-photo"><img src="assets/images/team/rajeswar-nag.webp" alt="Rajeswar Nag" onerror="this.src='https://placehold.co/300x400/222/fff?text=Rajeswar'"></div>
-        <figcaption class="pool-label">Rajeswar Nag</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2028" data-order="5">
-        <div class="pool-photo"><img src="assets/images/team/shrutika-tiwari.webp" alt="Shrutika Tiwari" onerror="this.src='https://placehold.co/300x400/222/fff?text=Shrutika'"></div>
-        <figcaption class="pool-label">Shrutika Tiwari</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2028" data-order="6">
-        <div class="pool-photo"><img src="assets/images/team/sakshi-singh.webp" alt="Sakshi Singh" onerror="this.src='https://placehold.co/300x400/222/fff?text=Sakshi'"></div>
-        <figcaption class="pool-label">Sakshi Singh</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2028" data-order="7">
-        <div class="pool-photo"><img src="assets/images/team/utsab-kumar-bar.webp" alt="Utsab Kumar Bar" onerror="this.src='https://placehold.co/300x400/222/fff?text=Utsab'"></div>
-        <figcaption class="pool-label">Utsab K. Bar</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2028" data-order="8">
-        <div class="pool-photo"><img src="assets/images/team/anubhav-kumar-gupta.webp" alt="Anubhav Kumar Gupta" onerror="this.src='https://placehold.co/300x400/222/fff?text=Anubhav'"></div>
-        <figcaption class="pool-label">Anubhav K. Gupta</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2028" data-order="9">
-        <div class="pool-photo"><img src="assets/images/team/alok-kumar.webp" alt="Alok Kumar" onerror="this.src='https://placehold.co/300x400/222/fff?text=Alok'"></div>
-        <figcaption class="pool-label">Alok Kumar</figcaption>
-      </figure>
+    <section class="batch" aria-labelledby="office-title">
+      <h2 class="batch-title" id="office-title">Office Bearers</h2>
+      <div class="cards">
+        <figure class="card card--office">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Karan Mandal"><img src="assets/images/team/karan-mandal.webp" alt="Karan Mandal" width="1000" height="1332" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Karan'"></button>
+          <figcaption>
+            <span class="card-name">Karan Mandal</span>
+            <span class="card-role">General Secretary</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+        <figure class="card card--office">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Anik Chakraborty"><img src="assets/images/team/anik-chakraborty.webp" alt="Anik Chakraborty" width="1000" height="1200" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Anik'"></button>
+          <figcaption>
+            <span class="card-name">Anik Chakraborty</span>
+            <span class="card-role">Treasurer</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+        <figure class="card card--poster">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View the IIEST Shibpur clock tower poster" data-title="IIEST Shibpur Clock Tower" data-subtitle="Historic Campus Landmark"><img src="assets/images/site/clock-tower.webp" alt="IIEST Shibpur clock tower" width="1080" height="1350" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/600x800/111/eee?text=IIEST+Clock+Tower'"></button>
+        </figure>
+        <aside class="card card--join" aria-labelledby="join-title">
+          <div class="bar"><span>Join.txt</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="join-body">
+            <h3 id="join-title">Want to join the team?</h3>
+            <p>Come to sessions, speak up, stay involved. Active members can become core members next year.</p>
+            <a class="join-btn" href="register.html">Register</a>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-      <!-- 2029 Batch -->
-      <figure class="pool-item" data-batch="2029" data-order="1">
-        <div class="pool-photo"><img src="assets/images/team/aditya-singh.webp" alt="Aditya Singh" onerror="this.src='https://placehold.co/300x400/222/fff?text=Aditya'"></div>
-        <figcaption class="pool-label">Aditya Singh</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="2">
-        <div class="pool-photo"><img src="assets/images/team/md-nabeel-nishat.webp" alt="Md. Nabeel Nishat" onerror="this.src='https://placehold.co/300x400/222/fff?text=Nabeel'"></div>
-        <figcaption class="pool-label">Md. Nabeel Nishat</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="3">
-        <div class="pool-photo"><img src="assets/images/team/kahini-thakur.webp" alt="Kahini Thakur" onerror="this.src='https://placehold.co/300x400/222/fff?text=Kahini'"></div>
-        <figcaption class="pool-label">Kahini Thakur</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="4">
-        <div class="pool-photo"><img src="assets/images/team/ananya-goswami.webp" alt="Ananya Goswami" onerror="this.src='https://placehold.co/300x400/222/fff?text=Ananya'"></div>
-        <figcaption class="pool-label">Ananya Goswami</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="5">
-        <div class="pool-photo"><img src="assets/images/team/nikhil-dhania.webp" alt="Nikhil Dhania" onerror="this.src='https://placehold.co/300x400/222/fff?text=Nikhil'"></div>
-        <figcaption class="pool-label">Nikhil Dhania</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="6">
-        <div class="pool-photo"><img src="assets/images/team/ahilan-bhattacharya.webp" alt="Ahilan Bhattacharya" onerror="this.src='https://placehold.co/300x400/222/fff?text=Ahilan'"></div>
-        <figcaption class="pool-label">Ahilan Bhattacharya</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="7">
-        <div class="pool-photo"><img src="assets/images/team/sanchayita-poddar.webp" alt="Sanchayita Poddar" onerror="this.src='https://placehold.co/300x400/222/fff?text=Sanchayita'"></div>
-        <figcaption class="pool-label">Sanchayita Poddar</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="8">
-        <div class="pool-photo"><img src="assets/images/team/tushar-agarwal.webp" alt="Tushar Agarwal" onerror="this.src='https://placehold.co/300x400/222/fff?text=Tushar'"></div>
-        <figcaption class="pool-label">Tushar Agarwal</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="9">
-        <div class="pool-photo"><img src="assets/images/team/srijani-singha.webp" alt="Srijani Singha" onerror="this.src='https://placehold.co/300x400/222/fff?text=Srijani'"></div>
-        <figcaption class="pool-label">Srijani Singha</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="10">
-        <div class="pool-photo"><img src="assets/images/team/sampriti-karmakar.webp" alt="Sampriti Karmakar" onerror="this.src='https://placehold.co/300x400/222/fff?text=Sampriti'"></div>
-        <figcaption class="pool-label">Sampriti Karmakar</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="11">
-        <div class="pool-photo"><img src="assets/images/team/ayushi-bhattacharjee.webp" alt="Ayushi Bhattacharjee" onerror="this.src='https://placehold.co/300x400/222/fff?text=Ayushi'"></div>
-        <figcaption class="pool-label">Ayushi Bhattacharjee</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="12">
-        <div class="pool-photo"><img src="assets/images/team/antardipa-das.webp" alt="Antardipa Das" onerror="this.src='https://placehold.co/300x400/222/fff?text=Antardipa'"></div>
-        <figcaption class="pool-label">Antardipa Das</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="13">
-        <div class="pool-photo"><img src="assets/images/team/ashutosh-tripathi.webp" alt="Ashutosh Tripathi" onerror="this.src='https://placehold.co/300x400/222/fff?text=Ashutosh'"></div>
-        <figcaption class="pool-label">Ashutosh Tripathi</figcaption>
-      </figure>
-      <figure class="pool-item" data-batch="2029" data-order="14">
-        <div class="pool-photo"><img src="assets/images/team/utkarsh-mishra.webp" alt="Utkarsh Mishra" onerror="this.src='https://placehold.co/300x400/222/fff?text=Utkarsh'"></div>
-        <figcaption class="pool-label">Utkarsh Mishra</figcaption>
-      </figure>
+    <section class="batch" aria-labelledby="batch-2027">
+      <h2 class="batch-title" id="batch-2027">Batch of 2027</h2>
+      <div class="cards">
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Anurag Rajeshkumar Singh"><img src="assets/images/team/anurag-rajeshkumar-singh.webp" alt="Anurag Rajeshkumar Singh" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Anurag'"></button>
+          <figcaption>
+            <span class="card-name">Anurag R. Singh</span>
+            <span class="card-batch">Batch of 2027</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Ankita Singh"><img src="assets/images/team/ankita-singh.webp" alt="Ankita Singh" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Ankita'"></button>
+          <figcaption>
+            <span class="card-name">Ankita Singh</span>
+            <span class="card-batch">Batch of 2027</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Pranjal Diwakar"><img src="assets/images/team/pranjal-diwakar.webp" alt="Pranjal Diwakar" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Pranjal'"></button>
+          <figcaption>
+            <span class="card-name">Pranjal Diwakar</span>
+            <span class="card-batch">Batch of 2027</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Arun Kumar"><img src="assets/images/team/arun-kumar.webp" alt="Arun Kumar" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Arun'"></button>
+          <figcaption>
+            <span class="card-name">Arun Kumar</span>
+            <span class="card-batch">Batch of 2027</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" aria-labelledby="batch-2028">
+      <h2 class="batch-title" id="batch-2028">Batch of 2028</h2>
+      <div class="cards">
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Ahana Pal"><img src="assets/images/team/ahana-pal.webp" alt="Ahana Pal" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Ahana'"></button>
+          <figcaption>
+            <span class="card-name">Ahana Pal</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Rajeswar Nag"><img src="assets/images/team/rajeswar-nag.webp" alt="Rajeswar Nag" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Rajeswar'"></button>
+          <figcaption>
+            <span class="card-name">Rajeswar Nag</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Shrutika Tiwari"><img src="assets/images/team/shrutika-tiwari.webp" alt="Shrutika Tiwari" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Shrutika'"></button>
+          <figcaption>
+            <span class="card-name">Shrutika Tiwari</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Sakshi Singh"><img src="assets/images/team/sakshi-singh.webp" alt="Sakshi Singh" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Sakshi'"></button>
+          <figcaption>
+            <span class="card-name">Sakshi Singh</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Utsab Kumar Bar"><img src="assets/images/team/utsab-kumar-bar.webp" alt="Utsab Kumar Bar" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Utsab'"></button>
+          <figcaption>
+            <span class="card-name">Utsab K. Bar</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Anubhav Kumar Gupta"><img src="assets/images/team/anubhav-kumar-gupta.webp" alt="Anubhav Kumar Gupta" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Anubhav'"></button>
+          <figcaption>
+            <span class="card-name">Anubhav K. Gupta</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Alok Kumar"><img src="assets/images/team/alok-kumar.webp" alt="Alok Kumar" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Alok'"></button>
+          <figcaption>
+            <span class="card-name">Alok Kumar</span>
+            <span class="card-batch">Batch of 2028</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" aria-labelledby="batch-2029">
+      <h2 class="batch-title" id="batch-2029">Batch of 2029/30</h2>
+      <div class="cards">
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Aditya Singh"><img src="assets/images/team/aditya-singh.webp" alt="Aditya Singh" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Aditya'"></button>
+          <figcaption>
+            <span class="card-name">Aditya Singh</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Md. Nabeel Nishat"><img src="assets/images/team/md-nabeel-nishat.webp" alt="Md. Nabeel Nishat" width="1060" height="1432" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Nabeel'"></button>
+          <figcaption>
+            <span class="card-name">Md. Nabeel Nishat</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Kahini Thakur"><img src="assets/images/team/kahini-thakur.webp" alt="Kahini Thakur" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Kahini'"></button>
+          <figcaption>
+            <span class="card-name">Kahini Thakur</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Ananya Goswami"><img src="assets/images/team/ananya-goswami.webp" alt="Ananya Goswami" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Ananya'"></button>
+          <figcaption>
+            <span class="card-name">Ananya Goswami</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Nikhil Dhania"><img src="assets/images/team/nikhil-dhania.webp" alt="Nikhil Dhania" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Nikhil'"></button>
+          <figcaption>
+            <span class="card-name">Nikhil Dhania</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Ahilan Bhattacharya"><img src="assets/images/team/ahilan-bhattacharya.webp" alt="Ahilan Bhattacharya" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Ahilan'"></button>
+          <figcaption>
+            <span class="card-name">Ahilan Bhattacharya</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Sanchayita Poddar"><img src="assets/images/team/sanchayita-poddar.webp" alt="Sanchayita Poddar" width="1005" height="1350" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Sanchayita'"></button>
+          <figcaption>
+            <span class="card-name">Sanchayita Poddar</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Tushar Agarwal"><img src="assets/images/team/tushar-agarwal.webp" alt="Tushar Agarwal" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Tushar'"></button>
+          <figcaption>
+            <span class="card-name">Tushar Agarwal</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Srijani Singha"><img src="assets/images/team/srijani-singha.webp" alt="Srijani Singha" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Srijani'"></button>
+          <figcaption>
+            <span class="card-name">Srijani Singha</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Sampriti Karmakar"><img src="assets/images/team/sampriti-karmakar.webp" alt="Sampriti Karmakar" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Sampriti'"></button>
+          <figcaption>
+            <span class="card-name">Sampriti Karmakar</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Ayushi Bhattacharjee"><img src="assets/images/team/ayushi-bhattacharjee.webp" alt="Ayushi Bhattacharjee" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Ayushi'"></button>
+          <figcaption>
+            <span class="card-name">Ayushi Bhattacharjee</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Antardipa Das"><img src="assets/images/team/antardipa-das.webp" alt="Antardipa Das" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Antardipa'"></button>
+          <figcaption>
+            <span class="card-name">Antardipa Das</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Ashutosh Tripathi"><img src="assets/images/team/ashutosh-tripathi.webp" alt="Ashutosh Tripathi" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Ashutosh'"></button>
+          <figcaption>
+            <span class="card-name">Ashutosh Tripathi</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <button class="card-open" type="button" aria-label="View photo of Utkarsh Mishra"><img src="assets/images/team/utkarsh-mishra.webp" alt="Utkarsh Mishra" width="1000" height="1332" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x400/222/fff?text=Utkarsh'"></button>
+          <figcaption>
+            <span class="card-name">Utkarsh Mishra</span>
+            <span class="card-batch">Batch of 2029/30</span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
   </main>
 
@@ -201,15 +340,15 @@
         </div>
       </details>
     </div>
-    <p class="pl-handbook"><a href="resources.html">New to debate or MUN? Start with the handbook &rarr;</a></p>
+    <p class="pl-handbook"><a href="resources.html">New to debate or MUN? Start with the handbook</a></p>
   </div>
 </section>
 
-<div class="img-modal" id="imageModal" aria-hidden="true" role="dialog" aria-modal="true">
+<div class="img-modal" id="imageModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="modal-content" id="modalContent">
     <button type="button" class="modal-close" id="modalClose" aria-label="Close Modal">&times;</button>
     <div class="modal-img-wrapper">
-      <img id="modalImg" src="" alt="">
+      <img id="modalImg" alt="" width="1000" height="1332">
     </div>
     <div class="modal-caption" id="modalCaption">
       <div class="modal-title" id="modalTitle"></div>
@@ -219,140 +358,53 @@
 </div>
 
 <script>
-  function arrangeTeamPool() {
-    const pool = document.getElementById('portraitPool');
-    if (!pool || pool.dataset.built) return;
-    pool.dataset.built = '1';
-    const items = Array.from(pool.querySelectorAll('.pool-item'));
-    const batches = ['2027', '2028', '2029'];
-    batches.forEach(batch => {
-      const mine = items
-        .filter(item => item.dataset.batch === batch)
-        .sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
-      if (!mine.length) return;
-      const section = document.createElement('section');
-      section.className = 'batch';
-      const title = document.createElement('h2');
-      title.className = 'batch-title';
-      title.textContent = batch === '2029' ? 'Batch of 2029/30' : 'Batch of ' + batch;
-      const grid = document.createElement('div');
-      grid.className = 'batch-grid';
-      mine.forEach(item => grid.appendChild(item));
-      let cols = Math.min(mine.length, 7);
-      while (cols > 1 && mine.length % cols !== 0) cols--;
-      grid.style.setProperty('--cols', cols);
-      section.append(title, grid);
-      pool.appendChild(section);
-    });
-  }
-
-  function initLightboxModal() {
+  (function () {
     const modal = document.getElementById('imageModal');
     const modalImg = document.getElementById('modalImg');
     const modalTitle = document.getElementById('modalTitle');
     const modalSubtitle = document.getElementById('modalSubtitle');
     const modalClose = document.getElementById('modalClose');
+    let opener = null;
 
-    function openModal(imgSrc, title, subtitle) {
-      modalImg.src = imgSrc;
-      modalImg.alt = title || 'Expanded image view';
-      modalTitle.textContent = title || '';
-      modalSubtitle.textContent = subtitle || '';
-      
+    function openModal(button) {
+      const img = button.querySelector('img');
+      const card = button.closest('.card');
+      const text = (selector) => card.querySelector(selector)?.textContent.trim() || '';
+      const title = button.dataset.title || text('.card-name') || img.alt;
+      const subtitle = button.dataset.subtitle || text('.card-role') || text('.card-batch');
+      opener = button;
+      modalImg.src = img.currentSrc || img.src;
+      modalImg.alt = title;
+      modalTitle.textContent = title;
+      modalSubtitle.textContent = subtitle;
       modalSubtitle.style.display = subtitle ? 'block' : 'none';
-      
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      modalClose.focus();
     }
 
     function closeModal() {
       modal.classList.remove('active');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (opener) opener.focus();
       setTimeout(() => {
-        if (!modal.classList.contains('active')) {
-          modalImg.src = '';
-        }
+        if (!modal.classList.contains('active')) modalImg.removeAttribute('src');
       }, 300);
     }
 
-    // Central clock tower click
-    const centralPrint = document.getElementById('centralPrint');
-    if (centralPrint) {
-      centralPrint.addEventListener('click', () => {
-        const img = centralPrint.querySelector('img');
-        const title = centralPrint.dataset.title || 'IIEST Shibpur Clock Tower';
-        const subtitle = centralPrint.dataset.subtitle || 'Landmark Architecture';
-        if (img) openModal(img.src, title, subtitle);
-      });
-    }
-
-    // Team member portrait cards click
-    const poolItems = document.querySelectorAll('.pool-item');
-    poolItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const img = item.querySelector('.pool-photo img');
-        const label = item.querySelector('.pool-label');
-        if (!img) return;
-
-        let title = '';
-        let subtitle = '';
-
-        if (label) {
-          const mainTextNode = Array.from(label.childNodes)
-            .filter(node => node.nodeType === Node.TEXT_NODE)
-            .map(node => node.textContent.trim())
-            .join(' ');
-          
-          title = mainTextNode || img.alt || '';
-          
-          const badgeSpan = label.querySelector('span');
-          if (badgeSpan) {
-            subtitle = badgeSpan.textContent.trim();
-          } else if (item.dataset.batch) {
-            subtitle = `Batch of ${item.dataset.batch}`;
-          }
-        } else {
-          title = img.alt || 'Team Member';
-        }
-
-        openModal(img.src, title, subtitle);
-      });
+    document.querySelectorAll('.card-open').forEach((button) => {
+      button.addEventListener('click', () => openModal(button));
     });
-
-    // Close on button click
-    if (modalClose) {
-      modalClose.addEventListener('click', closeModal);
-    }
-
-    // Close on click outside content
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    // Close on Escape key press
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
-      }
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') e.preventDefault(); // Close is the only control in the dialog
     });
-  }
-
-  function initTeamLayout() {
-    const clockImg = document.getElementById('clockImage');
-    if (clockImg && !clockImg.complete) {
-      clockImg.addEventListener('load', arrangeTeamPool, { once: true });
-    } else {
-      arrangeTeamPool();
-    }
-    initLightboxModal();
-  }
-
-  window.addEventListener('load', initTeamLayout);
-  window.addEventListener('resize', () => requestAnimationFrame(arrangeTeamPool));
+  })();
 </script>
 <script src="assets/js/nav.js"></script>
 <script src="assets/js/footer.js"></script>
