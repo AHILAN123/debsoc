@@ -375,3 +375,17 @@ html:has(.gallery-page), body.gallery-page { background: #000 radial-gradient(rg
 .image-viewer-next { right: 10px; }
 .image-viewer-count { position: absolute; left: 16px; top: 18px; margin: 0; font: 11px var(--pixel); color: #fff; }
 @media (max-width: 640px) { .image-viewer-nav { width: 40px; height: 52px; margin-top: -26px; } }
+
+/* History: the same cut-out collage in three colour sets (red is the default) */
+.history-page .history-entry--collage { --star: #111; --tint: #ff2a1a; }
+.history-page .history-entry--black { --paper: #121212; --ink: #fff5ea; --muted-ink: #b9c9c6; --accent: #2fd6c9; --accent-ink: #2fd6c9; --card: rgba(47, 214, 201, .1); --line: rgba(47, 214, 201, .55); --star: #2fd6c9; --tint: #12a398; background-image: radial-gradient(rgba(47, 214, 201, .22) .55px, transparent .75px); }
+.history-page .history-entry--mustard { --paper: #e3a92b; --ink: #151515; --muted-ink: #463709; --accent: #00635d; --accent-ink: #00443f; --card: rgba(255, 245, 224, .45); --line: rgba(0, 68, 63, .5); --star: #12b3a8; --tint: #e3a92b; }
+.history-page .history-entry--collage .entry-art::before { background: var(--star); }
+.history-page .history-entry--collage .entry-cover::after,
+.history-page .history-entry--collage .event-thumb::after { background: var(--tint); }
+.history-page .history-entry--black .entry-cover { box-shadow: 8px 8px 0 #0d8077; }
+.history-page .history-entry--mustard .entry-cover { box-shadow: 8px 8px 0 #12b3a8; }
+.history-page .history-entry--black .entry-head h2 { color: #2fd6c9; text-shadow: 3px 3px 0 rgba(47, 214, 201, .25); }
+.history-page .history-entry--mustard .entry-head h2 { color: #00443f; text-shadow: 3px 3px 0 rgba(18, 179, 168, .55); }
+/* tilted thumbnails no longer cover the date */
+.history-page .history-entry--collage .entry-head { padding-top: 18px; }

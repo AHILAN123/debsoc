@@ -120,16 +120,8 @@
   <script>
     const API_BASE = "/api";
     const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
-    const POSTER_PALETTES = [
-      "pastel-rose", "pastel-peach", "pastel-butter", "pastel-mint", "pastel-sage",
-      "pastel-sky", "pastel-aqua", "pastel-lavender", "pastel-lilac", "pastel-coral",
-      "bold-pink", "bold-orange", "bold-blue"
-    ];
-
-    const getEventStyle = (index) => ({
-      layout: index % 2 === 0 ? "collage" : "poster",
-      palette: POSTER_PALETTES[Math.floor(Math.random() * POSTER_PALETTES.length)]
-    });
+    // Every entry is the cut-out collage; only the colours rotate (see content.css).
+    const COLOURS = ["red", "black", "mustard"];
 
     const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -196,10 +188,9 @@
       const awards = Array.isArray(event.achievements) ? event.achievements : [];
       const awardCount = Number.isInteger(event.awardCount) ? event.awardCount : awards.length;
       const description = event.description || "";
-      const { layout, palette } = getEventStyle(index);
 
       return `
-        <article class="history-entry history-entry--${layout}${layout === "poster" ? ` history-entry--${palette}` : ""}">
+        <article class="history-entry history-entry--collage history-entry--${COLOURS[index % COLOURS.length]}">
           <div class="entry-layout">
             <header class="entry-head">
               <p class="entry-meta">${escapeHTML(`${date || "Undated"}, ${location}`)}</p>
