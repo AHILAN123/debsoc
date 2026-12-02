@@ -379,18 +379,21 @@ html:has(.gallery-page), body.gallery-page { background: #000 radial-gradient(rg
 /* History: the same cut-out collage in four colour sets (red is the default) */
 .history-page .history-entry--collage { --star: #111; --tint: #ff2a1a; }
 .history-page .history-entry--black { --paper: #121212; --ink: #fff5ea; --muted-ink: #b9c9c6; --accent: #2fd6c9; --accent-ink: #2fd6c9; --card: rgba(47, 214, 201, .1); --line: rgba(47, 214, 201, .55); --star: #2fd6c9; --tint: #12a398; background-image: radial-gradient(rgba(47, 214, 201, .22) .55px, transparent .75px); }
-.history-page .history-entry--mustard { --paper: #f2b632; --ink: #000; --muted-ink: #000; --accent: #000; --accent-ink: #000; --card: rgba(255, 255, 255, .42); --line: #000; --star: #10b5a9; --tint: #f2b632; }
+.history-page .history-entry--yellow { --paper: #111; --ink: #ffe03d; --muted-ink: #ffe03d; --accent: #ffe03d; --accent-ink: #ffe03d; --card: #1d1d1d; --line: #ff3d94; --star: #ff3d94; --tint: #ffe03d; background-image: radial-gradient(#ff3d94 1px, transparent 1.4px); background-size: 14px 14px; }
 .history-page .history-entry--pink { --paper: #ff3d94; --ink: #000; --muted-ink: #000; --accent: #000; --accent-ink: #000; --card: rgba(255, 255, 255, .34); --line: #000; --star: #000; --tint: #ff3d94; }
 .history-page .history-entry--collage .entry-art::before { background: var(--star); }
 .history-page .history-entry--collage .entry-cover::after,
 .history-page .history-entry--collage .event-thumb::after { background: var(--tint); }
 .history-page .history-entry--black .entry-cover { box-shadow: 8px 8px 0 #0d8077; }
-.history-page .history-entry--mustard .entry-cover { box-shadow: 8px 8px 0 #10b5a9; }
+.history-page .history-entry--yellow .entry-cover { box-shadow: 8px 8px 0 #ff3d94; }
 .history-page .history-entry--pink .entry-cover { box-shadow: 8px 8px 0 #000; }
 .history-page .history-entry--black .entry-head h2 { color: #2fd6c9; text-shadow: 3px 3px 0 rgba(47, 214, 201, .25); }
-.history-page .history-entry--mustard .entry-head h2 { color: #000; text-shadow: 3px 3px 0 #10b5a9; }
+.history-page .history-entry--yellow .entry-head h2 { color: #ffe03d; text-shadow: 3px 3px 0 #b3165c; }
+/* a clear strip behind the text, so the dots do not run through the letters */
+.history-page .history-entry--yellow :is(.entry-head h2, .entry-meta, .entry-description, .section-label) { width: fit-content; background: #111; box-shadow: 0 0 0 5px #111; }
+.history-page .history-entry--yellow .section-label { width: auto; }
 .history-page .history-entry--pink .entry-head h2 { color: #000; text-shadow: 3px 3px 0 #fff; }
-.history-page :is(.history-entry--mustard, .history-entry--pink) :is(.entry-description, .award-item small) { font-weight: 700; }
+.history-page :is(.history-entry--yellow, .history-entry--pink) :is(.entry-description, .award-item small) { font-weight: 700; }
 /* tilted thumbnails no longer cover the date */
 .history-page .history-entry--collage .entry-head { padding-top: 18px; }
 
