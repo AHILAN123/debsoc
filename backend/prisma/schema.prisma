@@ -25,6 +25,8 @@ model User {
   style2        String?            @map("style_2")
   style3        String?            @map("style_3")
   socialLinks   Json?              @map("social_links")
+  failedLoginCount Int             @default(0) @map("failed_login_count")
+  lockedUntil   DateTime?          @map("locked_until")
   achievements  Achievement[]
   auditLogs     AuditLog[]         @relation("AuditActor")
   comments      Comment[]
@@ -40,6 +42,7 @@ model OtpVerification {
   userId    String   @map("user_id")
   otpHash   String   @map("otp_hash")
   expiresAt DateTime @map("expires_at")
+  attempts  Int      @default(0)
   createdAt DateTime @default(now()) @map("created_at")
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -51,10 +54,29 @@ model PasswordResetOtp {
   userId    String   @map("user_id")
   otpHash   String   @map("otp_hash")
   expiresAt DateTime @map("expires_at")
+  attempts  Int      @default(0)
   createdAt DateTime @default(now()) @map("created_at")
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("password_reset_otps")
+}
+
+// One row per code request (signup or reset). Separate from the OTP tables because OTP
+// rows are deleted on use, expiry and lockout, which would reset the send limits.
+// Not linked to User: unknown emails are throttled the same way as real ones.
+//   attempted: a Resend call was made for it. Only these count toward EMAIL_DAILY_CAP.
+//   released:  that call failed, so it no longer counts toward the per-email limits.
+model OtpEmailSend {
+  id        String   @id @default(uuid())
+  email     String
+  attempted Boolean  @default(false)
+  released  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([email, createdAt])
+  @@index([attempted, createdAt])
+  @@index([createdAt])
+  @@map("otp_email_sends")
 }
 
 model Event {

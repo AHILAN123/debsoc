@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import express from 'express';
 import bcrypt from 'bcrypt';
+import { randomBytes } from 'node:crypto';
 import { body } from 'express-validator';
 import { Resend } from 'resend';
 import prisma from '../config/db.js';
@@ -106,6 +107,141 @@ const getMailError = (error) => {
 };
 
 const OTP_TTL_MS = 5 * 60 * 1000;
+const MAX_OTP_ATTEMPTS = 5;
+const TOO_MANY_ATTEMPTS = 'Too many incorrect attempts. Please request a new code.';
+const EMAIL_COOLDOWN_MS = 60 * 1000;
+const EMAIL_WINDOW_MS = 24 * 60 * 60 * 1000;
+const MAX_EMAILS_PER_WINDOW = 5;
+const DEFAULT_EMAIL_DAILY_CAP = 80;
+const MAX_FAILED_LOGINS = 10;
+const LOGIN_LOCK_MINUTES = 15;
+const BCRYPT_ROUNDS = 10;
+// Compared against when there is no account or it is locked, so every failed login
+// does the same work.
+const DUMMY_PASSWORD_HASH = bcrypt.hashSync(randomBytes(32).toString('hex'), BCRYPT_ROUNDS);
+
+// Site-wide sends allowed per 24 hours. Resend's free plan stops at 100 a day.
+const emailDailyCap = () => {
+  const raw = process.env.EMAIL_DAILY_CAP?.trim();
+  return raw && /^\d+$/.test(raw) ? Number(raw) : DEFAULT_EMAIL_DAILY_CAP;
+};
+
+// Counts a login attempt before the password is compared, so parallel guesses can't
+// outrun the counter. The attempt that reaches the limit sets the lock in the same
+// statement; a correct password undoes it. Returns undefined if the account is locked.
+const claimLoginAttempt = async (userId) => {
+  const [claimed] = await prisma.$queryRaw`
+    UPDATE "users" SET
+      "failed_login_count" = CASE
+        WHEN "failed_login_count" + 1 >= ${MAX_FAILED_LOGINS}::int THEN 0
+        ELSE "failed_login_count" + 1 END,
+      "locked_until" = CASE
+        WHEN "failed_login_count" + 1 >= ${MAX_FAILED_LOGINS}::int
+        THEN (now() AT TIME ZONE 'UTC') + make_interval(mins => ${LOGIN_LOCK_MINUTES}::int)
+        ELSE NULL END
+    WHERE "id" = ${userId}
+      AND ("locked_until" IS NULL OR "locked_until" <= (now() AT TIME ZONE 'UTC'))
+    RETURNING "locked_until" AS "lockedUntil"`;
+  return claimed;
+};
+
+// Skipped if someone else's failures locked the account while we compared: only the
+// lock set by this attempt is undone.
+const clearLoginFailures = (userId, claimed) => prisma.user.updateMany({
+  where: { id: userId, lockedUntil: claimed.lockedUntil },
+  data: { failedLoginCount: 0, lockedUntil: null }
+});
+
+// Claims an attempt before comparing, so parallel guesses can't all be compared
+// against the code before the counter catches up.
+const checkOtpAttempt = async (model, otpRecord, otp) => {
+  const [claimed] = await model.updateManyAndReturn({
+    where: { id: otpRecord.id, attempts: { lt: MAX_OTP_ATTEMPTS } },
+    data: { attempts: { increment: 1 } }
+  });
+  if (!claimed) return 'locked';
+
+  if (verifyOtpHash(String(otp || '').trim(), claimed.otpHash)) return 'ok';
+  if (claimed.attempts < MAX_OTP_ATTEMPTS) return 'wrong';
+
+  await model.deleteMany({ where: { id: otpRecord.id } });
+  return 'locked';
+};
+
+const DAILY_CAP_ERROR = 'Too many requests right now, please try again later.';
+// Waiting on a lock counts toward a transaction's timeout, so allow for a short queue.
+const SEND_TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 };
+
+const isDailyCapReached = async (tx) => {
+  const total = await tx.otpEmailSend.count({
+    where: { attempted: true, createdAt: { gt: new Date(Date.now() - EMAIL_WINDOW_MS) } }
+  });
+  if (total < emailDailyCap()) return false;
+  console.warn(`[OTP-DAILY-CAP] ${total} send attempts in the last 24h, refusing more.`);
+  return true;
+};
+
+// Held while checking and claiming a site-wide slot, so the cap can't be overshot.
+const lockDailyCap = (tx) =>
+  tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('otp_email_daily_cap', 1))`;
+
+// Reserves one code request for this email, or returns the reason it is refused. The
+// advisory locks work across all server instances. Lock order is always email, then
+// site-wide, so they can't deadlock.
+//
+// willSend: claim a site-wide slot now. Without it the cap is only checked, and the
+// caller must use claimDailySlot before emailing.
+const reserveEmailSend = (email, { willSend }) => prisma.$transaction(async (tx) => {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${email}, 0))`;
+
+  const now = Date.now();
+  const recent = await tx.otpEmailSend.findMany({
+    where: { email, released: false, createdAt: { gt: new Date(now - EMAIL_WINDOW_MS) } },
+    orderBy: { createdAt: 'desc' },
+    take: MAX_EMAILS_PER_WINDOW
+  });
+
+  if (recent.length && now - recent[0].createdAt.getTime() < EMAIL_COOLDOWN_MS) {
+    return { error: 'A code was requested recently. Please wait 60 seconds before requesting another.' };
+  }
+  if (recent.length >= MAX_EMAILS_PER_WINDOW) {
+    return { error: 'Too many codes requested for this email. Please try again in 24 hours.' };
+  }
+
+  if (willSend) await lockDailyCap(tx);
+  if (await isDailyCapReached(tx)) return { error: DAILY_CAP_ERROR };
+
+  const { id } = await tx.otpEmailSend.create({
+    data: { email, attempted: willSend, createdAt: new Date(now) }
+  });
+  return { id };
+}, SEND_TX_OPTIONS);
+
+// Claims a site-wide slot for an existing reservation. False means the cap is reached.
+const claimDailySlot = (id) => prisma.$transaction(async (tx) => {
+  await lockDailyCap(tx);
+  if (await isDailyCapReached(tx)) return false;
+  await tx.otpEmailSend.update({ where: { id }, data: { attempted: true } });
+  return true;
+}, SEND_TX_OPTIONS);
+
+// The Resend call failed: let this email retry, but keep counting the attempt site-wide.
+const releaseEmailSend = async (id) => {
+  try {
+    await prisma.otpEmailSend.updateMany({ where: { id }, data: { released: true } });
+  } catch (error) {
+    console.error('Could not release email send slot:', error);
+  }
+};
+
+// Resend was never called: forget the reservation entirely.
+const cancelEmailSend = async (id) => {
+  try {
+    await prisma.otpEmailSend.deleteMany({ where: { id } });
+  } catch (error) {
+    console.error('Could not cancel email send slot:', error);
+  }
+};
 
 const cleanupExpiredPendingUsers = async () => {
   try {
@@ -131,9 +267,36 @@ const cleanupExpiredPendingUsers = async () => {
   }
 };
 
-const pendingUserCleanupTimer = setInterval(cleanupExpiredPendingUsers, 60 * 1000);
+const runCleanup = async () => {
+  await cleanupExpiredPendingUsers();
+
+  try {
+    // Pending signups whose code was deleted by the attempt cap have no OTP left to
+    // expire. Limited to the last day so older accounts are never touched.
+    await prisma.user.deleteMany({
+      where: {
+        isVerified: false,
+        otps: { none: {} },
+        updatedAt: { lt: new Date(Date.now() - OTP_TTL_MS) },
+        createdAt: { gt: new Date(Date.now() - EMAIL_WINDOW_MS) }
+      }
+    });
+  } catch (error) {
+    console.error('Locked pending user cleanup failed:', error);
+  }
+
+  try {
+    await prisma.otpEmailSend.deleteMany({
+      where: { createdAt: { lt: new Date(Date.now() - EMAIL_WINDOW_MS) } }
+    });
+  } catch (error) {
+    console.error('Email send log cleanup failed:', error);
+  }
+};
+
+const pendingUserCleanupTimer = setInterval(runCleanup, 60 * 1000);
 pendingUserCleanupTimer.unref?.();
-void cleanupExpiredPendingUsers();
+void runCleanup();
 
 const authCookieOptions = (req) => ({
   ...crossSiteCookieOptions(req),
@@ -155,14 +318,14 @@ router.post('/login', [
     const normalizedEmail = String(email).trim().toLowerCase();
     const user = await prisma.user.findUnique({ where: { email: normalizedEmail } });
 
-    if (!user) {
+    // Unknown and locked accounts go through the same query and one compare.
+    const claimed = await claimLoginAttempt(user?.id ?? '');
+    const isMatch = await bcrypt.compare(password, claimed ? user.passwordHash : DUMMY_PASSWORD_HASH);
+    if (!claimed || !isMatch) {
       return res.status(400).json({ error: 'Invalid credentials.' });
     }
 
-    const isMatch = await bcrypt.compare(password, user.passwordHash);
-    if (!isMatch) {
-      return res.status(400).json({ error: 'Invalid credentials.' });
-    }
+    await clearLoginFailures(user.id, claimed);
 
     if (!user.isVerified) {
       return res.status(403).json({ error: 'Please verify your email before logging in.' });
@@ -211,6 +374,7 @@ router.post('/register', [
   body('password').isString().isLength({ min: 8, max: 128 })
 ], validate, async (req, res) => {
   const { displayName, username, email, password } = req.body;
+  let sendId;
 
   try {
     if (!displayName || !username || !email || !password) {
@@ -259,7 +423,13 @@ router.post('/register', [
       }
     }
 
-    const passwordHash = await bcrypt.hash(password, 10);
+    const reservation = await reserveEmailSend(normalizedEmail, { willSend: true });
+    if (reservation.error) {
+      return res.status(429).json({ error: reservation.error });
+    }
+    sendId = reservation.id;
+
+    const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
     const otp = generateOtp(6);
     const otpHash = hashOtp(otp);
     const expiresAt = new Date(Date.now() + OTP_TTL_MS);
@@ -302,6 +472,8 @@ router.post('/register', [
       };
     });
 
+    // From here Resend has been called, so the attempt stays counted.
+    sendId = undefined;
     try {
       await sendOtpEmail(normalizedEmail, otp);
     } catch (emailError) {
@@ -309,6 +481,8 @@ router.post('/register', [
         `OTP email dispatch failed for ${normalizedEmail}:`,
         emailError
       );
+
+      await releaseEmailSend(reservation.id);
 
       // IMPORTANT:
       // Email failed, so remove the temporary account and its OTP.
@@ -334,6 +508,7 @@ router.post('/register', [
 
   } catch (error) {
     console.error('Register error:', error);
+    if (sendId) await cancelEmailSend(sendId);
 
     if (error?.code === 'P2002') {
       return res.status(409).json({
@@ -379,7 +554,11 @@ router.post('/verify-otp', [
       return res.status(400).json({ error: 'OTP has expired. Please register again.' });
     }
 
-    if (!verifyOtpHash(String(otp || '').trim(), otpRecord.otpHash)) {
+    const result = await checkOtpAttempt(prisma.otpVerification, otpRecord, otp);
+    if (result === 'locked') {
+      return res.status(400).json({ error: TOO_MANY_ATTEMPTS });
+    }
+    if (result === 'wrong') {
       return res.status(400).json({ error: 'Incorrect OTP code.' });
     }
 
@@ -410,6 +589,23 @@ router.post('/verify-otp', [
   }
 });
 
+const issuePasswordReset = async (userId, email, sendId) => {
+  if (!(await claimDailySlot(sendId))) {
+    throw new Error('Daily email cap reached');
+  }
+
+  const otp = generateOtp(6);
+
+  await prisma.$transaction([
+    prisma.passwordResetOtp.deleteMany({ where: { userId } }),
+    prisma.passwordResetOtp.create({
+      data: { userId, otpHash: hashOtp(otp), expiresAt: new Date(Date.now() + OTP_TTL_MS) }
+    })
+  ]);
+
+  await sendPasswordResetOtpEmail(email, otp);
+};
+
 router.post('/forgot-password', [
   body('email').isEmail().normalizeEmail()
 ], validate, async (req, res) => {
@@ -417,28 +613,24 @@ router.post('/forgot-password', [
     const { email } = req.body;
     const normalizedEmail = String(email || '').trim().toLowerCase();
 
+    // Throttle before looking at the user, so known and unknown emails get the same 429s.
+    const reservation = await reserveEmailSend(normalizedEmail, { willSend: false });
+    if (reservation.error) {
+      return res.status(429).json({ error: reservation.error });
+    }
+
     const user = await prisma.user.findUnique({ where: { email: normalizedEmail } });
-    if (!user) {
-      return res.status(400).json({ error: 'No account found with this email.' });
+
+    // The account-only work (DB writes, Resend call) runs after the response, so neither
+    // its duration nor its failures reveal whether the account exists.
+    res.status(200).json({ message: 'If an account exists for this email, a code has been sent.' });
+
+    if (user) {
+      void issuePasswordReset(user.id, normalizedEmail, reservation.id).catch((error) => {
+        console.error(`[OTP-SEND-FAILED] password reset for ${normalizedEmail}:`, error);
+      });
     }
-
-    const otp = generateOtp(6);
-    const otpHash = hashOtp(otp);
-    const expiresAt = new Date(Date.now() + OTP_TTL_MS);
-
-    await prisma.passwordResetOtp.deleteMany({ where: { userId: user.id } });
-    await prisma.passwordResetOtp.create({
-      data: { userId: user.id, otpHash, expiresAt }
-    });
-
-    try {
-      await sendPasswordResetOtpEmail(normalizedEmail, otp);
-    } catch (emailError) {
-      console.error(`Password reset OTP dispatch failed for ${normalizedEmail}:`, emailError);
-      return res.status(503).json({ error: getMailError(emailError) });
-    }
-
-    return res.status(200).json({ message: 'OTP sent to your email.' });
+    return;
   } catch (error) {
     console.error('Forgot password error:', error);
     return res.status(500).json({ error: 'Failed to process request.' });
@@ -472,9 +664,19 @@ router.post('/verify-reset-otp', [
       return res.status(400).json({ error: 'OTP has expired. Please request a new one.' });
     }
 
-    if (!verifyOtpHash(String(otp || '').trim(), otpRecord.otpHash)) {
+    const result = await checkOtpAttempt(prisma.passwordResetOtp, otpRecord, otp);
+    if (result === 'locked') {
+      return res.status(400).json({ error: TOO_MANY_ATTEMPTS });
+    }
+    if (result === 'wrong') {
       return res.status(400).json({ error: 'Incorrect OTP code.' });
     }
+
+    // A correct code here isn't a failed guess: give the attempt back for reset-password.
+    await prisma.passwordResetOtp.updateMany({
+      where: { id: otpRecord.id, attempts: { gt: 0 } },
+      data: { attempts: { decrement: 1 } }
+    });
 
     return res.status(200).json({ message: 'OTP verified. You can now reset your password.' });
   } catch (error) {
@@ -511,14 +713,18 @@ router.post('/reset-password', [
       return res.status(400).json({ error: 'OTP has expired. Please request a new one.' });
     }
 
-    if (!verifyOtpHash(String(otp || '').trim(), otpRecord.otpHash)) {
+    const result = await checkOtpAttempt(prisma.passwordResetOtp, otpRecord, otp);
+    if (result === 'locked') {
+      return res.status(400).json({ error: TOO_MANY_ATTEMPTS });
+    }
+    if (result === 'wrong') {
       return res.status(400).json({ error: 'Incorrect OTP code.' });
     }
 
-    const passwordHash = await bcrypt.hash(newPassword, 10);
+    const passwordHash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
 
     await prisma.$transaction([
-      prisma.user.update({ where: { id: user.id }, data: { passwordHash } }),
+      prisma.user.update({ where: { id: user.id }, data: { passwordHash, failedLoginCount: 0, lockedUntil: null } }),
       prisma.passwordResetOtp.deleteMany({ where: { userId: user.id } })
     ]);
 
