@@ -121,7 +121,8 @@
     const API_BASE = "/api";
     const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
     // Every entry is the cut-out collage; only the colours rotate (see content.css).
-    const COLOURS = ["red", "black", "mustard"];
+    // Ordered so no card matches the one beside, above or below it.
+    const COLOURS = ["red", "black", "mustard", "pink", "black", "red", "pink", "mustard"];
 
     const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
