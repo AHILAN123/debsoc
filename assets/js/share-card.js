@@ -21,10 +21,10 @@
     story: { h: 1920, top: 250, bottom: 250, k: 1.06 }
   };
   let H = 1350, TOP = 72, BOTTOM = 56, K = 1;      // set per render from the chosen format
-  const SIGNER = { name: "Karan", lines: ["Karan,", "Secretary, DebSoc"], image: "assets/images/karan_sign.png" };
+  const SIGNER = { name: "Karan", lines: ["Karan,", "Secretary, DebSoc"], image: "assets/images/karan_sign.webp" };
   const FRAME = "#fff5ea";
-  const LOGO_SRC = "assets/images/share/debsoc-logo.jpg";
-  const IIEST_SRC = "assets/images/share/iiest-logo.png";
+  const LOGO_SRC = "assets/images/share/debsoc-logo.webp";
+  const IIEST_SRC = "assets/images/share/iiest-logo.webp";
 
   const FONTS = {
     pixel: '"Press", "Courier New", monospace',
@@ -497,7 +497,7 @@
   const SPRITES = {
     trophy: { src: "assets/images/share/trophy.png", scale: 3 },
     cat: { src: "assets/images/share/cat.png", scale: 3 },
-    yay: { src: "assets/images/share/yay.png", height: 92, tilt: -6 },
+    yay: { src: "assets/images/share/yay.webp", height: 92, tilt: -6 },
     star: { art: "star", scale: 5 },
     heart: { art: "heart", scale: 5 }
   };

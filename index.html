@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
 <script src="assets/js/session.js"></script>
   <meta charset="UTF-8">
@@ -7,9 +7,9 @@
   <title>DebSoc IIEST Shibpur | BECON MUN & Debating Club</title>
   <link rel="icon" href="favicon.ico">
   <meta name="description" content="The Debating Club of IIEST Shibpur (DebSoc IIEST): debate, public speaking and Model UN in Howrah, West Bengal, and the host of BECON MUN.">
-  <link rel="preload" as="image" href="assets/images/home/hero-main.png">
-  <link rel="stylesheet" href="assets/css/vendor/tailwind.css">
-  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-v15-latin-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/press-start-2p-v16-latin-regular.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/images/home/hero-main.webp" fetchpriority="high">
   <link rel="canonical" href="https://debsociiests.in/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DebSoc IIEST Shibpur">
@@ -17,13 +17,13 @@
   <meta property="og:url" content="https://debsociiests.in/">
   <meta property="og:title" content="The Debating Club of IIEST Shibpur | BECON MUN">
   <meta property="og:description" content="The Model United Nations and Debating Club of IIEST Shibpur. Teaching competitive debating, public speaking, and conducting the annual the Bengal Engineering Conclave of Nations (BECON).">
-  <meta property="og:image" content="https://debsociiests.in/assets/images/events/becon/highlights-05.webp">
+  <meta property="og:image" content="https://debsociiests.in/assets/images/events/becon/highlights-05.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="twitter:domain" content="debsociiests.in">
   <meta property="twitter:url" content="https://debsociiests.in/">
   <meta name="twitter:title" content="The Debating Club of IIEST Shibpur | BECON MUN">
   <meta name="twitter:description" content="The premier Model United Nations and Debating Club of IIEST Shibpur. Join us for competitive debating, public speaking, and the Bengal Engineering Conclave of Nations (BECON).">
-  <meta name="twitter:image" content="https://debsociiests.in/assets/images/events/becon/highlights-05.webp">
+  <meta name="twitter:image" content="https://debsociiests.in/assets/images/events/becon/highlights-05.jpg">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -80,206 +80,142 @@
   }
   </script>
   -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="assets/css/pages/index.css">
-  <link rel="stylesheet" href="assets/css/placard.css">
+  <link rel="stylesheet" href="assets/css/pages/index.css?v=13">
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
-<body>
-  <!-- Shared nav is injected by assets/js/nav.js -->
-  <div class="ref-site">
-    <main>
+<!-- TODO: put the next session's day and time here, e.g. data-next-session="Saturday, 5 pm".
+     It is the only place to change. While empty, the page says "Weekly during the academic term". -->
+<body class="page-home" data-next-session="">
+  <!-- Shared nav is injected here by assets/js/nav.js; index.css turns it into the taskbar -->
 
-      <div class="content-rail">
-        <div class="content-rail-main">
-      <div class="board">
-        <div class="grain" aria-hidden="true"></div>
-
-        <!-- Hero -->
-        <section class="band hero" id="home">
-          <div class="page">
-            <div class="hero-grid">
-              <div class="hero-left">
-                <div class="frame">
-                  <svg class="spark s1" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg>
-                  <svg class="spark s2" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg>
-                  <svg class="spark s3" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg>
-                  <figure class="pic pic-a"><img src="assets/images/home/hero-left.png" alt="DebSoc session"></figure>
-                  <p class="tab">Debating and Model UN at IIEST Shibpur since 2009</p>
-                </div>
-                <figure class="pic pic-b"><img src="assets/images/home/hero-right.png" alt="DebSoc gallery" loading="eager"></figure>
-                <p class="hero-caption">Weekly sessions on rhetoric, argumentation and case-building. First years are welcome.</p>
-              </div>
-
-              <div class="hero-right">
-                <div class="hero-heading"><img class="hero-logo" src="assets/images/brand/debsoc-logo-pixel.png" alt="DebSoc crest" width="320" height="320"><h1 class="hero-title">Debating<br>Society</h1></div>
-                <div class="barcode" aria-hidden="true"><span class="bars"></span><span></span><span class="bars"></span><span></span></div>
-                <div class="dither" aria-hidden="true"></div>
-                <figure class="pic pic-main"><img src="assets/images/home/hero-main.png" alt="DebSoc event" fetchpriority="high"></figure>
-                <div class="blue-bar" aria-hidden="true"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Tribunal -->
-        <section class="band tribunal" id="tribunal-preview">
-          <div class="page">
-            <div class="tribunal-grid">
-              <figure class="pic pic-tribunal"><img src="assets/images/home/tribunal-feature.png" alt="The Tribunal" loading="lazy"></figure>
-              <div class="tribunal-copy">
-                <h2 class="tribunal-title">The Tribunal<span>out now!</span></h2>
-                <p>Research, current affairs, arguments, and analysis in a publication space built by the society.</p>
-                <a class="text-link" href="tribunal.html">Read the Tribunal</a>
-              </div>
-            </div>
-          </div>
-        </section>
+  <header class="stage-wrap" id="home">
+    <div class="stage">
+      <div class="poster">
+        <div class="circle" aria-hidden="true"><img src="assets/images/events/becon/disec-delegates.webp" alt="" width="813" height="720" loading="lazy" decoding="async"></div>
+        <!-- black-to-yellow duotone for the collage -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="yellow-duotone" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues=".05 .48 1"/><feFuncG type="table" tableValues=".05 .40 .875"/><feFuncB type="table" tableValues=".05 .14 .37"/></feComponentTransfer></filter></svg>
+        <img class="collage" src="assets/images/home/hero-main.webp" alt="DebSoc members speaking and listening at debates" width="1080" height="1350" fetchpriority="high">
+        <p class="wordmark">DEBSOC</p>
+        <p class="stage-label"><span>The Debating Society</span> <span>of IIEST Shibpur · Since 2009</span></p>
+        <p class="poster-line">Debate · Model UN</p>
       </div>
 
-      <!-- Awards -->
-      <section class="section" id="awards">
-        <div class="page">
-          <div class="showcase">
-            <figure class="pic pic-award"><img src="assets/images/home/awards-feature.png" alt="DebSoc members" loading="lazy"></figure>
-            <div class="showcase-copy">
-              <h2>Awards</h2>
-              <p>7 Best Speaker and 3 Best Delegation awards at conferences outside IIEST.</p>
-              <div class="win-chips" role="list" aria-label="Conferences where DebSoc has won awards">
-                <span role="listitem">IITGMUN</span><span role="listitem">IIT KGP GMUN</span><span role="listitem">JUMUN</span><span role="listitem">BESCAON</span><span role="listitem">UEMCON</span>
-              </div>
-              <a class="becon-badge" href="becon.html"><span class="becon-mark"><img src="assets/images/events/becon/becon_logo.png" alt="BECON logo" width="1080" height="1350"></span><span>Our own MUN. 122 delegates.</span></a>
-              <a class="text-link" href="timeline.html">See the full record</a>
-            </div>
-          </div>
+      <div class="join-mobile">
+        <a class="register" href="register.html"><span class="register-row"><span class="register-title">REGISTER</span><img class="register-cat" src="assets/images/share/cat.png" alt="" width="31" height="18"></span> <span class="register-sub">Join DebSoc. First years welcome.</span></a>
+        <p class="join-next"><strong>Next:</strong> <span data-session>Weekly during the academic term</span>, 2nd floor, Students' Amenity Centre</p>
+      </div>
+
+      <section class="win win-welcome" aria-labelledby="welcome-title">
+        <div class="win-bar win-bar-red"><span>welcome.txt</span><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="win-body">
+          <h1 id="welcome-title">Debating and Model UN at IIEST Shibpur.</h1>
+          <p class="welcome-text">Weekly sessions on rhetoric, argumentation and case-building. No experience needed. First years are welcome.</p>
+          <a class="register" href="register.html"><span class="register-row"><span class="register-title">REGISTER</span><img class="register-cat" src="assets/images/share/cat.png" alt="" width="31" height="18"></span> <span class="register-sub">Join DebSoc. First years welcome.</span></a>
+          <p class="next-session"><strong>Next session:</strong> <span data-session>Weekly during the academic term</span><br>2nd floor, Students' Amenity Centre</p>
         </div>
       </section>
 
-
-
+      <section class="win win-becon" aria-labelledby="becon-title">
+        <div class="win-bar"><span>becon.exe</span><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="win-body">
+          <h2 id="becon-title">BECON MUN 2026</h2>
+          <button class="becon-photo gal-thumb" type="button" aria-label="View the BECON DISEC committee photo full size"><img src="assets/images/events/becon/disec-cover.webp" alt="The DISEC committee in session at BECON 2026" width="946" height="720" loading="lazy" decoding="async"></button>
+          <p><span class="big-number">122</span> delegates from 34 institutes, 28–29 March 2026. Our own conference.</p>
+          <a class="link" href="becon.html">Open BECON</a>
         </div>
+      </section>
 
-      <aside>
-        <aside class="text-dump" aria-label="About DebSoc">
-  <div class="text-dump-inner">
+      <button class="cd gal-thumb" type="button" aria-label="View the DebSoc session photo full size"><img src="assets/images/home/hero-left.webp" alt="DebSoc members putting up a board, framed as a retro CD player window" width="1080" height="1002" loading="lazy" decoding="async"></button>
+    </div>
+  </header>
 
-    <section class="intro-text-block">
-      <p class="text-dump-kicker">IIEST Shibpur</p>
+  <section class="ticker" aria-label="DebSoc in numbers">
+    <ul>
+      <li>7 Best Speaker</li>
+      <li>3 Best Delegation</li>
+      <li>122 delegates at BECON</li>
+      <li>34 institutes</li>
+    </ul>
+  </section>
 
-      <h2 class="intro-headline">Why Debsoc?&nbsp;</h2>
-
-      <div class="intro-body">
-        <p> The Debating Society of IIEST, Shibpur, or DebSoc, is a student-led community built around conversation, critical thinking, and public speaking. It provides students a space to debate ideas, challenge perspectives, and develop confidence in expressing themselves. </p> <p> What began as small weekly discussions grew into an active platform for debate and Model United Nations. DebSoc has hosted Oxford-style and parliamentary debates, public speaking sessions, memorial debates, and MUN conferences, while representing IIEST at institutions including IIT Kharagpur, IISER Kolkata, Jadavpur University, and IIT Guwahati. </p> <p> The society's flagship events include BECON (Bengal Engineering Conclave of Nations), the Paramesh Ranjan Dhar Memorial Debate, Disputation, and Voices in Focus. </p> <p class="intro-invite">New here? Come to a session and join in.</p>
+  <main class="desk">
+    <section aria-labelledby="files-title">
+      <h2 class="path" id="files-title">C:\DEBSOC\FILES</h2>
+      <div class="files">
+        <article class="win file">
+          <div class="win-bar"><span>tribunal.pdf</span></div>
+          <img class="file-img" src="assets/images/home/tribunal-feature.webp" alt="A spread from The Tribunal" width="1052" height="761" loading="lazy" decoding="async">
+          <div class="win-body">
+            <h3>The Tribunal</h3>
+            <p>Research, current affairs and arguments, by the society.</p>
+            <a class="link" href="tribunal.html">Read it<span class="sr"> in The Tribunal</span></a>
+          </div>
+        </article>
+        <article class="win file" id="awards">
+          <div class="win-bar"><span>awards.jpg</span></div>
+          <img class="file-img file-img-whole" src="assets/images/home/awards-feature.webp" alt="DebSoc members with their awards and certificates" width="1080" height="1350" loading="lazy" decoding="async">
+          <div class="win-body">
+            <h3>Awards</h3>
+            <p>7 Best Speaker and 3 Best Delegation, away from home.</p>
+            <a class="link" href="timeline.html">See the record<span class="sr"> of awards</span></a>
+          </div>
+        </article>
+        <article class="win file">
+          <div class="win-bar"><span>timeline.mp3</span></div>
+          <img class="file-img" src="assets/images/home/timeline-ipod.webp" alt="Retro yellow iPod illustration" width="1080" height="1350" loading="lazy" decoding="async">
+          <div class="win-body">
+            <h3>The story so far</h3>
+            <p>From the first meeting in 2009 to today. Amader Club, nijer club.</p>
+            <a class="link" href="history.html">Press play<span class="sr"> on the DebSoc history</span></a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="cta-section">
-      <div class="cta-inner reveal">
-
-        <a
-          class="cta-art-link"
-          href="timeline.html"
-          aria-label="Open the full DebSoc timeline"
-        >
-          <img
-            class="cta-art"
-            src="assets/images/home/timeline-ipod.jpg"
-            alt="Retro yellow iPod illustration"
-          >
-        </a>
-
-        <div class="cta-copy">
-          <div class="cta-eyebrow">From the archive</div>
-
-          <h2 class="cta-headline">Next: the full story.</h2>
-
-          <p class="cta-sub">
-            There's a lot more behind everything you see here. The events, the things, the milestones, and all that we
-            are still working towards, it's all part of this. So this is your chance to go through it all. Start at the
-            very very beginning, this is us, this is YOU! <br>
-            [eta Amader Club, Nijer Club!]
-          </p>
-
-          <div class="cta-buttons">
-            <a
-              class="btn-primary"
-              href="history.html"
-              aria-label="Open the full DebSoc timeline"
-            >
-              <img src="assets/images/home/next-button.png" alt="Next">
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </div>
-
-</aside>
-      </aside>
-      </div>
-
-      <!-- Gallery -->
-      <section class="section" id="gallery-preview">
-        <div class="page">
-          <div class="showcase">
-            <div class="showcase-media">
-              <div class="gal-red" aria-label="DebSoc photo gallery"><div class="gal-grid"><figure class="gal-thumb"><img src="assets/images/events/debsoc-meet-march.webp" alt="DebSoc meeting" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/history/2026-4.webp" alt="DISEC event" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/history/2018-2.webp" alt="Lok Sabha event" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/events/vicharagini.webp" alt="Vicharagini event" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/history/2026-3.webp" alt="BECON event" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/history/2026-2.webp" alt="DebSoc members" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/events/becon/highlights-04.webp" alt="BECON committee" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/events/memorial-debate.webp" alt="Memorial debate" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/history/2020-1.webp" alt="DebSoc debate" loading="lazy"></figure><figure class="gal-thumb"><img src="assets/images/history/2025-3.webp" alt="IITGMUN delegation" loading="lazy"></figure></div></div>
-            </div>
-            <div class="showcase-copy">
-              <h2>Gallery</h2>
-              <p>Sessions, conferences and workshops, from the first meeting of the year to BECON. Tap a photo to see it full size.</p>
-              <a class="text-link" href="gallery.html">View the full gallery</a>
-            </div>
+    <div class="lower">
+      <section class="win faq" id="faq" aria-labelledby="faq-title">
+        <div class="win-bar"><h2 id="faq-title">FAQ.TXT</h2><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="win-body">
+          <p class="faq-def"><strong>What is DebSoc?</strong> DebSoc is short for Debating Society. It is Club at IIEST and DebSoc IIEST is the debating and Model United Nations club of IIEST Shibpur in Howrah, West Bengal. The university is 10 minute distance from Kolkata, and many colleges from Kolkata attend our BECON MUN.</p>
+          <div class="faq-list">
+            <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Do I need debating experience to join?<span>+</span></button><div class="faq-body">No. Most members join with no formal debate experience. Weekly sessions are structured to bring newcomers up to speed, and the Freshers' Debate is designed for first-timers.</div></div>
+            <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Can first-year students join?<span>+</span></button><div class="faq-body">Yes. First years are actively encouraged to join early and build experience before representing IIEST externally.</div></div>
+            <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">What is the selection process?<span>+</span></button><div class="faq-body">There is an induction at the start of each academic year. For external competitions and BECON committees, members are selected through internal sessions and trials.</div></div>
+            <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Is MUN mandatory?<span>+</span></button><div class="faq-body">No. DebSoc covers both parliamentary debating and MUN. Members may focus on one, the other, or both.</div></div>
+            <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">How often do sessions meet?<span>+</span></button><div class="faq-body">Weekly during the academic term. Sessions typically run on weekends and last around 90 minutes to two hours.</div></div>
+            <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Can non-IIEST students participate in BECON?<span>+</span></button><div class="faq-body">Yes. BECON is an open conference. Delegates from colleges and universities across India can register through the BECON page.</div></div>
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section class="section" id="faq">
-        <div class="page">
-          <p class="pl-def"><strong>What is DebSoc?</strong> DebSoc is short for Debating Society. It is Club at IIEST and DebSoc IIEST is the debating and Model United Nations club of IIEST Shibpur in Howrah, West Bengal. The university is 10 minute distance from Kolkata, and many colleges from Kolkata attend our BECON MUN.</p>
-          <div class="faq-grid">
-            <h2 class="faq-title">FAQ</h2>
-            <div class="faq-list">
-              <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Do I need debating experience to join?<span>+</span></button><div class="faq-body">No. Most members join with no formal debate experience. Weekly sessions are structured to bring newcomers up to speed, and the Freshers' Debate is designed for first-timers.</div></div>
-              <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Can first-year students join?<span>+</span></button><div class="faq-body">Yes. First years are actively encouraged to join early and build experience before representing IIEST externally.</div></div>
-              <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">What is the selection process?<span>+</span></button><div class="faq-body">There is an induction at the start of each academic year. For external competitions and BECON committees, members are selected through internal sessions and trials.</div></div>
-              <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Is MUN mandatory?<span>+</span></button><div class="faq-body">No. DebSoc covers both parliamentary debating and MUN. Members may focus on one, the other, or both.</div></div>
-              <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">How often do sessions meet?<span>+</span></button><div class="faq-body">Weekly during the academic term. Sessions typically run on weekends and last around 90 minutes to two hours.</div></div>
-              <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Can non-IIEST students participate in BECON?<span>+</span></button><div class="faq-body">Yes. BECON is an open conference. Delegates from colleges and universities across India can register through the BECON page.</div></div>
-            </div>
-          </div>
+      <section class="win archive" aria-labelledby="archive-title">
+        <div class="win-bar"><span>archive.txt</span><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="win-body">
+          <p class="path">From the archive</p>
+          <h2 id="archive-title">Next: the full story.</h2>
+          <p>There's a lot more behind everything you see here. The events, the things, the milestones, and all that we are still working towards, it's all part of this. So this is your chance to go through it all. Start at the very very beginning, this is us, this is YOU! <br> [eta Amader Club, Nijer Club!]</p>
+          <a class="link" href="history.html">Read the full story</a>
+          <a class="link" href="timeline.html">See the timeline</a>
         </div>
       </section>
-    </main>
+    </div>
+  </main>
 
-    <footer class="ref-footer">
-      <div class="page">
-        <div class="footer-grid">
-          <div>
-            <div class="footer-brand"><img src="assets/images/brand/debsoc-logo.webp" alt="DebSoc logo"><div><strong>DEBSOC</strong><span>The Debating Society of IIEST Shibpur</span></div></div>
-            <p class="footer-copy">Debating, public speaking and Model United Nations at IIEST Shibpur, and the home of BECON.</p>
-          </div>
-          <div class="footer-links">
-            <h3>Pages</h3>
-            <a href="index.html">Home</a><a href="events.html">Events</a><a href="tribunal.html">Tribunal</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a href="becon.html">BECON</a><a href="resources.html">Resources</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+  <footer></footer>
+
+  <!-- Not a <nav>: nav.js removes every <nav> it did not create -->
+  <div class="bottom-bar" role="navigation" aria-label="Quick links">
+    <a href="register.html">JOIN</a>
+    <a href="history.html">HISTORY</a>
+    <a href="becon.html">BECON</a>
+    <button type="button" id="more-button" aria-expanded="false" aria-controls="site-nav-mobile">MORE</button>
   </div>
-
 
   <!-- Image lightbox for the film reels -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
-    <img id="lightbox-img" src="" alt="">
+    <img id="lightbox-img" src="" alt="" width="1080" height="1002">
   </div>
 
   <script>
@@ -408,5 +344,50 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/footer.js"></script>
   <script src="assets/js/nav.js"></script>
+  <script>
+    /* Homepage only: session text, and turning the shared nav into the taskbar */
+    (() => {
+      const session = document.body.dataset.nextSession.trim();
+      if (session) document.querySelectorAll('[data-session]').forEach((el) => { el.textContent = session; });
+
+      // Registered after nav.js, so the nav exists by the time this runs.
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.querySelector('.site-nav');
+        if (!nav) return;
+        const find = (selector) => nav.querySelector(selector);
+        const addLink = (text, href, before, className) => {
+          const a = document.createElement('a');
+          a.href = href;
+          a.textContent = text;
+          if (className) a.className = className;
+          before.before(a);
+        };
+
+        const home = find('.site-nav-links > [href="index.html"]');
+        home.textContent = 'DEBSOC';
+        home.setAttribute('aria-label', 'DEBSOC home');
+        // Kept in the mobile menu and footer, left out of the taskbar.
+        ['about.html', 'tribunal.html'].forEach((href) => find(`.site-nav-links > [href="${href}"]`).remove());
+        addLink('BECON', 'becon.html', find('.site-nav-links > [href="contact.html"]'), 'site-nav-link');
+        addLink('Gallery', 'gallery.html', find('.site-nav-mobile > [href="team.html"]'));
+
+        // History takes the place of Events here (index.css hides the Events dropdown).
+        addLink('History', 'history.html', find('.site-nav-events'), 'site-nav-link');
+        const mobileEvents = find('.site-nav-mobile > [href="events.html"]');
+        mobileEvents.href = 'history.html';
+        mobileEvents.textContent = 'History';
+
+        const menuButton = find('.site-nav-menu-button');
+        const more = document.getElementById('more-button');
+        more.addEventListener('click', () => {
+          menuButton.click();
+          if (menuButton.classList.contains('is-open')) find('.site-nav-mobile a').focus({ preventScroll: true });
+        });
+        new MutationObserver(() => {
+          more.setAttribute('aria-expanded', menuButton.getAttribute('aria-expanded'));
+        }).observe(menuButton, { attributes: true, attributeFilter: ['aria-expanded'] });
+      });
+    })();
+  </script>
 </body>
 </html>

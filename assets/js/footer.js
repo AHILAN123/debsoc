@@ -7,7 +7,7 @@
       <div class="df-wrap df-main">
         <figure class="df-window df-art">
           <div class="df-titlebar"><span>DebSoc</span>${windowControls}</div>
-          <img src="assets/images/site/footer-retro.jpg" alt="Are you debating, son? A retro computer showing the DebSoc crest" width="1080" height="1350" loading="lazy">
+          <img src="assets/images/site/footer-retro.webp" alt="Are you debating, son? A retro computer showing the DebSoc crest" width="1080" height="1350" loading="lazy">
         </figure>
 
         <div class="df-pitch">

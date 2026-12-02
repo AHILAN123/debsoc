@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 
 <head>
 <script src="assets/js/session.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Access — DebSoc IIEST Shibpur</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/press-start-2p-v16-latin-regular.woff2" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
     rel="stylesheet">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="assets/css/pages/register.css">
@@ -17,19 +18,30 @@
 </head>
 
 <body
- class="editorial-page min-h-screen bg-[#0B0C10] font-sans-body text-[#FAF7F2] flex flex-col selection:bg-[#DAA520] selection:text-[#800020]">
+ class="editorial-page">
   
 
   <!-- Main Container -->
-<main class="flex-1 px-4 py-14">
-  <div class="auth-wrap">
+<main id="rg" data-state="signin">
+  <div class="rg-grid">
 
-    <div class="auth-window">
+    <div class="rg-intro">
+      <p class="rg-kicker">DebSoc Access</p>
+      <p class="rg-join">Join<br>DebSoc</p>
+      <p class="rg-lead">First years welcome. No experience needed. Make an account once, then register for events from any page.</p>
+      <ul class="rg-ticks">
+        <li>Register for events and tournaments</li>
+        <li>Get your own DebSoc handle and profile page</li>
+      </ul>
+    </div>
+
+    <div class="rg-main">
+    <div class="auth-window" id="rg-window">
 
       <div class="auth-titlebar">
         <span>DEBSOC ACCESS</span>
 
-        <div class="auth-titlebar-right">
+        <div class="auth-titlebar-right" aria-hidden="true">
           <span class="window-button">_</span>
           <span class="window-button">□</span>
           <span class="window-button">×</span>
@@ -44,17 +56,24 @@
 
       <div class="auth-body">
 
-        <div class="auth-heading">
-          
+        <div class="rg-tabs" role="tablist" aria-label="Sign in or create an account">
+          <button type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="auth-panel">Sign in</button>
+          <button type="button" role="tab" id="tab-create" aria-selected="false" aria-controls="auth-panel" tabindex="-1">Create account</button>
+        </div>
 
-          <h1 id="page-title">Create Account</h1>
+        <div id="auth-panel" role="tabpanel" aria-labelledby="tab-signin">
+
+        <div class="auth-heading">
+          <p class="rg-kicker" id="page-kicker"></p>
+
+          <h1 id="page-title">Welcome back</h1>
 
           <p id="page-subtitle">
-            Use your personal or institutional email address.
+            Sign in with the email you registered with.
           </p>
         </div>
 
-        <div id="auth-alert" class="auth-alert hidden"></div>
+        <div id="auth-alert" class="auth-alert hidden" role="alert"></div>
 
         <form id="register-form" class="auth-form">
 
@@ -77,10 +96,12 @@
               required
               placeholder="e.g. anik_c"
               class="auth-input"
+              aria-describedby="handle-help"
             >
+            <p class="rg-help" id="handle-help">Your profile will live at debsociiests.in/profile?u=<span id="handle-preview">your_handle</span></p>
           </div>
 
-          <div class="auth-field">
+          <div id="field-email" class="auth-field">
             <label for="reg-email">Email Address</label>
             <input
               type="email"
@@ -91,8 +112,9 @@
             >
           </div>
 
-          <div class="auth-field">
+          <div id="field-password" class="auth-field">
             <label for="reg-password">Password</label>
+            <div class="rg-pass">
             <input
               type="password"
               id="reg-password"
@@ -100,17 +122,24 @@
               placeholder="••••••••••••"
               class="auth-input"
             >
+            <button type="button" class="rg-show" data-for="reg-password" aria-pressed="false">Show<span class="rg-sr"> password</span></button>
+            </div>
           </div>
 
           <div id="field-otp" class="auth-field hidden">
             <label for="reg-otp">6-Digit OTP</label>
+            <div class="rg-code">
             <input
               type="text"
               id="reg-otp"
               maxlength="6"
+              inputmode="numeric"
+              autocomplete="one-time-code"
               placeholder="123456"
               class="auth-input otp-input"
             >
+            <span class="rg-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
           </div>
 
           <a
@@ -129,11 +158,16 @@
             Complete Registration
           </button>
 
+          <div class="rg-code-links">
+            <button type="button" class="rg-textbtn" data-resend>Resend code</button>
+            <button type="button" class="rg-textbtn" data-back>Wrong email? Go back</button>
+          </div>
+
         </form>
 
         <form id="forgot-password-form" class="auth-form hidden">
 
-          <div id="forgot-password-alert" class="auth-alert hidden"></div>
+          <div id="forgot-password-alert" class="auth-alert hidden" role="alert"></div>
 
           <div id="field-forgot-email" class="auth-field">
             <label for="forgot-email">Email Address</label>
@@ -147,24 +181,31 @@
 
           <div id="field-forgot-otp" class="auth-field hidden">
             <label for="forgot-otp">Verification Code</label>
+            <div class="rg-code">
             <input
               type="text"
               id="forgot-otp"
               maxlength="6"
+              autocomplete="one-time-code"
               inputmode="numeric"
               placeholder="123456"
               class="auth-input otp-input"
             >
+            <span class="rg-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
           </div>
 
           <div id="field-forgot-newpassword" class="auth-field hidden">
             <label for="forgot-newpassword">New Password</label>
+            <div class="rg-pass">
             <input
               type="password"
               id="forgot-newpassword"
               placeholder="••••••••••••"
               class="auth-input"
             >
+            <button type="button" class="rg-show" data-for="forgot-newpassword" aria-pressed="false">Show<span class="rg-sr"> password</span></button>
+            </div>
           </div>
 
           <button
@@ -174,6 +215,11 @@
           >
             Send Reset Code
           </button>
+
+          <div class="rg-code-links">
+            <button type="button" class="rg-textbtn" data-resend>Resend code</button>
+            <button type="button" class="rg-textbtn" data-back>Wrong email? Go back</button>
+          </div>
 
           <button
             type="button"
@@ -187,7 +233,7 @@
 
         <div class="auth-bottom">
           <span id="toggle-text">
-            Already registered on the circuit?
+            New here?
           </span>
 
           <button
@@ -199,7 +245,27 @@
           </button>
         </div>
 
+        </div>
       </div>
+    </div>
+
+    <section class="rg-card" aria-labelledby="card-name">
+      <p class="rg-kicker">You're in</p>
+      <h2 id="card-name">Welcome</h2>
+      <p>Your DebSoc profile is ready. Pick up where you left off.</p>
+      <div class="rg-card-actions">
+        <a href="events.html">Register for events</a>
+        <a id="card-profile" href="profile.html">My profile</a>
+      </div>
+      <button type="button" class="rg-textbtn" id="card-other">Use another account</button>
+    </section>
+    </div>
+
+    <div class="rg-art" aria-hidden="true">
+      <figure class="rg-circle"><img src="assets/images/events/freshers.webp" alt="" width="1266" height="785" loading="lazy" decoding="async"></figure>
+      <figure class="rg-photo rg-photo-a"><img src="assets/images/events/members-at-event.webp" alt="" width="1280" height="963" loading="lazy" decoding="async"></figure>
+      <figure class="rg-photo rg-photo-b"><img src="assets/images/history/2026-1.webp" alt="" width="3264" height="1836" loading="lazy" decoding="async"></figure>
+      <p class="rg-sticker">SINCE<b>2009</b></p>
     </div>
 
   </div>
@@ -207,6 +273,7 @@
 
 
   <script src="assets/js/auth-page.js"></script>
+  <script src="assets/js/register-ui.js"></script>
   <script src="assets/js/footer.js"></script>
   <script src="assets/js/nav.js"></script>
 </body>
