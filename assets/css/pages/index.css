@@ -156,9 +156,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
   .big-number{margin-bottom:6px}
   .win-becon .link{min-height:44px;margin-top:8px}
 }
-/* short: the photo needs the room more than the description */
+/* short: smaller awards and a two-line description, so the photo keeps its room */
 @media (min-width:900px) and (max-height:700px){
-  .event-desc{display:none}
+  .big-award{margin-bottom:4px;font-size:clamp(12px,1.1cqw,18px)}
+  .event-desc{margin-top:4px;-webkit-line-clamp:2;line-clamp:2}
 }
 /* very short: keep the photo in view, the title and REGISTER are enough */
 @media (min-width:900px) and (max-height:580px){
