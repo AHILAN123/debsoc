@@ -209,7 +209,7 @@
       const description = event.description || "";
 
       return `
-        <article class="history-entry history-entry--collage history-entry--${COLOURS[index % COLOURS.length]}">
+        <article id="event-${escapeHTML(event.id)}" class="history-entry history-entry--collage history-entry--${COLOURS[index % COLOURS.length]}">
           <div class="entry-layout">
             <header class="entry-head">
               <p class="entry-meta">${escapeHTML(`${date || "Undated"}, ${location}`)}</p>
@@ -244,6 +244,8 @@
       });
       const sorted = [...events].sort((a, b) => new Date(b.eventDate) - new Date(a.eventDate));
       feed.innerHTML = sorted.map(renderEvent).join("");
+      // Entries load after the page, so follow #event-<id> links here.
+      if (location.hash.startsWith("#event-")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     };
 
     const loadHistory = async () => {

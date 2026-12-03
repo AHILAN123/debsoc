@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import multer from 'multer';
 import { body, param } from 'express-validator';
 import prisma from '../config/db.js';
+import { getHomeFeatureId, setHomeFeatureId } from '../utils/homeFeature.js';
 import cloudinary from '../config/cloudinary.js';
 import { verifyToken } from '../middlewares/auth.middleware.js';
 import { requireAdmin } from '../middlewares/authorize.js';
@@ -269,6 +270,7 @@ router.delete('/codes/:id', [param('id').isUUID()], validate, async (req, res) =
 
 // 6. Get History with Verified Awardees
 router.get('/history', async (req, res) => {
+  const homeFeatureId = await getHomeFeatureId();
   const archives = await prisma.history.findMany({
     orderBy: { eventDate: 'desc' },
     include: {
@@ -279,13 +281,32 @@ router.get('/history', async (req, res) => {
       }
     }
   });
-  res.json(archives);
+  res.json(archives.map((h) => ({ ...h, featuredOnHome: h.id === homeFeatureId })));
 });
 
 // 7. Delete History
 router.delete('/history/:id', async (req, res) => {
   await prisma.history.delete({ where: { id: req.params.id } });
   res.json({ message: 'History record deleted' });
+});
+
+// 7b. Choose the archive shown on the homepage. A null historyId restores the default window.
+router.put('/home-feature', [
+  body('historyId').custom((v) => v === null || (typeof v === 'string' && v.length > 0))
+    .withMessage('historyId must be an archive id or null.')
+], validate, async (req, res) => {
+  const { historyId } = req.body;
+  try {
+    if (historyId) {
+      const exists = await prisma.history.findUnique({ where: { id: historyId }, select: { id: true } });
+      if (!exists) return res.status(404).json({ error: 'History record not found.' });
+    }
+    await setHomeFeatureId(historyId, req.user.id);
+    res.json({ historyId });
+  } catch (e) {
+    console.error('Home feature error:', e);
+    res.status(500).json({ error: 'Failed to update the homepage event.' });
+  }
 });
 
 // 8. Assign a role to another user and record the change atomically.

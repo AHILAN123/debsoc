@@ -609,6 +609,7 @@ async function loadAllHistory() {
   state.history = Array.isArray(d) ? d : [];
   state.ready.history = true;
   renderHistory();
+  renderHomeFeature();
   refreshCodeTargetOptions();
   renderOverview();
 }
@@ -631,7 +632,7 @@ function renderHistory() {
         <img class="thumb" src="${esc(thumb(h.coverImage, 128, 96))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div>
           <div class="t">${esc(h.title)}</div>
-          <div class="m"><span class="pill blue">${esc(h.eventType || "MAIN")}</span>${esc(fmtDate(h.eventDate))}, ${esc(h.location || "")}, ${claimed} of ${total} awards claimed, ${(h.images || []).length} gallery images</div>
+          <div class="m"><span class="pill blue">${esc(h.eventType || "MAIN")}</span>${h.featuredOnHome ? `<span class="pill open">On homepage</span>` : ""}${esc(fmtDate(h.eventDate))}, ${esc(h.location || "")}, ${claimed} of ${total} awards claimed, ${(h.images || []).length} gallery images</div>
           ${awardees ? `<div class="m" style="margin-top:6px">${awardees}</div>` : ""}
         </div>
         <div class="acts">
@@ -640,6 +641,30 @@ function renderHistory() {
         </div>
       </div>`;
   }).join("");
+}
+
+function renderHomeFeature() {
+  const sel = $("#home-feature-select");
+  sel.innerHTML = `<option value="">Default (BECON MUN 2026)</option>` +
+    state.history.map((h) => `<option value="${esc(h.id)}">${esc(h.title)} (${esc(fmtDate(h.eventDate))})</option>`).join("");
+  sel.value = state.history.find((h) => h.featuredOnHome)?.id || "";
+}
+
+async function saveHomeFeature() {
+  const sel = $("#home-feature-select");
+  const historyId = sel.value || null;
+  sel.disabled = true;
+  try {
+    await api("/admin/home-feature", { method: "PUT", json: { historyId } });
+    state.history.forEach((h) => { h.featuredOnHome = h.id === historyId; });
+    renderHistory();
+    toast("Homepage event updated.");
+  } catch (err) {
+    toast(err.message, "error");
+  } finally {
+    renderHomeFeature();
+    sel.disabled = false;
+  }
 }
 
 function refreshLinkSelect(current = null) {
@@ -996,6 +1021,7 @@ function initDashboard() {
   $("#ev-search").addEventListener("input", renderEvents);
   $("#ev-filter").addEventListener("change", renderEvents);
   $("#hist-search").addEventListener("input", renderHistory);
+  $("#home-feature-select").addEventListener("change", saveHomeFeature);
   $("#codes-filter-target").addEventListener("change", renderCodes);
   $("#codes-filter-status").addEventListener("change", renderCodes);
 

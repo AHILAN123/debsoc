@@ -1,5 +1,6 @@
 import express from 'express';
 import prisma from '../config/db.js';
+import { getHomeFeatureId } from '../utils/homeFeature.js';
 
 const router = express.Router();
 
@@ -29,6 +30,35 @@ router.get('/history', async (req, res) => {
   } catch (error) {
     console.error('Error fetching history:', error);
     res.status(500).json({ error: 'Failed to retrieve archive history.' });
+  }
+});
+
+// GET /api/history/featured - Archived event shown on the homepage, or null for the default
+router.get('/history/featured', async (req, res) => {
+  try {
+    const id = await getHomeFeatureId();
+    if (!id) return res.json(null);
+
+    const featured = await prisma.history.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        title: true,
+        location: true,
+        eventDate: true,
+        coverImage: true,
+        images: true,
+        awardCount: true,
+        _count: { select: { achievements: true } }
+      }
+    });
+    if (!featured) return res.json(null);
+
+    const { _count, ...event } = featured;
+    res.json({ ...event, awardCount: event.awardCount ?? _count.achievements });
+  } catch (error) {
+    console.error('Error fetching featured history:', error);
+    res.status(500).json({ error: 'Failed to retrieve the featured event.' });
   }
 });
 

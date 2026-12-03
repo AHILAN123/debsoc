@@ -132,8 +132,8 @@
 
   <section class="ticker" aria-label="DebSoc in numbers">
     <ul>
-      <li>7 Best Speaker</li>
-      <li>3 Best Delegation</li>
+      <li>9 Best Speaker</li>
+      <li>4 Best Delegations</li>
       <li>122 delegates at BECON</li>
       <li>34 institutes</li>
     </ul>
@@ -157,7 +157,7 @@
           <img class="file-img file-img-whole" src="assets/images/home/awards-feature.webp" alt="DebSoc members with their awards and certificates" width="1080" height="1350" loading="lazy" decoding="async">
           <div class="win-body">
             <h3>Awards</h3>
-            <p>7 Best Speaker and 3 Best Delegation, away from home.</p>
+            <p>9 Best Speaker and 4 Best Delegations, away from home.</p>
             <a class="link" href="timeline.html">See the record<span class="sr"> of awards</span></a>
           </div>
         </article>
@@ -339,6 +339,90 @@
         fig.addEventListener('click', open);
         fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
       });
+    })();
+  </script>
+  <script>
+    /* The becon.exe window shows the archived event chosen in the admin dashboard.
+       The markup above is the default, kept when nothing is chosen or the API is unreachable. */
+    (() => {
+      const KEY = 'debsoc_home_feature';
+      const win = document.querySelector('.win-becon');
+      const parts = {
+        bar: win.querySelector('.win-bar span'),
+        title: win.querySelector('h2'),
+        photo: win.querySelector('.becon-photo'),
+        img: win.querySelector('.becon-photo img'),
+        text: win.querySelector('p'),
+        link: win.querySelector('.link')
+      };
+      const fallback = {
+        bar: parts.bar.textContent,
+        title: parts.title.textContent,
+        photoLabel: parts.photo.getAttribute('aria-label'),
+        src: parts.img.getAttribute('src'),
+        alt: parts.img.alt,
+        text: parts.text.innerHTML,
+        linkText: parts.link.textContent,
+        href: parts.link.getAttribute('href')
+      };
+      let shown = 'null';
+
+      const setPhoto = (sources, alt) => {
+        const queue = [...sources];
+        parts.img.onerror = () => {
+          if (queue.length) { parts.img.src = queue.shift(); return; }
+          parts.photo.style.visibility = 'hidden';
+        };
+        parts.photo.style.visibility = '';
+        parts.img.alt = alt;
+        parts.photo.setAttribute('aria-label', 'View full size: ' + alt);
+        if (queue.length) parts.img.src = queue.shift();
+        else parts.photo.style.visibility = 'hidden';
+      };
+
+      const show = (event) => {
+        const key = JSON.stringify(event);
+        if (key === shown) return;
+        shown = key;
+        if (!event) {
+          parts.bar.textContent = fallback.bar;
+          parts.title.textContent = fallback.title;
+          setPhoto([fallback.src], fallback.alt);
+          parts.photo.setAttribute('aria-label', fallback.photoLabel);
+          parts.text.innerHTML = fallback.text;
+          parts.link.textContent = fallback.linkText;
+          parts.link.href = fallback.href;
+          return;
+        }
+        const date = new Date(event.eventDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+        const where = [event.location, date].filter(Boolean).join(', ') + '.';
+        parts.bar.textContent = 'event.exe';
+        parts.title.textContent = event.title;
+        setPhoto([event.coverImage, ...(event.images || [])]
+          .filter((src) => src && !src.includes('via.placeholder.com'))
+          .map((src) => src.startsWith('https://res.cloudinary.com/') ? src.replace('/image/upload/', '/image/upload/c_limit,w_1200,q_auto,f_auto/') : src), event.title);
+        parts.text.replaceChildren();
+        if (event.awardCount) {
+          const number = document.createElement('span');
+          number.className = 'big-number';
+          number.textContent = event.awardCount;
+          parts.text.append(number, (event.awardCount === 1 ? ' award. ' : ' awards. ') + where);
+        } else {
+          parts.text.textContent = where;
+        }
+        parts.link.textContent = 'Open event';
+        parts.link.href = 'history.html#event-' + encodeURIComponent(event.id);
+      };
+
+      // Last known choice first: the API can take a while to wake up.
+      try { show(JSON.parse(localStorage.getItem(KEY))); } catch { /* storage unavailable */ }
+      fetch('/api/history/featured')
+        .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then((event) => {
+          show(event);
+          try { localStorage.setItem(KEY, JSON.stringify(event)); } catch { /* storage unavailable */ }
+        })
+        .catch((error) => console.error('Featured event failed to load:', error));
     })();
   </script>
   <script src="assets/js/main.js"></script>
