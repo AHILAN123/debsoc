@@ -44,6 +44,7 @@ router.get('/history/featured', async (req, res) => {
       select: {
         id: true,
         title: true,
+        description: true,
         location: true,
         eventDate: true,
         coverImage: true,

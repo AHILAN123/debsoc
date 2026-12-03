@@ -80,7 +80,7 @@
   }
   </script>
   -->
-  <link rel="stylesheet" href="assets/css/pages/index.css?v=14">
+  <link rel="stylesheet" href="assets/css/pages/index.css?v=15">
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
@@ -416,6 +416,19 @@
         // Nothing claimed yet: there are no names to show, so just mention the count.
         const count = !lines.length && event.awardCount ? `${event.awardCount} ${event.awardCount === 1 ? 'award' : 'awards'}. ` : '';
         parts.text.append(count + where);
+        // Descriptions are light Markdown: drop the marks, CSS trims the length.
+        const description = (event.description || '')
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+          .replace(/^\s*(#{1,3}|[-*]|>)\s+/gm, '')
+          .replace(/\*/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (description) {
+          const desc = document.createElement('span');
+          desc.className = 'event-desc';
+          desc.textContent = description;
+          parts.text.append(' ', desc);
+        }
         parts.link.textContent = 'Open event';
         parts.link.href = 'history.html#event-' + encodeURIComponent(event.id);
       };
