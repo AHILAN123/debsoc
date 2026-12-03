@@ -99,6 +99,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .becon-photo img{width:100%;height:100%;object-fit:cover}
 .becon-photo:hover{transform:rotate(0) scale(1.02)}
 .big-number{display:block;color:var(--yellow);font:56px/1 var(--pixel);text-shadow:5px 5px 0 #111}
+.big-award{display:block;margin:0 0 10px;color:var(--yellow);font:clamp(16px,1.5cqw,28px)/1.25 var(--pixel);text-shadow:3px 3px 0 #111;overflow-wrap:anywhere}
 .win-becon .link{align-self:flex-start;margin-top:14px;padding:0 20px;min-height:48px;color:#fff;background:#111;font-weight:600;text-decoration:none;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
 .win-becon .link:hover{color:#111;background:#fff}
 

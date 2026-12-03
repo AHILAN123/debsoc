@@ -49,13 +49,17 @@ router.get('/history/featured', async (req, res) => {
         coverImage: true,
         images: true,
         awardCount: true,
-        _count: { select: { achievements: true } }
+        achievements: { orderBy: { awardedAt: 'asc' }, select: { position: true } }
       }
     });
     if (!featured) return res.json(null);
 
-    const { _count, ...event } = featured;
-    res.json({ ...event, awardCount: event.awardCount ?? _count.achievements });
+    const { achievements, ...event } = featured;
+    res.json({
+      ...event,
+      awardCount: event.awardCount ?? achievements.length,
+      awards: achievements.map((a) => a.position)
+    });
   } catch (error) {
     console.error('Error fetching featured history:', error);
     res.status(500).json({ error: 'Failed to retrieve the featured event.' });

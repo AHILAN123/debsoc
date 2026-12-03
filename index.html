@@ -80,7 +80,7 @@
   }
   </script>
   -->
-  <link rel="stylesheet" href="assets/css/pages/index.css?v=13">
+  <link rel="stylesheet" href="assets/css/pages/index.css?v=14">
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
@@ -402,14 +402,20 @@
           .filter((src) => src && !src.includes('via.placeholder.com'))
           .map((src) => src.startsWith('https://res.cloudinary.com/') ? src.replace('/image/upload/', '/image/upload/c_limit,w_1200,q_auto,f_auto/') : src), event.title);
         parts.text.replaceChildren();
-        if (event.awardCount) {
-          const number = document.createElement('span');
-          number.className = 'big-number';
-          number.textContent = event.awardCount;
-          parts.text.append(number, (event.awardCount === 1 ? ' award. ' : ' awards. ') + where);
-        } else {
-          parts.text.textContent = where;
-        }
+        // Claimed awards in big text, repeats grouped. Three lines at most, so the photo keeps its room.
+        const counts = new Map();
+        (event.awards || []).forEach((name) => counts.set(name, (counts.get(name) || 0) + 1));
+        const lines = [...counts].map(([name, count]) => count > 1 ? `${name} ×${count}` : name);
+        if (lines.length > 3) lines.splice(2, lines.length, `+${lines.length - 2} more`);
+        lines.forEach((line) => {
+          const award = document.createElement('span');
+          award.className = 'big-award';
+          award.textContent = line;
+          parts.text.append(award, ' ');
+        });
+        // Nothing claimed yet: there are no names to show, so just mention the count.
+        const count = !lines.length && event.awardCount ? `${event.awardCount} ${event.awardCount === 1 ? 'award' : 'awards'}. ` : '';
+        parts.text.append(count + where);
         parts.link.textContent = 'Open event';
         parts.link.href = 'history.html#event-' + encodeURIComponent(event.id);
       };
