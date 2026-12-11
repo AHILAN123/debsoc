@@ -495,8 +495,8 @@ const fillIdCard = (profile) => {
     if (profile.profileImage) {
       pic.innerHTML = `<img src="${escapeHTML(profile.profileImage)}" alt="${escapeHTML(profile.displayName)}">`;
     } else {
-      pic.textContent = initials(profile.displayName);
-      pic.classList.add("idc-pic-fallback");
+      pic.innerHTML = `<img src="assets/images/share/cat.png" alt="">`;
+      pic.classList.add("idc-pic-cat");
     }
   }
 

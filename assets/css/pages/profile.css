@@ -435,7 +435,8 @@ html.share-open { overflow: hidden; }
   background: #1c1c1c; border: 2px solid var(--pk2); border-radius: 4px;
 }
 .idc-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.idc-pic-fallback { display: grid; place-items: center; font: 700 48px var(--sans); color: var(--pk); }
+.idc-pic-cat { display: grid; place-items: center; background: #ffe3ea; }
+.idc-pic-cat img { width: 70%; height: auto; object-fit: contain; image-rendering: pixelated; }
 .idc-tape { position: absolute; z-index: 1; width: 30px; height: 30px; border: 2px dashed var(--pk2); background: rgba(255, 61, 90, .18); }
 .idc-tape.t1 { top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .idc-tape.t2 { top: 0; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
