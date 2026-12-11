@@ -480,6 +480,46 @@ const setupSelfEditing = (profile, viewer) => {
   });
 };
 
+/* Top ID card: same data as the details below, laid out like a member card. */
+const fillIdCard = (profile) => {
+  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  set("idc-name", profile.displayName);
+  set("idc-username", `@${profile.username}`);
+  set("idc-role", profile.role === "USER" ? "DebSoc member" : profile.role);
+  set("idc-awards", profile.achievements.length);
+  set("idc-regs", profile._count.registrations);
+  set("idc-stamp", initials(profile.displayName));
+
+  const pic = document.getElementById("idc-avatar");
+  if (pic) {
+    if (profile.profileImage) {
+      pic.innerHTML = `<img src="${escapeHTML(profile.profileImage)}" alt="${escapeHTML(profile.displayName)}">`;
+    } else {
+      pic.textContent = initials(profile.displayName);
+      pic.classList.add("idc-pic-fallback");
+    }
+  }
+
+  // one filled dot per award, up to three
+  document.querySelectorAll(".idc-dots i").forEach((dot, i) => dot.classList.toggle("on", i < profile.achievements.length));
+
+  // decorative barcode derived from the username so each card looks different
+  const svg = document.getElementById("idc-barcode");
+  if (svg) {
+    let seed = 0;
+    for (const ch of String(profile.username)) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    let x = 0, bars = "";
+    while (x < 120) {
+      seed = (seed * 1103515245 + 12345) >>> 0;
+      const w = 1 + (seed >>> 16) % 3;
+      const gap = 1 + (seed >>> 20) % 2;
+      bars += `<rect x="${x}" y="0" width="${w}" height="34"/>`;
+      x += w + gap;
+    }
+    svg.innerHTML = bars;
+  }
+};
+
 const loadProfile = async () => {
   const username = new URLSearchParams(window.location.search).get("u");
   if (!username) {
@@ -509,6 +549,8 @@ const loadProfile = async () => {
     } else {
       avatar.textContent = initials(profile.displayName);
     }
+
+    fillIdCard(profile);
 
     if (profile.bannerImage) {
       document.getElementById("profile-banner").style.backgroundImage = `url("${profile.bannerImage.replaceAll('"', '')}")`;

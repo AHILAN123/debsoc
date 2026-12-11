@@ -69,6 +69,38 @@
 
         <section id="profile-content" class="hidden">
 
+          <!-- ID card: summary of the profile, shown first; full details repeat below -->
+          <div class="idc-wrap">
+            <article id="id-card" class="idc" aria-label="Member ID card">
+              <div class="idc-photo">
+                <span class="idc-tape t1" aria-hidden="true"></span>
+                <span class="idc-tape t2" aria-hidden="true"></span>
+                <span class="idc-tape t3" aria-hidden="true"></span>
+                <span class="idc-tape t4" aria-hidden="true"></span>
+                <div id="idc-avatar" class="idc-pic"></div>
+              </div>
+
+              <div class="idc-info">
+                <div class="idc-head">
+                  <span class="idc-pill">ID-CARD</span>
+                  <span class="idc-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span id="idc-stamp" class="idc-stamp" aria-hidden="true"></span>
+                </div>
+                <p class="idc-line"><b>name :</b> <span id="idc-name"></span></p>
+                <p class="idc-line"><b>user :</b> <span id="idc-username"></span></p>
+                <p class="idc-line"><b>role :</b> <span id="idc-role"></span></p>
+                <p class="idc-line"><b>awards :</b> <span id="idc-awards"></span> <b class="idc-sep">regs :</b> <span id="idc-regs"></span></p>
+                <div class="idc-foot">
+                  <svg id="idc-barcode" class="idc-barcode" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  <span class="idc-slot" aria-hidden="true">DEBSOC</span>
+                </div>
+              </div>
+              <span class="idc-spark s1" aria-hidden="true">&#10022;</span>
+              <span class="idc-spark s2" aria-hidden="true">&#10022;</span>
+              <span class="idc-spark s3" aria-hidden="true">&#9825;</span>
+            </article>
+          </div>
+
           <div id="profile-banner" role="img" aria-label="Profile banner"></div>
 
           <!-- photo | identity | links -->
