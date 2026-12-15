@@ -86,10 +86,14 @@ let evCover, evGallery, evRte, histCover, histGallery, histRte;
    the output is safe to inject. renderRichText is self-contained: copy it
    into the public event/archive pages to render formatted descriptions.
    ========================================================================== */
+// Headings and **bold** are drawn in cut-out letters (assets/js/cutout-letters.js), as on event.html.
+const cutout = (text, className) => window.CutoutLetters ? window.CutoutLetters.render(text, { className }) : esc(text);
+const unesc = (v) => String(v).replace(/&(amp|lt|gt|quot|#39);/g, (m, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e]);
+
 function renderRichText(src = "") {
   const inline = (t) => esc(t)
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*\*([^*]+)\*\*/g, (m, bold) => `<strong>${cutout(unesc(bold), "cutout--bold")}</strong>`)
     .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
   let html = "", para = [], list = [];
   const flushP = () => { if (para.length) { html += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
@@ -98,7 +102,7 @@ function renderRichText(src = "") {
     const line = raw.trimEnd();
     let m;
     if (!line.trim()) { flushP(); flushL(); }
-    else if ((m = line.match(/^#{1,3}\s+(.*)/))) { flushP(); flushL(); html += `<h4>${inline(m[1])}</h4>`; }
+    else if ((m = line.match(/^#{1,3}\s+(.*)/))) { flushP(); flushL(); html += `<h4>${cutout(m[1].replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*/g, ""), "cutout--heading")}</h4>`; }
     else if ((m = line.match(/^[-*]\s+(.*)/))) { flushP(); list.push(m[1]); }
     else if ((m = line.match(/^>\s?(.*)/))) { flushP(); flushL(); html += `<blockquote>${inline(m[1])}</blockquote>`; }
     else { flushL(); para.push(line); }

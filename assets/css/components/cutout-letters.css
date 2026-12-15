@@ -1,0 +1,35 @@
+/* Cut-out letters (assets/js/cutout-letters.js). Set --cutout-h on a parent to size them. */
+.cutout { --cutout-h: 1.5em; display: inline; }
+.cutout-letters { display: inline; }
+.cutout-word { display: inline-flex; align-items: flex-end; gap: .04em; white-space: nowrap; vertical-align: middle; }
+
+.cutout-letter,
+.cutout-tile {
+  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, .45));
+}
+.cutout-letter { display: block; width: auto; height: calc(var(--cutout-h) * var(--s, 1)); max-width: none; }
+
+/* Digits and punctuation have no image: a paper tile in the same spirit */
+.cutout-tile {
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(var(--cutout-h) * .55);
+  height: calc(var(--cutout-h) * .85);
+  padding: 0 .12em;
+  font: 800 calc(var(--cutout-h) * .62)/1 'Playfair Display', Georgia, serif;
+}
+.cutout-tile--0 { color: #1f2a5c; background: #c9a6f2; }
+.cutout-tile--1 { color: #ffd23f; background: #ef2d6b; }
+.cutout-tile--2 { color: #111; background: #f7f1e3; }
+.cutout-tile--3 { color: #fff; background: #1d1d1d; }
+
+/* Text for screen readers, search and copy/paste */
+.cutout-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Where they are used */
+.cutout--title { --cutout-h: clamp(2.6rem, 7vw, 4.4rem); display: block; line-height: 1.35; }
+.cutout--heading { --cutout-h: 2.1rem; display: block; line-height: 1.5; }
+.cutout--bold { --cutout-h: 1.55em; margin: 0 .08em; }
+.cutout--title .cutout-word { gap: .06em; }
+.cutout--title .cutout-letters { word-spacing: .35em; }
