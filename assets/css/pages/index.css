@@ -94,9 +94,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .win-becon .win-body{position:relative;isolation:isolate;display:flex;flex-direction:column}
 .win-becon .win-body::before{position:absolute;z-index:-1;top:6px;right:8px;width:clamp(80px,8vw,150px);aspect-ratio:1;content:"";background:#111;clip-path:polygon(100% 50%,63.9% 55.7%,85.4% 85.4%,55.7% 63.9%,50% 100%,44.3% 63.9%,14.6% 85.4%,36.1% 55.7%,0 50%,36.1% 44.3%,14.6% 14.6%,44.3% 36.1%,50% 0,55.7% 36.1%,85.4% 14.6%,63.9% 44.3%)}
 .win-becon h2{font:14px/1.4 var(--pixel);text-shadow:3px 3px 0 rgba(0,0,0,.3)}
-.becon-photo{position:relative;display:block;padding:0;background:#fff5ea;border:7px solid #fff5ea;border-bottom-width:18px;border-radius:0;box-shadow:8px 8px 0 rgba(0,0,0,.35);transform:rotate(-3deg);cursor:zoom-in;transition:transform .18s}
-.becon-photo::after{position:absolute;inset:0;content:"";background:#ff2a1a;mix-blend-mode:multiply;opacity:.18;pointer-events:none}
-.becon-photo img{width:100%;height:100%;object-fit:cover}
+/* The photo is never cropped: the white print border wraps the image at its own shape,
+   inside whatever space the window gives it. */
+.becon-photo{position:relative;display:flex;align-items:center;justify-content:center;padding:0;background:none;border:0;border-radius:0;transform:rotate(-3deg);cursor:zoom-in;transition:transform .18s}
+.becon-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff5ea;border:7px solid #fff5ea;border-bottom-width:18px;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
 .becon-photo:hover{transform:rotate(0) scale(1.02)}
 .big-number{display:block;color:var(--yellow);font:56px/1 var(--pixel);text-shadow:5px 5px 0 #111}
 .big-award{display:block;margin:0 0 10px;color:var(--yellow);font:clamp(16px,1.5cqw,28px)/1.25 var(--pixel);text-shadow:3px 3px 0 #111;overflow-wrap:anywhere}
@@ -152,7 +153,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
   .win-welcome .register{min-height:58px;margin-top:7px}
   .win-welcome .next-session{margin-top:10px}
   .win-becon .win-bar{min-height:32px}
-  .becon-photo{border-width:5px;border-bottom-width:13px}
+  .becon-photo img{border-width:5px;border-bottom-width:13px}
   .big-number{margin-bottom:6px}
   .win-becon .link{min-height:44px;margin-top:8px}
 }
@@ -286,7 +287,8 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
   .win-welcome .next-session{margin-top:16px;font-size:17px}
   .win-becon h2{font-size:clamp(14px,4vw,20px)}
   .win-becon .win-body{padding:26px 24px 28px}
-  .becon-photo{width:calc(100% + 18px);max-width:640px;aspect-ratio:4 / 3;margin:20px 0 34px -18px}
+  .becon-photo{width:calc(100% + 18px);max-width:640px;margin:20px 0 34px -18px}
+  .becon-photo img{max-height:80svh}
   .big-number{margin:0 0 16px;font-size:clamp(64px,20vw,110px)}
   .cd{display:none}
 
