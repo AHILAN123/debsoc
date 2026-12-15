@@ -486,6 +486,7 @@ async function loadAllEvents() {
   state.events = Array.isArray(d) ? d : [];
   state.ready.events = true;
   renderEvents();
+  renderHomeFeature();
   refreshCodeTargetOptions();
   refreshLinkSelect();
   renderOverview();
@@ -513,7 +514,7 @@ function renderEvents() {
         <div>
           <div class="t">${esc(ev.title)}</div>
           <div class="m"><span class="pill blue">${esc(ev.eventType || "MAIN")}</span>${esc(fmtDT(ev.eventDate))}, ${esc(ev.location || "IIEST")}</div>
-          <div class="m">${past ? `<span class="pill">Past</span>` : `<span class="pill open">Upcoming</span>`}${photos} gallery ${photos === 1 ? "image" : "images"}</div>
+          <div class="m">${ev.featuredOnHome ? `<span class="pill open">On homepage</span>` : ""}${past ? `<span class="pill">Past</span>` : `<span class="pill open">Upcoming</span>`}${photos} gallery ${photos === 1 ? "image" : "images"}</div>
         </div>
         <div class="acts">
           <a class="btn sm" href="../event.html?id=${encodeURIComponent(ev.id)}" target="_blank" rel="noopener">View</a>
@@ -661,20 +662,30 @@ function renderHistory() {
   }).join("");
 }
 
+// Homepage window: an active event or an archive. Option values are "event:<id>" / "history:<id>".
 function renderHomeFeature() {
   const sel = $("#home-feature-select");
+  if (!sel) return;
+  const option = (kind, x) => `<option value="${kind}:${esc(x.id)}">${esc(x.title)} (${esc(fmtDate(x.eventDate))})</option>`;
   sel.innerHTML = `<option value="">Default (BECON MUN 2026)</option>` +
-    state.history.map((h) => `<option value="${esc(h.id)}">${esc(h.title)} (${esc(fmtDate(h.eventDate))})</option>`).join("");
-  sel.value = state.history.find((h) => h.featuredOnHome)?.id || "";
+    (state.events.length ? `<optgroup label="Active events">${state.events.map((e) => option("event", e)).join("")}</optgroup>` : "") +
+    (state.history.length ? `<optgroup label="Archives">${state.history.map((h) => option("history", h)).join("")}</optgroup>` : "");
+  const ev = state.events.find((e) => e.featuredOnHome);
+  const h = state.history.find((x) => x.featuredOnHome);
+  sel.value = ev ? `event:${ev.id}` : h ? `history:${h.id}` : "";
 }
 
 async function saveHomeFeature() {
   const sel = $("#home-feature-select");
-  const historyId = sel.value || null;
+  const [kind, id] = sel.value ? [sel.value.slice(0, sel.value.indexOf(":")), sel.value.slice(sel.value.indexOf(":") + 1)] : [null, null];
+  const eventId = kind === "event" ? id : null;
+  const historyId = kind === "history" ? id : null;
   sel.disabled = true;
   try {
-    await api("/admin/home-feature", { method: "PUT", json: { historyId } });
+    await api("/admin/home-feature", { method: "PUT", json: { eventId, historyId } });
+    state.events.forEach((e) => { e.featuredOnHome = e.id === eventId; });
     state.history.forEach((h) => { h.featuredOnHome = h.id === historyId; });
+    renderEvents();
     renderHistory();
     toast("Homepage event updated.");
   } catch (err) {

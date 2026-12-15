@@ -1,6 +1,6 @@
 import express from 'express';
 import prisma from '../config/db.js';
-import { getHomeFeatureId } from '../utils/homeFeature.js';
+import { getHomeFeature } from '../utils/homeFeature.js';
 
 const router = express.Router();
 
@@ -33,12 +33,23 @@ router.get('/history', async (req, res) => {
   }
 });
 
-// GET /api/history/featured - Archived event shown on the homepage, or null for the default
+// GET /api/history/featured - Event or archive shown on the homepage, or null for the default.
+// kind says which, so the homepage links to event.html or history.html.
 router.get('/history/featured', async (req, res) => {
   try {
-    const id = await getHomeFeatureId();
-    if (!id) return res.json(null);
+    const feature = await getHomeFeature();
+    if (!feature) return res.json(null);
 
+    if (feature.kind === 'event') {
+      const event = await prisma.event.findUnique({
+        where: { id: feature.id },
+        select: { id: true, title: true, description: true, location: true, eventDate: true, coverImage: true, images: true }
+      });
+      // An event that was deleted falls back to the default window.
+      return res.json(event ? { ...event, kind: 'event', awardCount: 0, awards: [] } : null);
+    }
+
+    const id = feature.id;
     const featured = await prisma.history.findUnique({
       where: { id },
       select: {
@@ -58,6 +69,7 @@ router.get('/history/featured', async (req, res) => {
     const { achievements, ...event } = featured;
     res.json({
       ...event,
+      kind: 'history',
       awardCount: event.awardCount ?? achievements.length,
       awards: achievements.map((a) => a.position)
     });

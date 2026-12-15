@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import multer from 'multer';
 import { body, param } from 'express-validator';
 import prisma from '../config/db.js';
-import { getHomeFeatureId, setHomeFeatureId } from '../utils/homeFeature.js';
+import { getHomeFeature, getHomeFeatureId, setHomeFeature } from '../utils/homeFeature.js';
 import cloudinary from '../config/cloudinary.js';
 import { verifyToken } from '../middlewares/auth.middleware.js';
 import { requireAdmin } from '../middlewares/authorize.js';
@@ -75,10 +75,11 @@ async function findMediaUsage(publicId) {
 
 // 1. Get All Events
 router.get('/events', async (req, res) => {
-  const events = await prisma.event.findMany({
-    orderBy: { eventDate: 'desc' }
-  });
-  res.json(events);
+  const [events, feature] = await Promise.all([
+    prisma.event.findMany({ orderBy: { eventDate: 'desc' } }),
+    getHomeFeature()
+  ]);
+  res.json(events.map((e) => ({ ...e, featuredOnHome: feature?.kind === 'event' && feature.id === e.id })));
 });
 
 // 2. Create New Event
@@ -182,6 +183,12 @@ router.post('/events/:id/archive', async (req, res) => {
 
     // Remove from active events
     await prisma.event.delete({ where: { id } });
+
+    // If this event was on the homepage, show its archive entry there instead.
+    const feature = await getHomeFeature();
+    if (feature?.kind === 'event' && feature.id === id) {
+      await setHomeFeature({ kind: 'history', id: history.id }, req.user.id);
+    }
 
     res.json({ message: 'Event archived to history successfully', history });
   } catch (e) {
@@ -301,19 +308,24 @@ router.delete('/history/:id', async (req, res) => {
   res.json({ message: 'History record deleted' });
 });
 
-// 7b. Choose the archive shown on the homepage. A null historyId restores the default window.
+// 7b. Choose what the homepage shows: an active event ({ eventId }), an archive ({ historyId }),
+// or neither (both null/absent) to restore the default window.
 router.put('/home-feature', [
-  body('historyId').custom((v) => v === null || (typeof v === 'string' && v.length > 0))
-    .withMessage('historyId must be an archive id or null.')
+  body('historyId').optional({ values: 'null' }).isString().notEmpty().withMessage('historyId must be an archive id or null.'),
+  body('eventId').optional({ values: 'null' }).isString().notEmpty().withMessage('eventId must be an event id or null.')
 ], validate, async (req, res) => {
-  const { historyId } = req.body;
+  const { historyId, eventId } = req.body;
+  if (historyId && eventId) return res.status(400).json({ error: 'Choose an event or an archive, not both.' });
   try {
-    if (historyId) {
+    if (eventId) {
+      const exists = await prisma.event.findUnique({ where: { id: eventId }, select: { id: true } });
+      if (!exists) return res.status(404).json({ error: 'Event not found.' });
+    } else if (historyId) {
       const exists = await prisma.history.findUnique({ where: { id: historyId }, select: { id: true } });
       if (!exists) return res.status(404).json({ error: 'History record not found.' });
     }
-    await setHomeFeatureId(historyId, req.user.id);
-    res.json({ historyId });
+    await setHomeFeature(eventId ? { kind: 'event', id: eventId } : historyId ? { kind: 'history', id: historyId } : null, req.user.id);
+    res.json({ eventId: eventId || null, historyId: historyId || null });
   } catch (e) {
     console.error('Home feature error:', e);
     res.status(500).json({ error: 'Failed to update the homepage event.' });

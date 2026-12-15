@@ -80,7 +80,7 @@
   }
   </script>
   -->
-  <link rel="stylesheet" href="assets/css/pages/index.css?v=16">
+  <link rel="stylesheet" href="assets/css/pages/index.css?v=17">
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
@@ -342,7 +342,7 @@
     })();
   </script>
   <script>
-    /* The becon.exe window shows the archived event chosen in the admin dashboard.
+    /* The becon.exe window shows the event or archive chosen in the admin dashboard.
        The markup above is the default, kept when nothing is chosen or the API is unreachable. */
     (() => {
       const KEY = 'debsoc_home_feature';
@@ -430,7 +430,10 @@
           parts.text.append(' ', desc);
         }
         parts.link.textContent = 'Open event';
-        parts.link.href = 'history.html#event-' + encodeURIComponent(event.id);
+        // An active event opens its details page; an archive opens its entry in the history.
+        parts.link.href = event.kind === 'event'
+          ? 'event.html?id=' + encodeURIComponent(event.id)
+          : 'history.html#event-' + encodeURIComponent(event.id);
       };
 
       // Last known choice first: the API can take a while to wake up.
