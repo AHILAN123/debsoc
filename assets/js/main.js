@@ -64,21 +64,6 @@ const fetchEvents = async () => {
   return await res.json();
 };
 
-const registerForEvent = async (eventId) => {
-  if (!isAuthenticated()) throw new Error("Please log in to register for this debate.");
-
-  const res = await apiFetch(`${API_BASE}/events/${eventId}/register`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    }
-  });
-
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Event registration failed");
-  return data;
-};
-
 // --- Achievement / Winner Code API Calls ---
 const redeemWinnerCode = async (code) => {
   if (!isAuthenticated()) throw new Error("Please log in to redeem an award.");
@@ -119,7 +104,6 @@ window.logoutUser = logoutUser;
 window.loginUser = loginUser;
 window.registerUser = registerUser;
 window.fetchEvents = fetchEvents;
-window.registerForEvent = registerForEvent;
 window.redeemWinnerCode = redeemWinnerCode;
 
 // ----- About Us scroll / navigate -----

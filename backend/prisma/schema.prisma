@@ -30,7 +30,6 @@ model User {
   achievements  Achievement[]
   auditLogs     AuditLog[]         @relation("AuditActor")
   comments      Comment[]
-  registrations EventParticipant[]
   otps          OtpVerification[]
   resetOtps     PasswordResetOtp[]
 
@@ -85,15 +84,14 @@ model Event {
   description          String
   organizerId          String             @map("organizer_id")
   eventDate            DateTime           @map("event_date")
-  registrationDeadline DateTime           @map("registration_deadline")
   location             String
   coverImage           String             @default("https://via.placeholder.com/600x400") @map("cover_image")
+  images               String[]           @default([])
   status               EventStatus        @default(UPCOMING)
   createdAt            DateTime           @default(now()) @map("created_at")
   eventType            EventType          @default(MAIN) @map("event_type")
   achievements         Achievement[]
   comments             Comment[]
-  participants         EventParticipant[]
   historyEntry         History?
   winnerCodes          WinnerCode[]
 
@@ -117,18 +115,6 @@ model History {
   winnerCodes  WinnerCode[]
 
   @@map("history")
-}
-
-model EventParticipant {
-  id           String   @id @default(uuid())
-  eventId      String   @map("event_id")
-  userId       String   @map("user_id")
-  registeredAt DateTime @default(now()) @map("registered_at")
-  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([eventId, userId])
-  @@map("event_participants")
 }
 
 model WinnerCode {

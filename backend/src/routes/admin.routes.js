@@ -49,15 +49,21 @@ const toMedia = (r) => ({
   createdAt: r.created_at
 });
 
-// Where an image URL is currently referenced (event covers, archive covers/galleries)
+// Gallery URLs as sent by the dashboard: http(s) strings only, at most 24.
+const cleanImages = (list) => (Array.isArray(list) ? list : [])
+  .filter((u) => typeof u === 'string' && /^https?:\/\//.test(u.trim()))
+  .map((u) => u.trim())
+  .slice(0, 24);
+
+// Where an image URL is currently referenced (event covers/galleries, archive covers/galleries)
 async function findMediaUsage(publicId) {
   const [events, archives] = await Promise.all([
-    prisma.event.findMany({ select: { title: true, coverImage: true } }),
+    prisma.event.findMany({ select: { title: true, coverImage: true, images: true } }),
     prisma.history.findMany({ select: { title: true, coverImage: true, images: true } })
   ]);
   const usage = [];
   events.forEach((e) => {
-    if (e.coverImage && e.coverImage.includes(publicId)) usage.push({ type: 'event', title: e.title });
+    if ((e.coverImage && e.coverImage.includes(publicId)) || e.images.some((u) => u.includes(publicId))) usage.push({ type: 'event', title: e.title });
   });
   archives.forEach((h) => {
     if ((h.coverImage && h.coverImage.includes(publicId)) || h.images.some((u) => u.includes(publicId))) {
@@ -67,28 +73,33 @@ async function findMediaUsage(publicId) {
   return usage;
 }
 
-// 1. Get All Events (now includes registration counts)
+// 1. Get All Events
 router.get('/events', async (req, res) => {
   const events = await prisma.event.findMany({
-    orderBy: { eventDate: 'desc' },
-    include: { _count: { select: { participants: true } } }
+    orderBy: { eventDate: 'desc' }
   });
   res.json(events);
 });
 
 // 2. Create New Event
 router.post('/events', async (req, res) => {
-  const { title, description, eventType, eventDate, registrationDeadline, location, coverImage } = req.body;
+  const { title, description, eventType, eventDate, location, coverImage, images } = req.body;
+  if (![title, description, location].every((v) => typeof v === 'string' && v.trim())) {
+    return res.status(400).json({ error: 'Title, description and location are required.' });
+  }
+  if (Number.isNaN(new Date(eventDate).getTime())) {
+    return res.status(400).json({ error: 'A valid event date is required.' });
+  }
   try {
     const event = await prisma.event.create({
       data: {
-        title,
-        description,
+        title: title.trim(),
+        description: description.trim(),
         eventType: eventType || 'MAIN',
         eventDate: new Date(eventDate),
-        registrationDeadline: new Date(registrationDeadline),
-        location,
+        location: location.trim(),
         coverImage: coverImage || undefined,
+        images: cleanImages(images),
         organizerId: req.user.id
       }
     });
@@ -98,18 +109,17 @@ router.post('/events', async (req, res) => {
   }
 });
 
-// 2b. Update Event (NEW — the dashboard already called PUT /events/:id but the route did not exist)
+// 2b. Update Event
 router.put('/events/:id', async (req, res) => {
   const { id } = req.params;
-  const { title, description, eventType, eventDate, registrationDeadline, location, coverImage } = req.body;
+  const { title, description, eventType, eventDate, location, coverImage, images } = req.body;
 
   if (![title, description, location].every((v) => typeof v === 'string' && v.trim())) {
     return res.status(400).json({ error: 'Title, description and location are required.' });
   }
   const date = new Date(eventDate);
-  const deadline = new Date(registrationDeadline);
-  if (Number.isNaN(date.getTime()) || Number.isNaN(deadline.getTime())) {
-    return res.status(400).json({ error: 'Valid event date and registration deadline are required.' });
+  if (Number.isNaN(date.getTime())) {
+    return res.status(400).json({ error: 'A valid event date is required.' });
   }
 
   try {
@@ -120,9 +130,9 @@ router.put('/events/:id', async (req, res) => {
         description: description.trim(),
         eventType: eventType || undefined,
         eventDate: date,
-        registrationDeadline: deadline,
         location: location.trim(),
-        coverImage: coverImage || undefined
+        coverImage: coverImage || undefined,
+        ...(Array.isArray(images) ? { images: cleanImages(images) } : {})
       }
     });
     res.json(event);
@@ -154,6 +164,7 @@ router.post('/events/:id/archive', async (req, res) => {
         eventType: event.eventType,
         location: event.location,
         coverImage: event.coverImage,
+        images: event.images,
         eventDate: event.eventDate
       }
     });

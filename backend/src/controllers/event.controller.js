@@ -4,10 +4,24 @@ import crypto from "crypto";
 // Helper: Secure code generation + SHA-256 hash
 const generateCode = () => `DEB-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 const hashSecret = (code) => crypto.createHash("sha256").update(code.trim()).digest("hex");
+const cleanImages = (list) => list.filter((u) => typeof u === "string" && /^https?:\/\//.test(u.trim())).map((u) => u.trim()).slice(0, 24);
+
+// Fields the public event pages need
+const PUBLIC_EVENT_FIELDS = {
+  id: true,
+  title: true,
+  description: true,
+  eventType: true,
+  eventDate: true,
+  location: true,
+  coverImage: true,
+  images: true
+};
+
 // PUT /api/events/:id (Admin only)
 export const updateEvent = async (req, res) => {
   const { id: eventId } = req.params;
-  const { title, description, eventDate, registrationDeadline, location, coverImage } = req.body;
+  const { title, description, eventDate, location, coverImage, images } = req.body;
 
   try {
     const existing = await prisma.event.findUnique({ where: { id: eventId } });
@@ -21,9 +35,9 @@ export const updateEvent = async (req, res) => {
         ...(title && { title }),
         ...(description && { description }),
         ...(eventDate && { eventDate: new Date(eventDate) }),
-        ...(registrationDeadline && { registrationDeadline: new Date(registrationDeadline) }),
         ...(location && { location }),
-        ...(coverImage && { coverImage })
+        ...(coverImage && { coverImage }),
+        ...(Array.isArray(images) && { images: cleanImages(images) })
       }
     });
 
@@ -77,7 +91,8 @@ export const generateEventWinnerCodes = async (req, res) => {
 export const getEvents = async (req, res) => {
   try {
     const events = await prisma.event.findMany({
-      orderBy: { eventDate: "asc" }
+      orderBy: { eventDate: "asc" },
+      select: PUBLIC_EVENT_FIELDS
     });
     res.json(events);
   } catch (err) {
@@ -85,10 +100,24 @@ export const getEvents = async (req, res) => {
   }
 };
 
+// GET /api/events/:id — one event for the details page
+export const getEventById = async (req, res) => {
+  try {
+    const event = await prisma.event.findUnique({
+      where: { id: String(req.params.id) },
+      select: PUBLIC_EVENT_FIELDS
+    });
+    if (!event) return res.status(404).json({ error: "Event not found." });
+    res.json(event);
+  } catch (err) {
+    res.status(500).json({ error: "Failed to load the event." });
+  }
+};
+
 // Create a new event
 export const createEvent = async (req, res) => {
   try {
-    const { title, description, eventDate, registrationDeadline, location, coverImage } = req.body;
+    const { title, description, eventDate, location, coverImage, images } = req.body;
 
     const event = await prisma.event.create({
       data: {
@@ -96,40 +125,14 @@ export const createEvent = async (req, res) => {
         description,
         organizerId: req.user.id,
         eventDate: new Date(eventDate),
-        registrationDeadline: new Date(registrationDeadline),
         location,
-        coverImage: coverImage || "https://via.placeholder.com/600x400"
+        coverImage: coverImage || "https://via.placeholder.com/600x400",
+        images: Array.isArray(images) ? cleanImages(images) : []
       }
     });
 
     res.status(201).json({ message: "Event created successfully", event });
   } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-};
-
-// Register user for an event
-export const registerForEvent = async (req, res) => {
-  const { id: eventId } = req.params;
-  const userId = req.user.id;
-
-  try {
-    const event = await prisma.event.findUnique({ where: { id: eventId } });
-    if (!event) return res.status(404).json({ error: "Event not found" });
-
-    if (new Date() > new Date(event.registrationDeadline)) {
-      return res.status(400).json({ error: "Registration deadline has passed." });
-    }
-
-    const registration = await prisma.eventParticipant.create({
-      data: { eventId, userId }
-    });
-
-    res.status(201).json({ message: "Registered successfully!", registration });
-  } catch (err) {
-    if (err.code === "P2002") {
-      return res.status(409).json({ error: "You are already registered for this event." });
-    }
     res.status(500).json({ error: err.message });
   }
 };

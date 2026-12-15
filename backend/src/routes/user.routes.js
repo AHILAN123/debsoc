@@ -231,7 +231,7 @@ router.get("/:username", async (req, res) => {
 						history: { select: { title: true, eventDate: true, location: true, coverImage: true } }
 					}
 				},
-				_count: { select: { registrations: true, comments: true } }
+				_count: { select: { comments: true } }
 			}
 		});
 

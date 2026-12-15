@@ -26,12 +26,11 @@ flowchart TD
     Admin --> Verify
     Cookie --> Verify
     Verify --> Role{Role check}
-    Role -->|USER| Student[Register for event or redeem code]
+    Role -->|USER| Student[Redeem winner code]
     Role -->|ORGANIZER| Organize[Create/update events and mint codes]
     Role -->|ADMIN| AdminOps[All organizer operations plus role assignment]
 
     Student --> EventDB[(events)]
-    Student --> ParticipantDB[(event_participants)]
     Student --> WinnerDB[(winner_codes)]
     Student --> AchievementDB[(achievements)]
     Organize --> EventDB
@@ -44,11 +43,10 @@ flowchart TD
 
 | Operation | Anonymous | USER | ORGANIZER | ADMIN | Database writes |
 |---|---:|---:|---:|---:|---|
-| Read active events | Yes | Yes | Yes | Yes | None |
+| Read active events and event details | Yes | Yes | Yes | Yes | None |
 | Read public history | Yes | Yes | Yes | Yes | None |
 | Login | Yes | Yes | Yes | Yes | None |
 | Register and verify OTP | Yes | Yes | Yes | Yes | `users` |
-| Register for an event | No | Yes | Yes | Yes | `event_participants` |
 | Redeem a winner code | No | Yes | Yes | Yes | `winner_codes`, `achievements` |
 | Create an event | No | No | Yes | Yes | `events` |
 | Update an event | No | No | Yes | Yes | `events` |
@@ -87,8 +85,6 @@ flowchart LR
 ```mermaid
 erDiagram
     USER ||--o{ OTP_VERIFICATION : verifies
-    USER ||--o{ EVENT_PARTICIPANT : registers
-    EVENT ||--o{ EVENT_PARTICIPANT : has
     USER ||--o{ ACHIEVEMENT : earns
     EVENT ||--o{ ACHIEVEMENT : awards
     HISTORY ||--o{ ACHIEVEMENT : archives
@@ -103,11 +99,10 @@ erDiagram
 ### Important invariants
 
 - `User.email` and `User.username` are unique.
-- An event/user pair can occur only once because of `EventParticipant @@unique([eventId, userId])`.
 - A winner code hash is unique and an achievement can use a winner code only once.
 - A winner code belongs to exactly one target in application logic: `eventId` or `historyId`.
 - An archived event currently relinks its achievements and winner codes to history before deleting the event.
-- `onDelete: Cascade` can remove participants, winner codes, comments, or achievements. Test destructive operations only on a disposable database.
+- `onDelete: Cascade` can remove winner codes, comments, or achievements. Test destructive operations only on a disposable database.
 
 ## Stress Test Usage
 

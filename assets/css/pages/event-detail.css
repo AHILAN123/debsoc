@@ -1,0 +1,30 @@
+/* Event details page (event.html). Utility classes come from Tailwind; this file covers
+   the admin-written description and the photo viewer. */
+.font-serif-title { font-family: 'Playfair Display', serif; }
+.font-sans-body { font-family: 'Montserrat', sans-serif; }
+.font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+/* Description: light Markdown rendered to HTML (see renderRichText in event.html) */
+.event-rt { color: #d6d3cd; font-size: 1rem; line-height: 1.8; }
+.event-rt > * + * { margin-top: 1.1em; }
+.event-rt h4 { margin-top: 1.8em; color: #fff; font: 700 1.35rem/1.3 'Playfair Display', serif; }
+.event-rt strong { color: #fff; font-weight: 600; }
+.event-rt em { font-style: italic; }
+.event-rt a { color: #DAA520; text-decoration: underline; text-underline-offset: 3px; }
+.event-rt a:hover { color: #fff; }
+.event-rt ul { padding-left: 1.3em; list-style: disc; }
+.event-rt li + li { margin-top: .4em; }
+.event-rt li::marker { color: #DAA520; }
+.event-rt blockquote { padding: .2em 0 .2em 1.1em; border-left: 3px solid #DAA520; color: #f2efe9; font: italic 1.15rem/1.6 'Playfair Display', serif; }
+
+/* Gallery */
+.event-photo { cursor: zoom-in; }
+.event-photo:focus-visible { outline: 2px solid #DAA520; outline-offset: 3px; }
+
+/* Full-screen photo viewer */
+.event-viewer { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 56px 18px 18px; color: #fff; background: rgba(8, 8, 8, .97); border: 0; }
+.event-viewer[open] { display: grid; place-items: center; }
+.event-viewer::backdrop { background: rgba(0, 0, 0, .9); }
+.event-viewer img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.event-viewer-close { position: absolute; top: 12px; right: 16px; padding: 8px 14px; color: #fff; background: #222; border: 1px solid rgba(255, 255, 255, .4); border-radius: 6px; font: 12px 'JetBrains Mono', monospace; cursor: pointer; }
+.event-viewer-close:focus-visible { outline: 2px solid #DAA520; outline-offset: 3px; }

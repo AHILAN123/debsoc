@@ -78,7 +78,7 @@ const state = {
   ready: { events: false, history: false, codes: false },
   sessionCodes: []
 };
-let evCover, evRte, histCover, histGallery, histRte;
+let evCover, evGallery, evRte, histCover, histGallery, histRte;
 
 /* ==========================================================================
    Rich text: stored as light Markdown in the existing `description` string.
@@ -488,18 +488,18 @@ function renderEvents() {
   if (!rows.length) { list.innerHTML = `<div class="empty">No events match this search.</div>`; return; }
 
   list.innerHTML = rows.map((ev) => {
-    const open = new Date(ev.registrationDeadline) > now;
     const past = new Date(ev.eventDate) < now;
-    const regs = ev._count?.participants ?? 0;
+    const photos = (ev.images || []).length;
     return `
       <div class="item">
         <img class="thumb" src="${esc(thumb(ev.coverImage, 128, 96))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div>
           <div class="t">${esc(ev.title)}</div>
           <div class="m"><span class="pill blue">${esc(ev.eventType || "MAIN")}</span>${esc(fmtDT(ev.eventDate))}, ${esc(ev.location || "IIEST")}</div>
-          <div class="m">${open ? `<span class="pill open">Registration open</span>closes ${esc(fmtDT(ev.registrationDeadline))}` : `<span class="pill">Registration closed</span>`}${past ? `<span class="pill">Past</span>` : ""}${regs} registered</div>
+          <div class="m">${past ? `<span class="pill">Past</span>` : `<span class="pill open">Upcoming</span>`}${photos} gallery ${photos === 1 ? "image" : "images"}</div>
         </div>
         <div class="acts">
+          <a class="btn sm" href="../event.html?id=${encodeURIComponent(ev.id)}" target="_blank" rel="noopener">View</a>
           <button class="btn sm" data-action="edit-event" data-id="${esc(ev.id)}">Edit</button>
           <button class="btn sm" data-action="archive-event" data-id="${esc(ev.id)}">Archive</button>
           <button class="btn sm danger" data-action="delete-event" data-id="${esc(ev.id)}">Delete</button>
@@ -510,14 +510,14 @@ function renderEvents() {
 
 function updateEventPreview() {
   if (!evCover) return;
-  const date = $("#ev-date").value, deadline = $("#ev-deadline").value;
+  const date = $("#ev-date").value;
   paintPreview($("#ev-preview"), {
     cover: evCover.get()[0],
     type: $("#ev-type").value,
     title: $("#ev-title").value.trim(),
-    meta: [date && fmtDT(date), $("#ev-location").value.trim(), deadline && `Register by ${fmtDT(deadline)}`],
-    warn: date && deadline && new Date(deadline) > new Date(date) ? "The registration deadline is after the event date." : "",
-    body: evRte.get()
+    meta: [date && fmtDT(date), $("#ev-location").value.trim()],
+    body: evRte.get(),
+    gallery: evGallery.get()
   });
 }
 
@@ -527,6 +527,7 @@ function resetEventForm() {
   $("#save-event-btn").textContent = "Save event";
   $("#event-editor-form").reset();
   evCover.set([]);
+  evGallery.set([]);
   evRte.set("");
   updateEventPreview();
 }
@@ -539,9 +540,9 @@ function openEventForm(ev = null) {
     $("#ev-title").value = ev.title;
     $("#ev-type").value = ev.eventType || "MAIN";
     $("#ev-date").value = toLocalInput(ev.eventDate);
-    $("#ev-deadline").value = toLocalInput(ev.registrationDeadline);
     $("#ev-location").value = ev.location || "";
     evCover.set(ev.coverImage ? [ev.coverImage] : []);
+    evGallery.set(Array.isArray(ev.images) ? ev.images : []);
     evRte.set(ev.description || "");
     $("#save-event-btn").textContent = "Update event";
   }
@@ -556,17 +557,17 @@ async function handleEventSubmit(e) {
   const title = $("#ev-title").value.trim();
   const description = evRte.get().trim();
   const location = $("#ev-location").value.trim();
-  if (!title || !description || !location || !$("#ev-date").value || !$("#ev-deadline").value) {
-    return toast("Title, date, deadline, venue and description are required.", "error");
+  if (!title || !description || !location || !$("#ev-date").value) {
+    return toast("Title, date, venue and description are required.", "error");
   }
   const payload = {
     title,
     eventType: $("#ev-type").value,
     description,
     eventDate: toISO($("#ev-date").value),
-    registrationDeadline: toISO($("#ev-deadline").value),
     location,
-    coverImage: evCover.get()[0] || undefined
+    coverImage: evCover.get()[0] || undefined,
+    images: evGallery.get()
   };
   const btn = $("#save-event-btn");
   btn.disabled = true;
@@ -593,7 +594,7 @@ async function archiveEvent(id) {
 }
 
 async function deleteEvent(id) {
-  if (!confirm("Permanently delete this event? Registrations and any award codes minted for it are removed too.")) return;
+  if (!confirm("Permanently delete this event? Any award codes minted for it are removed too.")) return;
   try {
     await api(`/admin/events/${id}`, { method: "DELETE" });
     toast("Event deleted.");
@@ -907,24 +908,22 @@ function renderOverview() {
   const { events, history, codes, ready, media } = state;
   const now = Date.now();
   const v = (flag, val) => (flag ? val : "–");
-  const regs = events.reduce((n, e) => n + (e._count?.participants || 0), 0);
   const upcoming = events.filter((e) => new Date(e.eventDate) > now).length;
   const claimed = codes.filter((c) => c.isRedeemed).length;
   const stat = (val, label, cls = "") => `<div class="stat ${cls}"><b>${esc(val)}</b><span>${esc(label)}</span></div>`;
   $("#stats").innerHTML =
-    stat(v(ready.events, regs), "Registrations across active events", "lead") +
-    stat(v(ready.events, events.length), ready.events ? `Active events, ${upcoming} upcoming` : "Active events") +
+    stat(v(ready.events, events.length), ready.events ? `Active events, ${upcoming} upcoming` : "Active events", "lead") +
     stat(v(ready.history, history.length), "Archived events") +
     stat(v(ready.codes, `${claimed} / ${codes.length}`), "Award codes claimed") +
     stat(v(media.loaded, media.total), "Media files");
 
-  const closing = events.filter((e) => new Date(e.registrationDeadline) > now)
-    .sort((a, b) => new Date(a.registrationDeadline) - new Date(b.registrationDeadline)).slice(0, 4);
+  const closing = events.filter((e) => new Date(e.eventDate) > now)
+    .sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate)).slice(0, 4);
   $("#ov-closing").innerHTML = closing.length ? closing.map((e) => `
     <div class="item nothumb"><div><div class="t">${esc(e.title)}</div>
-      <div class="m">closes ${esc(fmtDT(e.registrationDeadline))}, ${e._count?.participants ?? 0} registered</div></div>
+      <div class="m">${esc(fmtDT(e.eventDate))}, ${esc(e.location || "IIEST")}</div></div>
       <div class="acts"><button class="btn sm" data-action="edit-event" data-id="${esc(e.id)}">Edit</button></div></div>`).join("")
-    : `<div class="empty">${ready.events ? "No events with open registration." : "Loading…"}</div>`;
+    : `<div class="empty">${ready.events ? "No upcoming events." : "Loading…"}</div>`;
 
   $("#ov-archives").innerHTML = history.length ? history.slice(0, 4).map((h) => `
     <div class="item nothumb"><div><div class="t">${esc(h.title)}</div>
@@ -1001,6 +1000,7 @@ function initDashboard() {
 
   // Editors
   evCover = createImageField($("#ev-cover"), { onChange: updateEventPreview });
+  evGallery = createImageField($("#ev-gallery"), { multiple: true, max: 24, onChange: updateEventPreview });
   evRte = createRichEditor($("#ev-rte"), { onChange: updateEventPreview, placeholder: "Asian Parliamentary, 3v3 format, open to all first-year scholars…" });
   histCover = createImageField($("#hist-cover"), { onChange: updateHistoryPreview });
   histGallery = createImageField($("#hist-gallery"), { multiple: true, max: 12, onChange: updateHistoryPreview });
@@ -1013,7 +1013,7 @@ function initDashboard() {
   $("#close-history-form-btn").addEventListener("click", () => hForm.classList.add("hidden"));
   evForm.addEventListener("submit", handleEventSubmit);
   hForm.addEventListener("submit", handleHistorySubmit);
-  ["#ev-title", "#ev-type", "#ev-date", "#ev-deadline", "#ev-location"].forEach((s) => $(s).addEventListener("input", updateEventPreview));
+  ["#ev-title", "#ev-type", "#ev-date", "#ev-location"].forEach((s) => $(s).addEventListener("input", updateEventPreview));
   ["#hist-title", "#hist-type", "#hist-date", "#hist-location", "#hist-award-count"].forEach((s) => $(s).addEventListener("input", updateHistoryPreview));
   updateEventPreview();
   updateHistoryPreview();

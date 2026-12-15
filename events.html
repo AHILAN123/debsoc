@@ -85,8 +85,6 @@
 </head>
 <body class="editorial-page min-h-screen bg-[#0B0C10] font-sans-body text-[#FAF7F2] flex flex-col justify-between selection:bg-[#DAA520] selection:text-[#800020]">
 
-  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-lg text-xs font-mono-code shadow-2xl border transition-all duration-300 transform"></div>
-
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
     
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-neutral-800 gap-4">
@@ -237,6 +235,25 @@
       window.location.reload();
     }
 
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+
+    // Descriptions are light Markdown (written in the admin editor): drop the marks for the card excerpt.
+    const plainText = (src) => String(src || "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/^\s*(#{1,3}|[-*]|>)\s+/gm, "")
+      .replace(/\*/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const usableImage = (src) => typeof src === "string" && /^https?:\/\//.test(src) && !src.includes("via.placeholder.com");
+
+    // Cloudinary serves a card-sized copy instead of the full upload.
+    const cardImage = (src) => src.startsWith("https://res.cloudinary.com/")
+      ? src.replace("/image/upload/", "/image/upload/c_fill,w_800,h_450,q_auto,f_auto/")
+      : src;
+
     // 2. Fetch Active Tournaments
     async function fetchTournaments() {
       const grid = document.getElementById("events-grid");
@@ -258,135 +275,64 @@
         }
 
         grid.innerHTML = events.map(ev => renderEventCard(ev)).join("");
-        bindRegistrationHandlers();
       } catch (err) {
         grid.innerHTML = `
           <div class="col-span-full border border-red-900/40 bg-red-950/20 p-8 rounded-xl text-center">
-            <p class="text-sm text-red-300 font-mono-code">${err.message || "Failed to load tournament feed."}</p>
+            <p class="text-sm text-red-300 font-mono-code">${escapeHTML(err.message || "Failed to load tournament feed.")}</p>
           </div>
         `;
       }
     }
 
-    // 3. Render Card HTML
+    // 3. Render Card HTML: the whole card opens the details page
     function renderEventCard(ev) {
-      const dateFormatted = new Date(ev.eventDate).toLocaleDateString("en-US", {
+      const date = new Date(ev.eventDate);
+      const dateFormatted = Number.isNaN(date.getTime()) ? "To be announced" : date.toLocaleDateString("en-US", {
         month: "short",
         day: "numeric",
         year: "numeric"
       });
-
-      const deadline = new Date(ev.registrationDeadline);
-      const isExpired = new Date() > deadline;
+      const cover = [ev.coverImage, ...(Array.isArray(ev.images) ? ev.images : [])].find(usableImage);
+      const photos = (Array.isArray(ev.images) ? ev.images : []).filter(usableImage).length;
+      const href = `event.html?id=${encodeURIComponent(ev.id)}`;
 
       return `
-        <div class="border border-neutral-800/90 bg-[#12141a] hover:border-[#DAA520]/50 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 group shadow-lg">
+        <a href="${href}" class="border border-neutral-800/90 bg-[#12141a] hover:border-[#DAA520]/50 focus-visible:border-[#DAA520] focus-visible:outline-none rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 group shadow-lg">
           <div>
             <div class="relative h-44 w-full overflow-hidden bg-neutral-900">
-              <img 
-                src="${ev.coverImage || 'https://images.unsplash.com/photo-1544531585-9847b68c8c86'}" 
-                alt="${ev.title}" 
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85"
-              />
+              ${cover
+                ? `<img src="${escapeHTML(cardImage(cover))}" alt="${escapeHTML(ev.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />`
+                : `<div class="w-full h-full flex items-center justify-center font-serif-title text-2xl tracking-widest text-[#DAA520]/40">DEBSOC</div>`}
               <div class="absolute top-3 left-3 bg-[#0B0C10]/80 backdrop-blur-md border border-[#DAA520]/30 px-2.5 py-1 rounded text-[10px] font-mono-code text-[#DAA520]">
-                ${ev.location || "IIEST Campus"}
+                ${escapeHTML(ev.location || "IIEST Campus")}
               </div>
             </div>
 
             <div class="p-5">
               <div class="text-[11px] font-mono-code text-neutral-400 mb-2">
-                DATE: ${dateFormatted}
+                DATE: ${escapeHTML(dateFormatted)}
               </div>
               <h3 class="text-lg font-bold text-white font-serif-title mb-2 group-hover:text-[#DAA520] transition-colors">
-                ${ev.title}
+                ${escapeHTML(ev.title)}
               </h3>
               <p class="text-xs text-neutral-400 font-light line-clamp-3 leading-relaxed">
-                ${ev.description}
+                ${escapeHTML(plainText(ev.description))}
               </p>
             </div>
           </div>
 
           <div class="p-5 pt-0">
             <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between gap-2">
-              <span class="text-[10px] font-mono-code ${isExpired ? 'text-red-400' : 'text-neutral-500'}">
-                ${isExpired ? 'Closed' : 'Deadline: ' + deadline.toLocaleDateString()}
+              <span class="text-[10px] font-mono-code text-neutral-500">
+                ${photos ? `${photos} ${photos === 1 ? "photo" : "photos"}` : ""}
               </span>
-
-              <button 
-                data-id="${ev.id}" 
-                ${isExpired ? 'disabled' : ''} 
-                class="register-btn text-xs font-semibold px-4 py-2 rounded-lg transition-all shadow-sm ${
-                  isExpired 
-                    ? 'bg-neutral-800 text-neutral-500 cursor-not-allowed' 
-                    : 'bg-[#DAA520] hover:bg-[#c49219] text-[#800020] active:scale-95'
-                }"
-              >
-                Register
-              </button>
+              <span class="text-xs font-semibold px-4 py-2 rounded-lg bg-[#DAA520] group-hover:bg-[#c49219] text-[#800020] transition-all shadow-sm">
+                Learn details &rarr;
+              </span>
             </div>
           </div>
-        </div>
+        </a>
       `;
-    }
-
-    // 4. Attach API Registration Click
-    function bindRegistrationHandlers() {
-      document.querySelectorAll(".register-btn").forEach(btn => {
-        btn.addEventListener("click", async (e) => {
-          const eventId = e.currentTarget.getAttribute("data-id");
-          if (!localStorage.getItem("debsoc_user")) {
-            triggerToast("Please login with your IIEST student email to register.", "error");
-            setTimeout(() => { window.location.href = "register.html"; }, 1200);
-            return;
-          }
-
-          const button = e.currentTarget;
-          button.disabled = true;
-          button.innerText = "Registering...";
-
-          try {
-            const res = await apiFetch(`${API_BASE}/events/${eventId}/register`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" }
-            });
-
-            const data = await res.json();
-            if (res.status === 401 || (res.status === 403 && /expired/i.test(data.error || ""))) {
-              localStorage.removeItem("debsoc_user");
-              triggerToast("Session expired, log in again.", "error");
-              button.disabled = false;
-              button.innerText = "Register";
-              setTimeout(() => { window.location.href = "register.html"; }, 1500);
-              return;
-            }
-            if (!res.ok) throw new Error(data.error || "Registration failed.");
-
-            triggerToast("Registration confirmed! Check your participant record.", "success");
-            button.innerText = "Registered ✓";
-            button.className = "text-xs font-semibold px-4 py-2 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-800/60 cursor-default";
-          } catch (err) {
-            triggerToast(err.message, "error");
-            button.disabled = false;
-            button.innerText = "Register";
-          }
-        });
-      });
-    }
-
-    // 5. Toast Notifications
-    function triggerToast(msg, type = "success") {
-      const toast = document.getElementById("toast");
-      if (!toast) return;
-
-      toast.innerText = msg;
-      toast.className = `fixed bottom-6 right-6 z-50 px-5 py-3 rounded-lg text-xs font-mono-code border shadow-2xl transition-all duration-300 ${
-        type === "error" 
-          ? "bg-[#2b0c10] border-red-800 text-red-200" 
-          : "bg-[#0b2416] border-emerald-700 text-emerald-200"
-      }`;
-
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 3500);
     }
   </script>
   <script src="assets/js/footer.js"></script>

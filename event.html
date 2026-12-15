@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="assets/js/session.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event details | DebSoc IIEST Shibpur</title>
+  <meta name="description" content="Details, photos and the full write-up of a DebSoc IIEST Shibpur event.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DebSoc IIEST Shibpur">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Event details | DebSoc IIEST Shibpur">
+  <meta property="og:image" content="https://debsociiests.in/assets/images/brand/debsoc-logo.jpg">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/pages/event-detail.css">
+  <link rel="stylesheet" href="assets/css/editorial.css">
+  <link rel="stylesheet" href="assets/css/components/nav.css">
+  <link rel="stylesheet" href="assets/css/components/footer.css">
+</head>
+<body class="editorial-page min-h-screen bg-[#0B0C10] font-sans-body text-[#FAF7F2] flex flex-col justify-between selection:bg-[#DAA520] selection:text-[#800020]">
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+    <a href="events.html" class="inline-flex items-center gap-2 text-xs font-mono-code text-neutral-400 hover:text-[#DAA520] transition-colors mb-8">&larr; All events</a>
+
+    <article id="event-detail" aria-live="polite">
+      <div class="animate-pulse space-y-6">
+        <div class="h-4 bg-neutral-800/70 rounded w-1/3"></div>
+        <div class="h-10 bg-neutral-800/80 rounded w-3/4"></div>
+        <div class="aspect-video bg-neutral-800/50 rounded-xl"></div>
+        <div class="space-y-3">
+          <div class="h-3 bg-neutral-800/50 rounded"></div>
+          <div class="h-3 bg-neutral-800/50 rounded"></div>
+          <div class="h-3 bg-neutral-800/50 rounded w-2/3"></div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <dialog id="event-viewer" class="event-viewer" aria-label="Photo viewer">
+    <button class="event-viewer-close" type="button" autofocus>Close</button>
+    <img alt="">
+  </dialog>
+
+  <script>
+    const API_BASE = "/api";
+    const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const TIME_FORMAT = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit" });
+
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+
+    // Same renderer as the admin editor's preview (admin/admin.js): light Markdown, HTML escaped first.
+    function renderRichText(src = "") {
+      const inline = (t) => escapeHTML(t)
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+      let html = "", para = [], list = [];
+      const flushP = () => { if (para.length) { html += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
+      const flushL = () => { if (list.length) { html += `<ul>${list.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>`; list = []; } };
+      for (const raw of String(src).replace(/\r\n?/g, "\n").split("\n")) {
+        const line = raw.trimEnd();
+        let m;
+        if (!line.trim()) { flushP(); flushL(); }
+        else if ((m = line.match(/^#{1,3}\s+(.*)/))) { flushP(); flushL(); html += `<h4>${inline(m[1])}</h4>`; }
+        else if ((m = line.match(/^[-*]\s+(.*)/))) { flushP(); list.push(m[1]); }
+        else if ((m = line.match(/^>\s?(.*)/))) { flushP(); flushL(); html += `<blockquote>${inline(m[1])}</blockquote>`; }
+        else { flushL(); para.push(line); }
+      }
+      flushP(); flushL();
+      return html;
+    }
+
+    const usableImage = (src) => typeof src === "string" && /^https?:\/\//.test(src) && !src.includes("via.placeholder.com");
+
+    // Cloudinary: request a sized copy instead of the full upload.
+    const sized = (src, transform) => src.startsWith("https://res.cloudinary.com/")
+      ? src.replace("/image/upload/", `/image/upload/${transform}/`)
+      : src;
+
+    const photoMarkup = (src, alt, className, transform) => `
+      <img src="${escapeHTML(sized(src, transform))}" data-full="${escapeHTML(sized(src, "c_limit,w_2000,q_auto,f_auto"))}"
+        alt="${escapeHTML(alt)}" class="event-photo ${className}" role="button" tabindex="0"
+        aria-label="View full-screen: ${escapeHTML(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+        onerror="this.closest('figure')?.remove()">`;
+
+    const showMessage = (title, detail) => {
+      document.getElementById("event-detail").innerHTML = `
+        <div class="border border-neutral-800 bg-[#12141a] p-12 rounded-xl text-center">
+          <p class="text-base text-neutral-200 font-serif-title">${escapeHTML(title)}</p>
+          ${detail ? `<p class="text-xs text-neutral-500 font-mono-code mt-2">${escapeHTML(detail)}</p>` : ""}
+          <a href="events.html" class="inline-block mt-6 text-xs font-semibold px-4 py-2 rounded-lg bg-[#DAA520] hover:bg-[#c49219] text-[#800020]">Back to events</a>
+        </div>`;
+    };
+
+    function renderEvent(ev) {
+      const title = ev.title || "Untitled event";
+      const date = new Date(ev.eventDate);
+      const hasDate = !Number.isNaN(date.getTime());
+      const meta = [hasDate ? `${DATE_FORMAT.format(date)}, ${TIME_FORMAT.format(date)}` : "Date to be announced", ev.location]
+        .filter(Boolean);
+      const gallery = [...new Set((Array.isArray(ev.images) ? ev.images : []).filter(usableImage))];
+      const cover = usableImage(ev.coverImage) ? ev.coverImage : gallery[0];
+      const photos = gallery.filter((src) => src !== cover);
+
+      document.title = `${title} | DebSoc IIEST Shibpur`;
+      const plain = String(ev.description || "")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/^\s*(#{1,3}|[-*]|>)\s+/gm, "")
+        .replace(/\*/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (plain) document.querySelector('meta[name="description"]').setAttribute("content", plain.slice(0, 155));
+
+      document.getElementById("event-detail").innerHTML = `
+        <header class="mb-8">
+          <p class="text-[11px] font-mono-code uppercase tracking-wider text-[#DAA520] mb-3">${escapeHTML(meta.join(" · "))}</p>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-white font-serif-title leading-tight">${escapeHTML(title)}</h1>
+        </header>
+
+        ${cover ? `
+          <figure class="mb-10 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900">
+            ${photoMarkup(cover, title, "w-full max-h-[70vh] object-cover", "c_limit,w_1600,q_auto,f_auto")}
+          </figure>` : ""}
+
+        ${ev.description ? `<div class="event-rt max-w-3xl">${renderRichText(ev.description)}</div>` : ""}
+
+        ${photos.length ? `
+          <section class="mt-14 pt-8 border-t border-neutral-800" aria-labelledby="event-photos-title">
+            <h2 id="event-photos-title" class="text-xl font-bold text-white font-serif-title mb-5">Photos</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+              ${photos.map((src, i) => `
+                <figure class="aspect-[4/3] rounded-lg overflow-hidden border border-neutral-800 bg-neutral-900">
+                  ${photoMarkup(src, `${title}, photo ${i + 1}`, "w-full h-full object-cover hover:scale-105 transition-transform duration-500", "c_fill,w_600,h_450,q_auto,f_auto")}
+                </figure>`).join("")}
+            </div>
+          </section>` : ""}`;
+    }
+
+    async function loadEvent() {
+      const id = new URLSearchParams(location.search).get("id");
+      if (!id) return showMessage("No event selected.", "Pick an event from the events page.");
+      try {
+        const res = await fetch(`${API_BASE}/events/${encodeURIComponent(id)}`);
+        if (res.status === 404) return showMessage("This event could not be found.", "It may have ended and moved to the archive.");
+        if (!res.ok) throw new Error(`Event request failed (${res.status}).`);
+        renderEvent(await res.json());
+      } catch (err) {
+        console.error("Event fetch failed:", err);
+        showMessage("The event could not be loaded.", err.message);
+      }
+    }
+
+    // Photo viewer
+    const viewer = document.getElementById("event-viewer");
+    const viewerImage = viewer.querySelector("img");
+    viewer.querySelector("button").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+    const detail = document.getElementById("event-detail");
+    detail.addEventListener("click", (e) => {
+      const img = e.target.closest(".event-photo");
+      if (!img) return;
+      viewerImage.src = img.dataset.full || img.currentSrc || img.src;
+      viewerImage.alt = img.alt;
+      viewer.showModal();
+    });
+    detail.addEventListener("keydown", (e) => {
+      if ((e.key !== "Enter" && e.key !== " ") || !e.target.matches(".event-photo")) return;
+      e.preventDefault();
+      e.target.click();
+    });
+
+    document.addEventListener("DOMContentLoaded", loadEvent);
+  </script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/nav.js"></script>
+</body>
+</html>

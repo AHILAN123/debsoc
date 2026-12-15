@@ -289,6 +289,7 @@ const eventLinks = [
         .join('');
 
     const isEventsPage =
+      currentPage === 'event.html' ||
       eventLinks.some(function (link) {
         return link.href === currentPage;
       });

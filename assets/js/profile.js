@@ -487,7 +487,6 @@ const fillIdCard = (profile) => {
   set("idc-username", `@${profile.username}`);
   set("idc-role", profile.role === "USER" ? "DebSoc member" : profile.role);
   set("idc-awards", profile.achievements.length);
-  set("idc-regs", profile._count.registrations);
   set("idc-stamp", initials(profile.displayName));
 
   const pic = document.getElementById("idc-avatar");
@@ -540,7 +539,6 @@ const loadProfile = async () => {
     document.getElementById("profile-role").textContent = profile.role === "USER" ? "DebSoc member" : profile.role;
     document.getElementById("profile-bio").textContent = profile.bio || "No biography has been added yet.";
     document.getElementById("achievement-count").textContent = profile.achievements.length;
-    document.getElementById("registration-count").textContent = profile._count.registrations;
 
     const avatar = document.getElementById("profile-avatar");
     if (profile.profileImage) {
