@@ -30,7 +30,9 @@
 .cutout-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Where they are used */
-.cutout--title { --cutout-h: clamp(1.9rem, 8.5vw, 4.4rem); display: block; line-height: 1.35; }
-.cutout--heading { --cutout-h: clamp(1.45rem, 6vw, 2.1rem); display: block; line-height: 1.5; }
+.cutout--title { --cutout-h: clamp(2.5rem, 11vw, 4.4rem); display: block; line-height: 1.35; }
+/* Titles with a very long word (e.g. "Parliamentary") start smaller so the word fits a phone. */
+.cutout--title-long { --cutout-h: clamp(1.9rem, 8.5vw, 4.4rem); }
+.cutout--heading { --cutout-h: clamp(2rem, 8.5vw, 2.4rem); display: block; line-height: 1.5; }
 .cutout--bold { --cutout-h: 1.75em; margin: 0 .1em; }
 .cutout--title .cutout-word { gap: .06em; }

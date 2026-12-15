@@ -95,15 +95,28 @@ function renderRichText(src = "") {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, (m, bold) => `<strong>${cutout(unesc(bold), "cutout--bold")}</strong>`)
     .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
-  let html = "", para = [], list = [];
+  let html = "", para = [], list = [], listTag = "ul", listStart = 1;
   const flushP = () => { if (para.length) { html += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
-  const flushL = () => { if (list.length) { html += `<ul>${list.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>`; list = []; } };
+  const flushL = () => {
+    if (!list.length) return;
+    const cols = list.length >= 6 && list.every((i) => i.length <= 40) ? ' class="rt-cols"' : "";
+    const start = listTag === "ol" && listStart !== 1 ? ` start="${listStart}"` : "";
+    html += `<${listTag}${cols}${start}>${list.map((i) => `<li>${inline(i)}</li>`).join("")}</${listTag}>`;
+    list = [];
+  };
+  const addItem = (tag, text, number) => {
+    flushP();
+    if (list.length && listTag !== tag) flushL();
+    if (!list.length) { listTag = tag; listStart = number || 1; }
+    list.push(text);
+  };
   for (const raw of String(src).replace(/\r\n?/g, "\n").split("\n")) {
     const line = raw.trimEnd();
     let m;
-    if (!line.trim()) { flushP(); flushL(); }
+    if (!line.trim()) { flushP(); }
     else if ((m = line.match(/^#{1,3}\s+(.*)/))) { flushP(); flushL(); html += `<h4>${cutout(m[1].replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*/g, ""), "cutout--heading")}</h4>`; }
-    else if ((m = line.match(/^[-*]\s+(.*)/))) { flushP(); list.push(m[1]); }
+    else if ((m = line.match(/^[-*]\s+(.*)/))) { addItem("ul", m[1]); }
+    else if ((m = line.match(/^(\d{1,3})[.)]\s+(.*)/))) { addItem("ol", m[2], Number(m[1])); }
     else if ((m = line.match(/^>\s?(.*)/))) { flushP(); flushL(); html += `<blockquote>${inline(m[1])}</blockquote>`; }
     else { flushL(); para.push(line); }
   }

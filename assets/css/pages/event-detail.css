@@ -5,7 +5,7 @@
 .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
 /* Description: light Markdown rendered to HTML (see renderRichText in event.html) */
-.event-rt { color: #d6d3cd; font-size: clamp(.95rem, 2.6vw, 1.05rem); line-height: 1.8; overflow-wrap: anywhere; }
+.event-rt { color: #d6d3cd; font-size: clamp(1.125rem, 1rem + .45vw, 1.25rem); line-height: 1.75; overflow-wrap: anywhere; }
 .event-rt > * + * { margin-top: 1.1em; }
 .event-rt h4 { margin-top: 1.8em; color: #fff; font: 700 1.35rem/1.3 'Playfair Display', serif; }
 .event-rt strong { color: #fff; font-weight: 600; }
@@ -13,8 +13,15 @@
 .event-rt a { color: #DAA520; text-decoration: underline; text-underline-offset: 3px; }
 .event-rt a:hover { color: #fff; }
 .event-rt ul { padding-left: 1.3em; list-style: disc; }
+.event-rt ol { padding-left: 1.8em; list-style: decimal; }
 .event-rt li + li { margin-top: .4em; }
-.event-rt li::marker { color: #DAA520; }
+.event-rt li::marker { color: #DAA520; font-variant-numeric: tabular-nums; }
+.event-rt p, .event-rt blockquote { max-width: 72ch; }
+
+/* Long lists of short items (names, teams): as many columns as fit, one on a phone. */
+.event-rt .rt-cols { columns: 8.5rem; column-gap: 1.75rem; padding-left: 0; list-style-position: inside; }
+.event-rt .rt-cols li { margin: 0 0 .4em; break-inside: avoid; }
+.event-rt .rt-cols li + li { margin-top: 0; }
 .event-rt blockquote { padding: .2em 0 .2em 1.1em; border-left: 3px solid #DAA520; color: #f2efe9; font: italic 1.15rem/1.6 'Playfair Display', serif; }
 
 /* Gallery */

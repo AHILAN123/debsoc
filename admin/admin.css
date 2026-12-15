@@ -177,7 +177,7 @@ textarea{resize:vertical}
 .rt{font-size:14px;color:rgba(245,245,245,.88)}
 .rt p,.rt ul,.rt blockquote{margin:0 0 .8em}
 .rt h4{font-size:1.05rem;font-weight:700;margin:1em 0 .4em;color:var(--cream)}
-.rt ul{padding-left:1.2em}.rt a{color:var(--blue)}
+.rt ul,.rt ol{padding-left:1.4em}.rt .rt-cols{columns:9rem;column-gap:1.5rem}.rt .rt-cols li{break-inside:avoid}.rt a{color:var(--blue)}
 .rt blockquote{border-left:3px solid var(--raise);padding-left:12px;color:var(--muted)}
 .rt-empty{color:var(--faint);font-size:13px}
 
