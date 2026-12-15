@@ -18,10 +18,15 @@
 .event-rt li::marker { color: #DAA520; font-variant-numeric: tabular-nums; }
 .event-rt p, .event-rt blockquote { max-width: 72ch; }
 
-/* Long lists of short items (names, teams): as many columns as fit, one on a phone. */
-.event-rt .rt-cols { columns: 8.5rem; column-gap: 1.75rem; padding-left: 0; list-style-position: inside; }
-.event-rt .rt-cols li { margin: 0 0 .4em; break-inside: avoid; }
+/* Long lists of short items (names, teams): columns sized to the text, at most 4.
+   2 on a phone, 4 on a laptop, at any zoom level. */
+.event-rt .rt-cols { columns: 8em 4; column-gap: 2em; padding-left: 0; list-style: none; }
+.event-rt .rt-cols li { display: flex; gap: .3em; margin: 0 0 .45em; break-inside: avoid; }
 .event-rt .rt-cols li + li { margin-top: 0; }
+/* Number or bullet in its own slot, so a long name that wraps lines up with the name, not the number. */
+.event-rt .rt-mark { flex: none; min-width: 1.4em; color: #DAA520; font-variant-numeric: tabular-nums; }
+/* Laptop widths: wider columns so full names fit on one line (2 beside a cover image, up to 4 without). */
+@media (min-width: 860px) { .event-rt .rt-cols { columns: 10.5em 4; } }
 .event-rt blockquote { padding: .2em 0 .2em 1.1em; border-left: 3px solid #DAA520; color: #f2efe9; font: italic 1.15rem/1.6 'Playfair Display', serif; }
 
 /* Gallery */

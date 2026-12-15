@@ -76,9 +76,15 @@
       const flushP = () => { if (para.length) { html += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
       const flushL = () => {
         if (!list.length) return;
-        const cols = list.length >= 6 && list.every((i) => i.length <= 40) ? ' class="rt-cols"' : "";
         const start = listTag === "ol" && listStart !== 1 ? ` start="${listStart}"` : "";
-        html += `<${listTag}${cols}${start}>${list.map((i) => `<li>${inline(i)}</li>`).join("")}</${listTag}>`;
+        if (list.length >= 6 && list.every((i) => i.length <= 40)) {
+          // Column list: the number/bullet is written out (aria-hidden; the <ol> still numbers it for
+          // screen readers) so a wrapped name lines up after it.
+          const mark = (n) => `<span class="rt-mark" aria-hidden="true">${listTag === "ol" ? `${listStart + n}.` : "&bull;"}</span>`;
+          html += `<${listTag} class="rt-cols"${start}>${list.map((i, n) => `<li>${mark(n)}<span>${inline(i)}</span></li>`).join("")}</${listTag}>`;
+        } else {
+          html += `<${listTag}${start}>${list.map((i) => `<li>${inline(i)}</li>`).join("")}</${listTag}>`;
+        }
         list = [];
       };
       const addItem = (tag, text, number) => {
@@ -226,12 +232,14 @@
           ${introFor(title) ? `<button type="button" class="event-intro-replay" data-replay-intro>&#9654; Replay intro</button>` : ""}
         </header>
 
-        <div class="${cover ? "lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:items-start" : ""}">
+        <!-- With a cover image: two columns (image left, stays in view; text right) from 860px wide,
+             which covers laptops at 100–150% zoom/scaling. Phones and portrait tablets stack. -->
+        <div class="${cover ? "min-[860px]:grid min-[860px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[860px]:gap-12 min-[860px]:items-start" : ""}">
           ${cover ? `
-            <figure class="mb-10 lg:mb-0 lg:sticky lg:top-24 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900 flex justify-center">
-              ${photoMarkup(cover, title, "block w-auto max-w-full h-auto max-h-[85vh] lg:max-h-[calc(100vh-8rem)] object-contain", "c_limit,w_1600,q_auto,f_auto")}
+            <figure class="mb-10 min-[860px]:mb-0 min-[860px]:sticky min-[860px]:top-24 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900 flex justify-center">
+              ${photoMarkup(cover, title, "block w-auto max-w-full h-auto max-h-[85vh] min-[860px]:max-h-[calc(100vh-8rem)] object-contain", "c_limit,w_1600,q_auto,f_auto")}
             </figure>` : ""}
-          ${ev.description ? `<div class="event-rt min-w-0 ${cover ? "" : "max-w-4xl"}">${renderRichText(ev.description)}</div>` : ""}
+          ${ev.description ? `<div class="event-rt min-w-0">${renderRichText(ev.description)}</div>` : ""}
         </div>
 
         ${photos.length ? `
