@@ -35,7 +35,8 @@
     const size = SIZES[char];
     if (size) {
       const file = (char === char.toUpperCase() ? 'let_U' : 'let_l') + char + '.png';
-      const scale = (size[1] / BASE_HEIGHT).toFixed(3);
+      // Keep some of the natural size difference, but stop short letters (m, n, a) shrinking to unreadable.
+      const scale = (0.55 + 0.45 * (size[1] / BASE_HEIGHT)).toFixed(3);
       return `<img class="cutout-letter" src="${BASE}${file}" alt="" width="${size[0]}" height="${size[1]}" decoding="async" style="${style};--s:${scale}">`;
     }
     return `<span class="cutout-tile cutout-tile--${code % TILE_COLOURS}" style="${style}">${escapeHTML(char)}</span>`;

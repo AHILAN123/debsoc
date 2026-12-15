@@ -5,7 +5,7 @@
 .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
 /* Description: light Markdown rendered to HTML (see renderRichText in event.html) */
-.event-rt { color: #d6d3cd; font-size: 1rem; line-height: 1.8; }
+.event-rt { color: #d6d3cd; font-size: clamp(.95rem, 2.6vw, 1.05rem); line-height: 1.8; overflow-wrap: anywhere; }
 .event-rt > * + * { margin-top: 1.1em; }
 .event-rt h4 { margin-top: 1.8em; color: #fff; font: 700 1.35rem/1.3 'Playfair Display', serif; }
 .event-rt strong { color: #fff; font-weight: 600; }

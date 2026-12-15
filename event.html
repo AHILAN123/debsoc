@@ -22,7 +22,7 @@
 </head>
 <body class="editorial-page min-h-screen bg-[#0B0C10] font-sans-body text-[#FAF7F2] flex flex-col justify-between selection:bg-[#DAA520] selection:text-[#800020]">
 
-  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+  <main class="flex-grow max-w-4xl w-full min-w-0 mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
     <a href="events.html" class="inline-flex items-center gap-2 text-xs font-mono-code text-neutral-400 hover:text-[#DAA520] transition-colors mb-8">&larr; All events</a>
 
     <article id="event-detail" aria-live="polite">
@@ -214,8 +214,8 @@
         </header>
 
         ${cover ? `
-          <figure class="mb-10 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900">
-            ${photoMarkup(cover, title, "w-full max-h-[70vh] object-cover", "c_limit,w_1600,q_auto,f_auto")}
+          <figure class="mb-10 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900 flex justify-center">
+            ${photoMarkup(cover, title, "block w-auto max-w-full h-auto max-h-[85vh] object-contain", "c_limit,w_1600,q_auto,f_auto")}
           </figure>` : ""}
 
         ${ev.description ? `<div class="event-rt max-w-3xl">${renderRichText(ev.description)}</div>` : ""}
@@ -225,8 +225,8 @@
             <h2 id="event-photos-title" class="text-xl font-bold text-white font-serif-title mb-5">Photos</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
               ${photos.map((src, i) => `
-                <figure class="aspect-[4/3] rounded-lg overflow-hidden border border-neutral-800 bg-neutral-900">
-                  ${photoMarkup(src, `${title}, photo ${i + 1}`, "w-full h-full object-cover hover:scale-105 transition-transform duration-500", "c_fill,w_600,h_450,q_auto,f_auto")}
+                <figure class="aspect-[4/5] rounded-lg overflow-hidden border border-neutral-800 bg-neutral-900">
+                  ${photoMarkup(src, `${title}, photo ${i + 1}`, "w-full h-full object-contain hover:scale-[1.03] transition-transform duration-500", "c_limit,w_800,h_1000,q_auto,f_auto")}
                 </figure>`).join("")}
             </div>
           </section>` : ""}`;

@@ -95,30 +95,28 @@
       </div>
     </div>
 
-    <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-      
-      <div class="border border-neutral-800/80 bg-[#12141a] rounded-xl p-6 h-80 animate-pulse flex flex-col justify-between">
-        <div class="h-40 bg-neutral-800/50 rounded-lg mb-4"></div>
-        <div class="space-y-2">
+    <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+      <div class="border border-neutral-800/80 bg-[#12141a] rounded-xl overflow-hidden animate-pulse">
+        <div class="aspect-[4/5] bg-neutral-800/50"></div>
+        <div class="p-4 sm:p-5 space-y-2">
           <div class="h-4 bg-neutral-800/80 rounded w-3/4"></div>
           <div class="h-3 bg-neutral-800/50 rounded w-full"></div>
         </div>
       </div>
-      <div class="border border-neutral-800/80 bg-[#12141a] rounded-xl p-6 h-80 animate-pulse flex flex-col justify-between">
-        <div class="h-40 bg-neutral-800/50 rounded-lg mb-4"></div>
-        <div class="space-y-2">
+      <div class="border border-neutral-800/80 bg-[#12141a] rounded-xl overflow-hidden animate-pulse">
+        <div class="aspect-[4/5] bg-neutral-800/50"></div>
+        <div class="p-4 sm:p-5 space-y-2">
           <div class="h-4 bg-neutral-800/80 rounded w-3/4"></div>
           <div class="h-3 bg-neutral-800/50 rounded w-full"></div>
         </div>
       </div>
-      <div class="border border-neutral-800/80 bg-[#12141a] rounded-xl p-6 h-80 animate-pulse flex flex-col justify-between">
-        <div class="h-40 bg-neutral-800/50 rounded-lg mb-4"></div>
-        <div class="space-y-2">
+      <div class="border border-neutral-800/80 bg-[#12141a] rounded-xl overflow-hidden animate-pulse">
+        <div class="aspect-[4/5] bg-neutral-800/50"></div>
+        <div class="p-4 sm:p-5 space-y-2">
           <div class="h-4 bg-neutral-800/80 rounded w-3/4"></div>
           <div class="h-3 bg-neutral-800/50 rounded w-full"></div>
         </div>
       </div>
-
     </div>
   </main>
 
@@ -249,9 +247,9 @@
 
     const usableImage = (src) => typeof src === "string" && /^https?:\/\//.test(src) && !src.includes("via.placeholder.com");
 
-    // Cloudinary serves a card-sized copy instead of the full upload.
+    // Cloudinary serves a card-sized copy of the whole image (scaled down, never cropped).
     const cardImage = (src) => src.startsWith("https://res.cloudinary.com/")
-      ? src.replace("/image/upload/", "/image/upload/c_fill,w_800,h_450,q_auto,f_auto/")
+      ? src.replace("/image/upload/", "/image/upload/c_limit,w_900,h_1125,q_auto,f_auto/")
       : src;
 
     // 2. Fetch Active Tournaments
@@ -296,39 +294,40 @@
       const photos = (Array.isArray(ev.images) ? ev.images : []).filter(usableImage).length;
       const href = `event.html?id=${encodeURIComponent(ev.id)}`;
 
+      // 4:5 tile (like an Instagram post). The whole image is shown; any space around it
+      // is filled with a blurred copy of the same image instead of empty bars.
       return `
-        <a href="${href}" class="border border-neutral-800/90 bg-[#12141a] hover:border-[#DAA520]/50 focus-visible:border-[#DAA520] focus-visible:outline-none rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 group shadow-lg">
-          <div>
-            <div class="relative h-44 w-full overflow-hidden bg-neutral-900">
-              ${cover
-                ? `<img src="${escapeHTML(cardImage(cover))}" alt="${escapeHTML(ev.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />`
-                : `<div class="w-full h-full flex items-center justify-center font-serif-title text-2xl tracking-widest text-[#DAA520]/40">DEBSOC</div>`}
-              <div class="absolute top-3 left-3 bg-[#0B0C10]/80 backdrop-blur-md border border-[#DAA520]/30 px-2.5 py-1 rounded text-[10px] font-mono-code text-[#DAA520]">
-                ${escapeHTML(ev.location || "IIEST Campus")}
-              </div>
-            </div>
-
-            <div class="p-5">
-              <div class="text-[11px] font-mono-code text-neutral-400 mb-2">
-                DATE: ${escapeHTML(dateFormatted)}
-              </div>
-              <h3 class="text-lg font-bold text-white font-serif-title mb-2 group-hover:text-[#DAA520] transition-colors">
-                ${escapeHTML(ev.title)}
-              </h3>
-              <p class="text-xs text-neutral-400 font-light line-clamp-3 leading-relaxed">
-                ${escapeHTML(plainText(ev.description))}
-              </p>
+        <a href="${href}" class="border border-neutral-800/90 bg-[#12141a] hover:border-[#DAA520]/50 focus-visible:border-[#DAA520] focus-visible:outline-none rounded-xl overflow-hidden flex flex-col transition-all duration-300 group shadow-lg min-w-0">
+          <div class="relative w-full aspect-[4/5] overflow-hidden bg-neutral-900">
+            ${cover
+              ? `<img src="${escapeHTML(cardImage(cover))}" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-40" />
+                 <img src="${escapeHTML(cardImage(cover))}" alt="${escapeHTML(ev.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="relative w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />`
+              : `<div class="w-full h-full flex items-center justify-center font-serif-title text-3xl tracking-widest text-[#DAA520]/40">DEBSOC</div>`}
+            <div class="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate bg-[#0B0C10]/80 backdrop-blur-md border border-[#DAA520]/30 px-2.5 py-1 rounded text-[11px] sm:text-xs font-mono-code text-[#DAA520]">
+              ${escapeHTML(ev.location || "IIEST Campus")}
             </div>
           </div>
 
-          <div class="p-5 pt-0">
-            <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between gap-2">
-              <span class="text-[10px] font-mono-code text-neutral-500">
-                ${photos ? `${photos} ${photos === 1 ? "photo" : "photos"}` : ""}
-              </span>
-              <span class="text-xs font-semibold px-4 py-2 rounded-lg bg-[#DAA520] group-hover:bg-[#c49219] text-[#800020] transition-all shadow-sm">
-                Learn details &rarr;
-              </span>
+          <div class="p-4 sm:p-5 flex flex-col flex-grow">
+            <div class="text-xs font-mono-code text-neutral-400 mb-2">
+              DATE: ${escapeHTML(dateFormatted)}
+            </div>
+            <h3 class="text-xl sm:text-lg lg:text-xl leading-snug font-bold text-white font-serif-title mb-2 break-words group-hover:text-[#DAA520] transition-colors">
+              ${escapeHTML(ev.title)}
+            </h3>
+            <p class="text-sm text-neutral-400 font-light line-clamp-3 leading-relaxed break-words">
+              ${escapeHTML(plainText(ev.description))}
+            </p>
+
+            <div class="mt-auto pt-4">
+              <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between gap-3">
+                <span class="text-xs font-mono-code text-neutral-500">
+                  ${photos ? `${photos} ${photos === 1 ? "photo" : "photos"}` : ""}
+                </span>
+                <span class="shrink-0 inline-flex items-center min-h-[40px] text-sm font-semibold px-4 py-2 rounded-lg bg-[#DAA520] group-hover:bg-[#c49219] text-[#800020] transition-all shadow-sm">
+                  Learn details &rarr;
+                </span>
+              </div>
             </div>
           </div>
         </a>
