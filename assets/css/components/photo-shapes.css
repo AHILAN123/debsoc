@@ -19,7 +19,7 @@
 .is-plain .tone img{filter:none}
 
 /* Cropped by hand: photo-look.js sets the photo's size and place */
-.pic.is-cropped img{position:absolute;max-width:none;object-fit:fill;transform:none}
+.pic.is-cropped img{position:absolute;max-width:none;object-fit:cover;object-position:50% 50%;transform:none} /* a frame window a little off the crop's shape trims, never stretches */
 
 /* Torn paper and scissor cut: a paper sheet, the colour, then the photo */
 .pic--torn{--paper:polygon(0.0% 0.7%,6.0% 1.1%,12.1% 1.9%,16.4% 0.0%,24.5% 0.8%,28.6% 3.0%,35.2% 2.5%,41.1% 1.9%,46.0% 1.9%,54.0% 1.6%,59.5% 2.0%,63.4% 2.3%,70.9% 0.9%,75.1% 2.6%,82.3% 2.2%,89.3% 2.1%,95.4% 1.2%,97.6% 0.0%,97.2% 5.7%,99.7% 12.9%,99.3% 16.6%,98.7% 24.9%,99.1% 29.8%,98.8% 35.3%,98.2% 40.7%,97.3% 47.3%,97.2% 53.5%,97.0% 59.9%,99.5% 65.2%,97.1% 71.6%,98.3% 77.7%,99.4% 83.0%,98.3% 89.2%,99.8% 93.5%,100.0% 97.4%,92.7% 99.7%,87.4% 98.8%,83.4% 99.1%,75.7% 97.4%,71.9% 98.2%,66.0% 97.8%,59.3% 97.4%,51.5% 98.5%,45.6% 99.1%,42.4% 98.2%,36.7% 99.4%,29.7% 98.2%,24.5% 99.9%,16.6% 99.1%,10.4% 97.3%,6.2% 98.6%,1.6% 100.0%,1.8% 93.7%,1.9% 88.1%,1.5% 81.1%,2.2% 76.7%,0.9% 71.4%,1.6% 63.3%,0.0% 58.7%,1.7% 53.2%,1.8% 48.5%,0.2% 40.8%,1.4% 34.9%,1.1% 28.9%,2.2% 22.9%,0.2% 19.1%,2.9% 11.2%,1.4% 6.6%);--photo:polygon(4.5% 4.6%,11.1% 4.3%,15.8% 4.2%,20.0% 6.6%,25.2% 5.7%,31.3% 5.2%,36.8% 4.5%,43.1% 4.2%,46.8% 4.1%,52.3% 5.1%,59.4% 5.0%,62.7% 4.7%,70.4% 4.2%,74.8% 5.0%,80.3% 4.9%,85.8% 5.3%,91.0% 6.3%,94.5% 4.0%,95.8% 8.2%,94.7% 15.4%,93.5% 18.6%,94.1% 24.7%,95.3% 30.6%,93.7% 34.3%,94.0% 38.9%,94.2% 43.9%,93.5% 50.6%,94.7% 56.1%,95.6% 59.5%,94.7% 65.5%,93.7% 69.4%,94.2% 75.7%,95.4% 80.0%,95.1% 84.6%,96.0% 90.3%,90.8% 90.0%,84.3% 88.7%,80.7% 90.0%,75.4% 89.3%,67.8% 90.5%,63.0% 90.2%,59.6% 89.0%,53.4% 90.6%,47.7% 90.4%,42.4% 89.8%,37.0% 89.5%,32.0% 90.8%,27.1% 90.7%,20.6% 90.1%,14.4% 89.7%,9.3% 88.5%,4.7% 91.0%,4.9% 87.1%,6.0% 81.1%,5.4% 75.0%,4.5% 69.3%,5.0% 64.6%,4.6% 59.3%,6.5% 54.0%,6.0% 48.8%,7.0% 45.8%,4.7% 40.0%,5.8% 34.4%,4.9% 29.7%,6.0% 25.4%,4.8% 19.5%,6.4% 14.4%,5.7% 8.6%);--turn:-3deg}
@@ -33,9 +33,66 @@
 
 /* Cut-out: no background, a white paper rim, standing in front of a round patch of colour */
 .pic--person{--rim:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);overflow:visible;background:none;border-radius:0}
-.pic--person::before{position:absolute;right:7%;bottom:0;left:7%;z-index:-1;aspect-ratio:1;content:"";background:var(--ink);border-radius:50%}
+.pic--person::before{position:absolute;right:7%;bottom:0;left:7%;z-index:-1;height:86%;content:"";background:var(--ink);border-radius:50%}
 .pic--person .tone{overflow:visible;mix-blend-mode:normal}
 .pic--person.is-cropped .tone{overflow:hidden}
 .pic--person img{object-fit:contain;object-position:50% 100%;transform:none}
 .pic--person .tone img{filter:grayscale(1) brightness(1.15) contrast(1.1) var(--rim)}
 .pic--person.is-plain .tone img,.pic.pic--person:is(:hover,.is-up) .tone img{filter:var(--rim)}
+
+/* Drawn frames: the colour and the photo fill a window (--in, --round), the frame lies on top.
+   Window places match assets/images/frames and FRAMES in photo-look.js. */
+.fr-stamp{--frame:url(../../images/frames/stamp.svg?v=1);--in:10.8% 10.8% 14.8%;--turn:-3deg}
+.fr-print{--frame:url(../../images/frames/print.svg?v=1);--in:8.8% 9.3% 24.8%;--turn:3deg}
+.fr-rangoli{--frame:url(../../images/frames/rangoli.svg?v=1);--in:18.8%;--round:50%}
+.fr-jharokha{--frame:url(../../images/frames/jharokha.svg?v=1);--in:11.8% 18.8% 9.8%}
+.fr-truck{--frame:url(../../images/frames/truck.svg?v=1);--in:15.8%;--turn:-1.5deg}
+.fr-phulkari{--frame:url(../../images/frames/phulkari.svg?v=1);--in:15.3%;--turn:2deg}
+.fr-matchbox{--frame:url(../../images/frames/matchbox.svg?v=1);--in:12.3% 16.3% 20.7%;--round:50%;--turn:-2.5deg}
+.fr-hoarding{--frame:url(../../images/frames/hoarding.svg?v=1);--in:20.8% 7.3% 24.8%}
+.pic--framed{overflow:visible;background:none;border-radius:0;rotate:var(--turn,0deg);filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.pic--framed::before{position:absolute;inset:var(--in);content:"";background:var(--ink);border-radius:var(--round,0)}
+.pic--framed .tone{inset:var(--in);border-radius:var(--round,0)}
+.pic--framed::after{position:absolute;inset:0;content:"";background:var(--frame) 0 0/100% 100%;pointer-events:none}
+.pic--framed img{transform:none}
+
+/* What a cut-out stands in front of, when it is not the plain disc */
+.pic--person.fr-none::before{display:none}
+.pic--person.fr-rays::before{right:0;left:0;background:repeating-conic-gradient(from 7.5deg,var(--ink) 0 15deg,#ff8a1c 0 30deg)}
+.pic--person:is(.fr-rangoli,.fr-jharokha)::before{inset:var(--in);aspect-ratio:auto;border-radius:var(--round,0)}
+.pic--person:is(.fr-rangoli,.fr-jharokha)::after{position:absolute;inset:0;z-index:-1;content:"";background:var(--frame) 0 0/100% 100%}
+.pic--person:is(.fr-rangoli,.fr-jharokha) .tone{inset:8% 5% 4%}
+
+/* Thin frames, worked out from the photo's own box so they fit any proportion and nothing stretches.
+   A thin patterned band (--band) between an outer line (--line) and an inner line (--line2), the photo in the window
+   inside it (--in). Sizes are in cqmin, parts of the shorter side, so a frame is equally thin on a wide or tall photo.
+   Used by the homepage photos (.pic--lined) and the homepage's lower section (.chap-frame). */
+:where(.pic--lined,.chap-frame){--in:4.5cqmin;--lw:.5cqmin;--line:#1b1410;--line2:#ffdf5e;--r-out:0;--r-in:0;container-type:size}
+:is(.pic--lined,.chap-frame){overflow:visible;background:var(--band);background-repeat:round;border-radius:var(--r-out);rotate:var(--turn,0deg);filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.pic--lined::before{position:absolute;inset:var(--in);content:"";background:var(--ink);border-radius:var(--r-in);outline:var(--lw) solid var(--line2)}
+.pic--lined .tone{inset:var(--in);border-radius:var(--r-in)}
+.chap-window{position:absolute;inset:var(--in);overflow:hidden;border-radius:var(--r-in);outline:var(--lw) solid var(--line2)}
+:is(.pic--lined,.chap-frame)::after{position:absolute;inset:0;content:"";border:var(--lw) solid var(--line);border-radius:var(--r-out);pointer-events:none}
+.pic--lined img{transform:none}
+
+/* Thin stamp: cream paper with a perforated edge (holes fitted to the length of each side) and a thin red rule */
+.fr-perf{--band:#fbf6ea;--in:7.5cqmin;--line:transparent;--line2:#c8312a;--hole:1.5cqmin;--turn:-3deg;
+  -webkit-mask:radial-gradient(var(--hole),#0000 97%,#000) round calc(-1.5 * var(--hole)) calc(-1.5 * var(--hole))/calc(3 * var(--hole)) calc(3 * var(--hole)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3 * var(--hole)) calc(100% - 3 * var(--hole));
+  mask:radial-gradient(var(--hole),#0000 97%,#000) round calc(-1.5 * var(--hole)) calc(-1.5 * var(--hole))/calc(3 * var(--hole)) calc(3 * var(--hole)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3 * var(--hole)) calc(100% - 3 * var(--hole))}
+/* Thin print: a white-bordered photo with a deeper bottom edge, held by a strip of striped tape */
+.fr-snap{--band:#fbf6ea;--in:4.5cqmin 4.5cqmin 14cqmin;--line:transparent;--line2:transparent;--turn:3deg}
+:is(.pic--lined,.chap-frame).fr-snap::after{inset:-3cqmin auto auto 50%;width:34cqmin;height:8cqmin;border:0;border-radius:0;translate:-50% 0;rotate:-4deg;background:repeating-linear-gradient(90deg,rgba(255,126,182,.85) 0 2cqmin,rgba(255,223,94,.85) 0 4cqmin)}
+/* Thin arch: the arch is a semicircle on tall photos and flatter on wide ones */
+.fr-arch{--arch:min(50cqw,45cqh);--band:radial-gradient(circle,#ffdf5e 0 22%,#0000 27%) 0 0/2.4cqmin 2.4cqmin,#c2255c;--in:4cqmin;
+  --r-out:50cqw 50cqw 0 0/var(--arch) var(--arch) 0 0;--r-in:calc(50cqw - var(--in)) calc(50cqw - var(--in)) 0 0/calc(var(--arch) - var(--in)) calc(var(--arch) - var(--in)) 0 0}
+/* Thin truck art: a row of red and yellow teeth */
+.fr-teeth{--band:linear-gradient(45deg,#e8332a 50%,#ffdf5e 0) 0 0/2.8cqmin 2.8cqmin;--in:4.2cqmin;--line2:#00a19a;--turn:-1.5deg}
+/* Thin phulkari: gold stitched lattice on deep red */
+.fr-lattice{--band:repeating-linear-gradient(45deg,#0000 0 1.1cqmin,#ffb703 0 1.45cqmin),repeating-linear-gradient(-45deg,#0000 0 1.1cqmin,#ffb703 0 1.45cqmin),#8f1730;--in:4.4cqmin;--line:#ffb703;--line2:#ffb703;--turn:2deg}
+/* Thin cinema board: a row of bulbs */
+.fr-bulbs{--band:radial-gradient(circle,#fff3c4 0 24%,#f5b700 30%,#0000 40%) 0 0/3.2cqmin 3.2cqmin,#221d18;--in:3.4cqmin;--line:#f5b700;--line2:#f5b700}
+
+/* A picture frame (assets/images/frames) in the homepage's lower section, in place of a thin one */
+.chap-frame.is-picture{background:none;container-type:normal}
+.chap-frame.is-picture::after{border:0;border-radius:0;background:var(--frame) 0 0/100% 100%}
+.chap-frame.is-picture .chap-window{inset:var(--in);outline:0;border-radius:var(--round,0)}

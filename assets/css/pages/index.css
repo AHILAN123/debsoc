@@ -84,7 +84,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 /* --D is the circle's own size, --L and --T its place. --size comes from the admin dashboard; --fit, --nx and --ny from
    hero-pics.js, which shrinks and moves resized photos just enough that they do not overlap.
    Shapes and duotone: assets/css/components/photo-shapes.css. */
-.pic{--L:calc(var(--x) * 1cqw);--T:calc(var(--y) * 1cqw);--D:calc(var(--d) * 1cqw);--S:calc(var(--size,1) * var(--fit,1));position:absolute;left:calc(var(--L) + var(--D) * (1 - var(--S)) / 2 + var(--nx,0) * 1cqw);top:calc(var(--T) + var(--D) * (1 - var(--S)) / 2 + var(--ny,0) * 1cqw);width:calc(var(--D) * var(--S));aspect-ratio:1}
+/* --rw and --ratio make a photo wider or taller around the same centre (photo-look.js) */
+.pic{--L:calc(var(--x) * 1cqw);--T:calc(var(--y) * 1cqw);--D:calc(var(--d) * 1cqw);--S:calc(var(--size,1) * var(--fit,1));position:absolute;left:calc(var(--L) + (var(--D) - var(--D) * var(--S) * var(--rw,1)) / 2 + var(--nx,0) * 1cqw);top:calc(var(--T) + (var(--D) - var(--D) * var(--S) / var(--rw,1)) / 2 + var(--ny,0) * 1cqw);width:calc(var(--D) * var(--S) * var(--rw,1));aspect-ratio:var(--ratio,1)}
 .pic{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:scale .25s cubic-bezier(.23,1,.32,1)}
 .pic img{-webkit-user-drag:none}
 /* Under the mouse or finger: a little bigger, and in its real colours */
@@ -94,13 +95,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .is-plain .print{background-image:none}
 .pic.is-held{cursor:grabbing}
 .pic.cutout img{object-fit:contain;object-position:50% 100%;transform:none}
+/* Stickers: the same toys as the photos, in the free places hero-pics.js finds for them */
+.sticker{--d:20;position:absolute;top:calc(var(--ny,0) * 1cqw);left:calc(var(--nx,0) * 1cqw);width:calc(var(--d) * var(--size,1) * var(--fit,1) * 1cqw);aspect-ratio:1;rotate:var(--turn,0deg);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:scale .25s cubic-bezier(.23,1,.32,1)}
+.sticker img{display:block;width:100%;height:100%;-webkit-user-drag:none}
+.sticker.is-up{z-index:1;scale:1.07}
+.sticker.is-held{cursor:grabbing}
 .pic:nth-child(1){--x:0;--y:0;--d:60}
 .pic:nth-child(2){--x:61.5;--y:1;--d:38}
 .pic:nth-child(3){--x:49.5;--y:42;--d:50}
 .pic:nth-child(4){--x:1.5;--y:62.5;--d:39}
 .pic:nth-child(5){--x:40;--y:88;--d:22}
 @media (prefers-reduced-motion:no-preference){
-  .pic{animation:pic-in .5s cubic-bezier(.23,1,.32,1) var(--wait) backwards,pic-float var(--time) ease-in-out var(--wait) infinite alternate}
+  :is(.pic,.sticker){animation:pic-in .5s cubic-bezier(.23,1,.32,1) var(--wait) backwards,pic-float var(--time) ease-in-out var(--wait) infinite alternate}
 }
 @keyframes pic-in{from{opacity:0;scale:.9}}
 @keyframes pic-float{from{transform:translateY(-.6cqw)}to{transform:translateY(.6cqw)}}
@@ -147,42 +153,65 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 
 
 @media (prefers-reduced-motion:reduce){
-  .file{transition:none}
+  .chap-frame{transition:none}
   .becon-photo{transition:none}
 }
 
 /* ---------- Ticker ---------- */
 .ticker{color:var(--cream);background:#1f1e1b;border-bottom:2px solid #3d3a34}
-.ticker ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;max-width:1440px;margin:0 auto;padding:22px 24px;list-style:none;font:600 20px/1.4 var(--serif)}
-.ticker li{display:flex;align-items:center;gap:26px}
-.ticker li + li::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+/* one sentence, with the numbers pasted in as paper tiles */
+.ticker p{width:min(1240px,calc(100% - 64px));margin:0 auto;padding:26px 0;font:500 21px/2 var(--serif);text-wrap:balance}
+.ticker .cutout{--cutout-h:1.8em;margin:0 .12em}
+.ticker .cutout-letters{word-spacing:0}
+.ticker .cutout-word{gap:.05em}
 
-/* ---------- Files, FAQ, archive ---------- */
-.desk{width:min(1312px,calc(100% - 64px));margin:0 auto;padding:56px 0 72px}
-.path{color:var(--yellow);font:600 20px/1.4 var(--mono)}
-.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.8vw,40px);margin-top:26px}
-.file{position:relative;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
-.file:hover{transform:translate(3px,3px);box-shadow:5px 5px 0 var(--red)}
-.file:hover .link{color:var(--yellow)}
-.file .win-body{flex:1;display:flex;flex-direction:column}
-.file .link{align-self:flex-start;margin-top:auto}
-.file .link::after{position:absolute;inset:0;content:""} /* the picture and the rest of the card open the link too */
-/* every picture shown whole, in the same frame; short windows get a shorter frame */
-.file-img{width:100%;height:clamp(230px,54svh,360px);padding:14px;object-fit:contain;background:#000;border-bottom:2px solid var(--cream)}
-.file-img-whole{background:#171717} /* matches the photo's own background */
-.file h3,.archive h2{font:700 26px/1.25 var(--serif)}
-.file p,.archive p{margin:8px 0}
+/* ---------- Files: one chapter per screen, picture in a frame, cut-out heading ---------- */
+.desk{width:min(1240px,calc(100% - 64px));margin:0 auto;padding:72px 0 120px}
+.chapters{display:flex;flex-direction:column;gap:clamp(72px,12vh,150px)}
+.chap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(40px,6vw,96px);min-height:min(72svh,700px)}
+.chap:nth-child(even){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.chap:nth-child(even) .chap-art{order:2}
+.chap-art{position:relative;display:grid;place-items:center}
+/* the frames are the same ones as the homepage photos (photo-shapes.css) */
+.chap-frame{position:relative;width:min(100%,calc(var(--ar) * 70svh));aspect-ratio:var(--ar);filter:drop-shadow(0 12px 16px rgba(0,0,0,.55));transition:rotate .3s cubic-bezier(.2,.8,.2,1)}
+.chap-window{background:#000}
+.chap-window img{width:100%;height:100%;object-fit:cover}
+.chap--awards .chap-window{background:#171717} /* the photo's own background */
+.chap:is(.chap--awards,.chap--story) .chap-window img{object-fit:contain}
+.chap-sticker{position:absolute;z-index:1;width:clamp(96px,11vw,150px);height:auto;rotate:-10deg;pointer-events:none}
+.chap--tribunal .chap-sticker{right:-2%;bottom:-6%}
+.chap--awards .chap-sticker{top:-4%;left:4%;rotate:12deg}
+.chap--story .chap-sticker{right:0;bottom:-8%;rotate:-6deg}
+.chap-text{width:100%;max-width:560px}
+.chap:nth-child(even) .chap-text{justify-self:end}
+/* headings: the capitals are paper letters from the letter set, the rest is the serif */
+.chap h3,.archive h2{margin-bottom:22px;font:700 clamp(40px,3.9vw,56px)/1.15 var(--serif);letter-spacing:-.01em}
+.cap-word{white-space:nowrap}
+.cap-head .cutout-letter{display:inline-block;height:1.25em;width:auto;margin:0 .03em 0 0;vertical-align:-.2em}
+.chap-list{display:grid;gap:12px;margin:0 0 26px;padding:0;list-style:none;font-size:18px;line-height:1.5}
+.chap-list li{padding-left:18px;border-left:3px solid var(--red)}
+.chap-list b{display:block;color:var(--yellow);font-weight:600}
+.chap p{margin:0 0 18px;font-size:19px;line-height:1.6}
+.chap .link{display:inline-block;margin-top:6px}
+.chap .link{font-size:19px}
+.chap .link::after{position:absolute;inset:0;content:""} /* the picture opens the link too */
+.chap:hover .chap-frame{rotate:calc(var(--turn,0deg) * -1)}
+.chap:hover .link{color:var(--yellow)}
+/* one moment of motion: each frame swings up into place as it scrolls in */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .chap-frame{animation:chap-in linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    .chap-sticker{animation:sticker-in linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+  }
+}
+@keyframes chap-in{from{translate:0 90px;scale:.9;rotate:calc(var(--turn,0deg) - 7deg)}}
+@keyframes sticker-in{from{scale:.3;rotate:-40deg}}
 
-.lower{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:64px}
-.faq-def{margin-bottom:20px}
-.faq-list{border-top:2px solid var(--cream)}
-.faq-item{border-bottom:2px solid var(--cream)}
-.faq-btn{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:56px;padding:12px;color:inherit;background:none;border:0;font-weight:600;font-size:18px;line-height:1.35;text-align:left;cursor:pointer}
-.faq-btn span{flex:none;color:var(--yellow);font:600 26px/1 var(--mono)}
-.faq-item.open .faq-btn{color:var(--yellow)}
-.faq-body{max-height:0;padding:0 12px;overflow:hidden;visibility:hidden;font-size:18px;line-height:1.55;transition:max-height .28s ease,padding .28s ease,visibility .28s}
-.faq-item.open .faq-body{max-height:420px;padding:12px 12px 18px;visibility:visible}
-.archive .link{margin-right:20px}
+/* FAQ and archive: one column, after the chapters */
+.lower{display:flex;flex-direction:column;gap:72px;max-width:880px;margin:clamp(96px,14vh,170px) auto 0}
+.archive{width:min(100%,640px);margin:0 auto;text-align:center}
+.archive p{margin:0 0 24px;font-size:20px;line-height:1.55}
+.archive .link{margin:0 12px;font-size:19px}
 
 /* ---------- Lightbox ---------- */
 .lightbox{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:64px 24px 24px;background:rgba(0,0,0,.92)}
@@ -207,11 +236,6 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
 .page-home .site-nav-auth-container > a[href="register.html"]::after{content:"SIGN IN";font-size:clamp(12px,.95vw,14px);line-height:1}
 
 .bottom-bar{display:none}
-
-@media (max-width:1240px){
-  .ticker ul{gap:10px 16px}
-  .ticker li{gap:16px}
-}
 
 /* ---------- Desktop (900px up, including zoomed or scaled laptops) ----------
    One fixed picture, 1440 x 900 with the taskbar, that only ever gets bigger or smaller. Nothing is rearranged for
@@ -301,9 +325,7 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
   .join-mobile .register-title{font-size:24px}
   .join-next{margin-top:24px;font-size:17px}
 
-  .ticker li:nth-child(n+4){display:none}
-  .ticker ul{gap:8px 18px;padding:18px 20px}
-  .ticker li{gap:18px}
+  .ticker p{width:auto;padding:20px;font-size:18px}
 
   .win-welcome,.win-becon{position:static;width:auto;margin:32px 28px 0 20px}
   .win-welcome .register{display:none}
@@ -319,10 +341,18 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
   .becon-photo{width:calc(100% + 18px);max-width:640px;margin:20px 0 34px -18px}
   .big-number{margin:0 0 16px;font-size:clamp(52px,15vw,84px)}
 
-  .desk{width:auto;margin:0;padding:48px 28px 48px 20px}
-  .files,.lower{grid-template-columns:minmax(0,1fr);gap:34px}
-  .file-img{height:min(86vw,360px)}
-  .lower{margin-top:40px}
+  .desk{width:auto;margin:0;padding:48px 20px 64px}
+  .chapters{gap:80px;margin-top:28px}
+  .chap,.chap:nth-child(even){grid-template-columns:minmax(0,1fr);gap:28px;min-height:0}
+  .chap:nth-child(even) .chap-art{order:0}
+  .chap-frame{width:min(100%,calc(var(--ar) * 62svh))}
+  .chap-sticker{width:clamp(76px,22vw,110px)}
+  .chap-text,.chap:nth-child(even) .chap-text{justify-self:stretch;max-width:none}
+  .chap h3,.archive h2{font-size:clamp(34px,9.5vw,44px)}
+  .chap p{font-size:18px}
+  .lower{gap:48px;margin-top:88px}
+  .archive{width:auto}
+  .archive p{font-size:18px}
 
   /* top bar */
   .page-home .site-nav{border-top:0;border-bottom:2px solid #3d3a34}
@@ -355,11 +385,6 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
 @media (max-width:559.98px){
   .stage-label span{display:block}
 }
-@media (max-width:700px){
-  .ticker ul{flex-direction:column}
-  .ticker li + li::before{display:none}
-}
-
 @media (max-width:359.98px){
   .join-mobile .register-title{font-size:20px}
   .register-row{gap:8px}
@@ -368,5 +393,4 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .faq-body{transition:none}
 }

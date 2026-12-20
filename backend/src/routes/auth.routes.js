@@ -294,8 +294,13 @@ const runCleanup = async () => {
   }
 };
 
-const pendingUserCleanupTimer = setInterval(runCleanup, 60 * 1000);
-pendingUserCleanupTimer.unref?.();
+// Runs once, just after a code sent now has expired. Do not put this on a repeating timer:
+// the database only sleeps when nothing queries it, and a query every minute used up Neon's
+// whole monthly allowance.
+const scheduleCleanup = () => {
+  setTimeout(runCleanup, OTP_TTL_MS + 10 * 1000).unref?.();
+};
+// Clears whatever was left when the server last stopped.
 void runCleanup();
 
 const authCookieOptions = (req) => ({
@@ -472,6 +477,8 @@ router.post('/register', [
       };
     });
 
+    scheduleCleanup();
+
     // From here Resend has been called, so the attempt stays counted.
     sendId = undefined;
     try {
@@ -602,6 +609,7 @@ const issuePasswordReset = async (userId, email, sendId) => {
       data: { userId, otpHash: hashOtp(otp), expiresAt: new Date(Date.now() + OTP_TTL_MS) }
     })
   ]);
+  scheduleCleanup();
 
   await sendPasswordResetOtpEmail(email, otp);
 };

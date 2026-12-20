@@ -42,14 +42,14 @@
     });
     noneRows.forEach(function (r) { r.hidden = cat !== 'all'; });
     var total = cards.filter(shown).length;
-    status.textContent = cat === 'all'
+    if (status) status.textContent = cat === 'all'
       ? 'Showing all ' + entries(total)
       : 'Showing ' + total + ' ' + NAMES[cat] + (total === 1 ? ' entry' : ' entries');
     spy();
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
-      var before = control.getBoundingClientRect().top;
+      var before = control ? control.getBoundingClientRect().top : Infinity;
       setFilter(b.dataset.filter);
       /* keep the reader at the start of the results when the bar is stuck */
       if (before <= navHeight() + 1) {
@@ -92,7 +92,7 @@
       if (a.getAttribute('aria-current')) return;
       a.setAttribute('aria-current', 'true');
       /* keep it visible in the scrolling row without moving the page */
-      yearRow.scrollLeft = a.offsetLeft - (yearRow.clientWidth - a.offsetWidth) / 2;
+      if (yearRow) yearRow.scrollLeft = a.offsetLeft - (yearRow.clientWidth - a.offsetWidth) / 2;
     });
   }
   var observer;
@@ -100,7 +100,7 @@
     if (!('IntersectionObserver' in window)) return;
     if (observer) observer.disconnect();
     /* a 2px line just under the control bar */
-    var line = navHeight() + Math.round(control.offsetHeight) + 24;
+    var line = navHeight() + (control ? Math.round(control.offsetHeight) : 0) + 24;
     var below = Math.max(0, document.documentElement.clientHeight - line - 2);
     observer = new IntersectionObserver(function (list) {
       list.forEach(function (en) { if (en.isIntersecting) setActive(en.target.dataset.year); });
@@ -109,7 +109,7 @@
   }
   function measure() {
     document.body.style.setProperty('--nav-h', navHeight() + 'px');
-    document.body.style.setProperty('--bar-h', control.offsetHeight + 'px');
+    document.body.style.setProperty('--bar-h', (control ? control.offsetHeight : 0) + 'px');
     spy();
   }
 
@@ -119,19 +119,21 @@
     expand.textContent = open ? 'Collapse all' : 'Expand all';
     expand.setAttribute('aria-expanded', String(open));
   }
-  expand.hidden = false;
-  expand.addEventListener('click', function () {
-    var open = expand.getAttribute('aria-expanded') !== 'true';
-    folds.forEach(function (d) { d.open = open; });
-    syncExpand();
-  });
-  folds.forEach(function (d) { d.addEventListener('toggle', syncExpand); });
+  if (expand) {
+    expand.hidden = false;
+    expand.addEventListener('click', function () {
+      var open = expand.getAttribute('aria-expanded') !== 'true';
+      folds.forEach(function (d) { d.open = open; });
+      syncExpand();
+    });
+    folds.forEach(function (d) { d.addEventListener('toggle', syncExpand); });
+  }
 
-  setActive(links[0].dataset.year);
+  if (links.length) setActive(links[0].dataset.year);
   function start() {
     measure();
     window.addEventListener('resize', measure);
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(control);
+    if (control && 'ResizeObserver' in window) new ResizeObserver(measure).observe(control);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     if (location.hash.length > 1) {
       var t = document.getElementById(location.hash.slice(1));

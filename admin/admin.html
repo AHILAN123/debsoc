@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#000000">
   <title>Admin Dashboard — DebSoc IIEST</title>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="../assets/css/components/photo-shapes.css">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="../assets/css/components/photo-shapes.css?v=7">
+  <link rel="stylesheet" href="admin.css?v=2">
   <link rel="stylesheet" href="../assets/css/components/photo-editor.css">
   <link rel="stylesheet" href="../assets/css/components/cutout-letters.css">
 </head>
@@ -181,6 +181,10 @@
         <div id="home-photos"></div>
         <p class="hint">Edit look, under each photo, changes its shape, colour, crop and size.</p>
         <p class="hint">In order: 1 big red, 2 yellow, 3 pink, 4 white, 5 small yellow. Photos never overlap: if big ones need room, all of them shrink a little. Empty places are filled with the newest event covers.</p>
+        <span class="lbl" style="margin-top:16px">Stickers <output id="sticker-count"></output></span>
+        <div class="sticker-tray" id="sticker-tray"></div>
+        <p class="hint">Stickers float on the page by themselves, like the photos. They go in the empty spaces, in the order you pick them, and shrink if there is little room.</p>
+        <div id="sticker-list"></div>
         <label class="home-check"><input type="checkbox" id="home-event-plain"> Event poster on the right: real colour, no duotone</label>
         <div class="home-acts">
           <button type="button" id="home-render" class="btn">Render</button>
@@ -288,13 +292,17 @@
         <div>
           <div class="look-stage" id="look-stage" tabindex="0" role="group" aria-label="Photo. Drag, or use the arrow keys, to choose the part that shows."><div class="pic" id="look-pic"><span class="tone"><img alt="" draggable="false" referrerpolicy="no-referrer"></span></div></div>
           <p class="hint" id="look-status" role="status"></p>
+          <div class="field" style="margin:14px 0 0"><label class="lbl" for="look-zoom">Crop <output id="look-zoom-out"></output></label>
+            <div class="crop" id="look-crop"><img alt="" draggable="false" referrerpolicy="no-referrer"><div class="crop-box" id="crop-box" tabindex="0" role="group" aria-label="Part of the photo that shows. Arrow keys move it, plus and minus zoom."><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>
+            <p class="hint" id="crop-hint"></p>
+            <div class="look-set" id="look-ratios" role="group" aria-label="Proportions"></div>
+            <input type="range" id="look-zoom" min="1" max="5" step="0.05">
+            <button type="button" class="btn sm" id="look-auto">Automatic crop</button></div>
         </div>
         <div>
-          <div class="field"><span class="lbl">Shape</span><div class="look-set" id="look-shapes"></div></div>
+          <div class="field"><span class="lbl">Shape</span><div class="look-set look-shapes" id="look-shapes"></div></div>
+          <div class="field" id="look-back-field"><span class="lbl">Behind the cut-out</span><div class="look-set" id="look-backs"></div></div>
           <div class="field"><span class="lbl">Colour</span><div class="look-set" id="look-tones"></div></div>
-          <div class="field"><label class="lbl" for="look-zoom">Crop <output id="look-zoom-out"></output></label>
-            <input type="range" id="look-zoom" min="1" max="4" step="0.05">
-            <button type="button" class="btn sm" id="look-auto">Automatic crop</button></div>
           <div class="field" style="margin:0"><label class="lbl" for="look-size">Size <output id="look-size-out"></output></label>
             <input type="range" id="look-size" step="0.1"></div>
         </div>
@@ -305,7 +313,7 @@
   <footer>DebSoc IIEST Admin Console &copy; 2026</footer>
   <script src="../assets/js/photo-editor.js"></script>
   <script src="../assets/js/cutout-letters.js"></script>
-  <script src="../assets/js/photo-look.js"></script>
-  <script src="admin.js"></script>
+  <script src="../assets/js/photo-look.js?v=4"></script>
+  <script src="admin.js?v=2"></script>
 </body>
 </html>

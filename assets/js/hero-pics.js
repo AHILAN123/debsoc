@@ -1,4 +1,4 @@
-/* Homepage round photos: they lean towards the mouse, can be grabbed and thrown, and bump into each other
+/* Homepage photos and stickers: they lean towards the mouse, can be grabbed and thrown, and bump into each other
    without overlapping, then spring back to their places. Physics: Matter.js (assets/js/vendor/).
    With reduced motion on, they only get their places: where index.css puts them, or spread out when the admin
    dashboard made some of them bigger or another shape. */
@@ -16,17 +16,31 @@
   const HELD = 0.0004;    // spring to the finger or mouse
   const canHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-  const pics = [...group.querySelectorAll('.pic')].map((el) => {
-    el.querySelector('img').draggable = false;
-    return { el, body: null, home: null, depth: Number(el.dataset.depth) * 12, held: null, up: false, seen: { x: 0, y: 0 } };
-  });
+  // The photos, then the stickers, which come and go.
+  let pics = [];
+  let onAdd = () => {};
+  const collect = () => {
+    pics = [...group.querySelectorAll('.pic,.sticker')].map((el) => {
+      const known = pics.find((pic) => pic.el === el);
+      if (known) return known;
+      el.querySelector('img').draggable = false;
+      const pic = { el, sticker: el.matches('.sticker'), body: null, home: null, depth: Number(el.dataset.depth) * 12, held: null, up: false, seen: { x: 0, y: 0 } };
+      onAdd(pic);
+      return pic;
+    });
+  };
 
   // Places, sizes and edges all come from the page, so index.css stays in charge of the layout.
   const W = 1000;
   let edge = null; // the area the circles may use
   let boxes = [];  // the words and the welcome window, when they stand beside them
-  // Half a photo's width, plus something for shapes with corners.
-  const radius = ({ el }, unit) => (el.offsetWidth * unit) / 2 * (el.matches('.pic--torn,.pic--cut') ? 1.15 : el.matches('.pic--person') ? 1.06 : 1) + PAD;
+  // Half the photo's longer side, times how far its shape sticks out. Long shapes with corners also get room for
+  // their corners, as much as a square of the same diagonal.
+  const radius = ({ el }, unit) => {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const side = el.matches('.pic--torn,.pic--cut,.pic--lined') ? Math.max(w, h, Math.hypot(w, h) / Math.SQRT2) : Math.max(w, h);
+    return side * unit / 2 * (Number(el.dataset.reach) || 1) + PAD;
+  };
   const centre = ({ el }, unit) => ({ x: (el.offsetLeft + el.offsetWidth / 2) * unit, y: (el.offsetTop + el.offsetHeight / 2) * unit });
 
   // Moves overlapping round items apart, out of the boxes and inside the edge. True when nothing touches any more.
@@ -67,16 +81,59 @@
     return false;
   };
 
+  // The free place furthest from everything, for each sticker in turn; it shrinks to fit there, but not below `least`
+  // of its size. Null when one of them has no such place.
+  const freePlaces = (items, sizes, least) => {
+    const taken = [...items];
+    const places = [];
+    for (const full of sizes) {
+      const r = full * least + PAD;
+      let best = null;
+      for (let y = edge.t + r; y <= edge.b - r; y += 12) {
+        for (let x = edge.l + r; x <= edge.r - r; x += 12) {
+          let room = Math.min(x - edge.l, edge.r - x, y - edge.t, edge.b - y);
+          for (const box of boxes) room = Math.min(room, Math.hypot(x - Math.min(Math.max(x, box.l), box.r), y - Math.min(Math.max(y, box.t), box.b)));
+          for (const item of taken) {
+            if (room < r) break;
+            room = Math.min(room, Math.hypot(x - item.x, y - item.y) - item.r);
+          }
+          if (room >= r && (!best || room > best.room)) best = { x, y, room };
+        }
+      }
+      if (!best) return null;
+      best.scale = Math.min(1, (best.room - PAD) / full);
+      best.r = full * best.scale + PAD;
+      taken.push(best);
+      places.push(best);
+    }
+    return places;
+  };
+
   // Photos resized or reshaped in the admin dashboard: spreads them out, and shrinks all of them together if there is
-  // no room, so their sizes stay in proportion. Untouched circles keep the exact places from index.css.
+  // no room, so their sizes stay in proportion. Stickers go in the gaps and shrink first. Untouched circles keep the exact places from index.css.
   const arrange = (unit) => {
     pics.forEach(({ el }) => ['--fit', '--nx', '--ny'].forEach((name) => el.style.removeProperty(name)));
-    if (!pics.some(({ el }) => el.matches('.pic--torn,.pic--cut,.pic--person') || (parseFloat(el.style.getPropertyValue('--size')) || 1) !== 1)) return;
-    const start = pics.map((pic) => ({ ...centre(pic, unit), r: radius(pic, unit) - PAD }));
+    const photos = pics.filter((pic) => !pic.sticker);
+    const stickers = pics.filter((pic) => pic.sticker);
+    stickers.forEach(({ el }) => { el.hidden = false; });
+    const changed = photos.some(({ el }) => el.dataset.reach || el.style.getPropertyValue('--ratio') || (parseFloat(el.style.getPropertyValue('--size')) || 1) !== 1);
+    if (!changed && !stickers.length) return;
+    const start = photos.map((pic) => ({ ...centre(pic, unit), r: radius(pic, unit) - PAD }));
     for (let fit = 1; fit > 0.3; fit -= 0.03) {
       const items = start.map(({ x, y, r }) => ({ x, y, r: r * fit + PAD + 5, mass: r * r }));
-      if (!spread(items, 300) && fit > 0.34) continue;
-      pics.forEach(({ el }, i) => {
+      const last = fit <= 0.34;
+      if ((changed || fit < 1) && !spread(items, 300) && !last) continue;
+      const places = freePlaces(items, stickers.map((pic) => radius(pic, unit) - PAD), 0.65);
+      if (!places && !last) continue;
+      stickers.forEach(({ el }, i) => {
+        el.hidden = !places;
+        if (!places) return;
+        const half = el.offsetWidth * unit / 2 * places[i].scale;
+        el.style.setProperty('--fit', places[i].scale.toFixed(3));
+        el.style.setProperty('--nx', ((places[i].x - half) / UNIT).toFixed(3));
+        el.style.setProperty('--ny', ((places[i].y - half) / UNIT).toFixed(3));
+      });
+      photos.forEach(({ el }, i) => {
         el.style.setProperty('--fit', fit.toFixed(2));
         el.style.setProperty('--nx', ((items[i].x - start[i].x) / UNIT).toFixed(3));
         el.style.setProperty('--ny', ((items[i].y - start[i].y) / UNIT).toFixed(3));
@@ -86,6 +143,7 @@
   };
 
   const look = () => {
+    collect();
     const unit = W / group.clientWidth;
     const origin = group.getBoundingClientRect();
     const area = (el) => {
@@ -127,8 +185,6 @@
       ...boxes.map((box) => wall(box.l, box.t, box.r, box.b))
     ]);
   };
-  measure();
-
   const lean = { x: 0, y: 0 };
   let frame = 0;
   let last = 0;
@@ -193,7 +249,8 @@
     wake();
   };
 
-  pics.forEach((pic) => {
+  // Every photo and sticker can be grabbed and thrown.
+  onAdd = (pic) => {
     const { el } = pic;
     let start = null;
     // Pulls freely at first, then resists, like elastic.
@@ -233,7 +290,8 @@
     el.addEventListener('pointerup', drop);
     el.addEventListener('pointercancel', drop);
     el.addEventListener('lostpointercapture', drop);
-  });
+  };
+  measure();
 
   let width = innerWidth;
   let height = innerHeight;
@@ -246,7 +304,7 @@
     wake();
   });
   document.fonts?.ready.then(() => { measure(); wake(); });
-  group.addEventListener('looks', () => { measure(); wake(); }); // sent by index.html when the photos are in
+  group.addEventListener('looks', () => { measure(); wake(); }); // sent when the photos or stickers change
 
   if (canHover) {
     const stage = document.querySelector('.stage');

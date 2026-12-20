@@ -704,7 +704,7 @@ async function saveHomeFeature() {
    unsaved picks (index.html?render reads them from sessionStorage).
    ========================================================================== */
 const HOME_MAX = 5;
-const home = { saved: [], savedEventPlain: false, looks: new Map(), copies: new Map(), loaded: false, rendered: null, view: "desktop" };
+const home = { saved: [], savedEventPlain: false, looks: new Map(), copies: new Map(), stickers: [], savedStickers: [], loaded: false, rendered: null, view: "desktop" };
 const HOME_VIEWS = { desktop: [1440, 900], wide: [1440, 700], phone: [390, 844] };
 
 // Every cover and gallery photo, newest event first, each once.
@@ -729,11 +729,11 @@ function homeDraft() {
     look: lookOf(src),
     title: (pool.find((p) => p.src === originalOf(src)) || home.saved.find((p) => p.src === src))?.title || ""
   }));
-  return { photos, eventPlain: $("#home-event-plain").checked };
+  return { photos, eventPlain: $("#home-event-plain").checked, stickers: home.stickers };
 }
 
 // What the admin can change, as text, to tell saved, rendered and current apart.
-const homeKey = ({ photos, eventPlain }) => JSON.stringify([photos.map((p) => [p.src, PhotoLook.clean(p.look)]), !!eventPlain]);
+const homeKey = ({ photos, eventPlain, stickers }) => JSON.stringify([photos.map((p) => [p.src, PhotoLook.clean(p.look)]), !!eventPlain, PhotoLook.cleanStickers(stickers)]);
 
 const lookButton = (src, i) => {
   const { shape, tone, size, crop } = lookOf(src);
@@ -745,14 +745,19 @@ const lookButton = (src, i) => {
 const editor = { from: "", src: "", look: null, ratio: 0, turn: 0 };
 const CIRCLE_INKS = ["red", "yellow", "pink", "white", "yellow"]; // as in index.html
 
-// The biggest square in the photo, divided by the zoom, as parts of its width and height.
+// The biggest part of the photo with the shape's proportions, divided by the zoom, as parts of its width and height.
+const widest = () => Math.min(1, PhotoLook.aspect(editor.look) / editor.ratio);
+const highFor = (w) => w * editor.ratio / PhotoLook.aspect(editor.look);
+// Proportions to pick from; "photo" is the whole photo's own.
+const RATIOS = { 1: "Square", 0.8: "Portrait 4:5", 1.5: "Landscape 3:2", 1.778: "Wide 16:9", photo: "Whole photo" };
+const ratioOf = (v) => (v === "photo" ? Math.min(PhotoLook.RATIO_MAX, Math.max(1 / PhotoLook.RATIO_MAX, editor.ratio)) : Number(v));
 const cropAt = (zoom, cx, cy) => {
-  const w = Math.min(1, 1 / editor.ratio) / zoom;
-  const h = Math.min(1, editor.ratio) / zoom;
+  const w = widest() / zoom;
+  const h = Math.min(1, highFor(w));
   const inside = (v, part) => Math.min(Math.max(v - part / 2, 0), 1 - part);
   return { x: inside(cx, w), y: inside(cy, h), w, h };
 };
-const zoomOf = (crop) => Math.min(1, 1 / editor.ratio) / crop.w;
+const zoomOf = (crop) => Math.min(5, Math.max(1, widest() / crop.w));
 const centreOf = (crop) => [crop.x + crop.w / 2, crop.y + crop.h / 2];
 
 function openLook(src, i) {
@@ -766,7 +771,13 @@ function openLook(src, i) {
   const whole = new Image();
   whole.referrerPolicy = "no-referrer";
   whole.onload = () => { if (editor.from === src) { editor.ratio = whole.naturalWidth / whole.naturalHeight; paintCrop(); } };
-  whole.src = src.includes("res.cloudinary.com") ? src.replace("/upload/", "/upload/c_limit,w_400/") : src;
+  whole.src = src.includes("res.cloudinary.com") ? src.replace("/upload/", "/upload/c_limit,w_900,h_900,q_auto,f_auto/") : src;
+  $("#look-crop img").src = whole.src;
+  // Each shape button shows this photo.
+  $$("#look-shapes .pic").forEach((pic) => {
+    const { v } = pic.closest("[data-v]").dataset;
+    if (v !== "person") $("img", pic).src = PhotoLook.url(src, PhotoLook.clean(), 120);
+  });
   paintLook();
 }
 
@@ -776,6 +787,18 @@ function paintCrop() {
   $("#look-zoom").value = look.crop && ratio ? zoomOf(look.crop) : 1;
   $("#look-zoom-out").textContent = look.crop ? "by hand" : "automatic";
   $("#look-auto").disabled = !look.crop;
+  const box = $("#crop-box");
+  box.hidden = !ratio;
+  if (!ratio) return;
+  const { x, y, w, h } = look.crop || cropAt(1, 0.5, 0.5);
+  box.classList.toggle("auto", !look.crop);
+  const free = PhotoLook.isFree(look);
+  $("#look-ratios").hidden = !free;
+  $$("#look-ratios [data-v]").forEach((b) => b.setAttribute("aria-pressed", String(Math.abs(ratioOf(b.dataset.v) - look.ratio) < 0.01)));
+  $("#crop-hint").textContent = free
+    ? "Drag the box to move it, or its corners to resize it to any shape."
+    : "Drag the box to move it, or its corners to resize it. This frame keeps its own proportions.";
+  Object.assign(box.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
 }
 
 async function paintLook() {
@@ -783,6 +806,8 @@ async function paintLook() {
   const set = (id, value) => $$(`#${id} [data-v]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === value)));
   set("look-shapes", look.shape);
   set("look-tones", look.tone);
+  set("look-backs", look.back);
+  $("#look-back-field").hidden = look.shape !== "person";
   $("#look-size").value = look.size;
   $("#look-size-out").textContent = `${look.size}×`;
   paintCrop();
@@ -804,8 +829,7 @@ async function paintLook() {
   if (mine !== editor.turn) return;
   if (!ok && look.shape === "person") {
     toast("The background could not be removed from this photo.", "error");
-    look.shape = "circle";
-    paintLook();
+    setShape("circle");
     return;
   }
   busy(false);
@@ -813,6 +837,16 @@ async function paintLook() {
   img.src = url;
   PhotoLook.apply(pic, look);
 }
+
+// Keeps a crop by hand where it was, in the new shape's or proportions' size.
+function reshape(part) {
+  const { look } = editor;
+  const at = look.crop && editor.ratio && !("crop" in part) ? [zoomOf(look.crop), ...centreOf(look.crop)] : null;
+  Object.assign(look, part);
+  if (at) look.crop = cropAt(...at);
+  paintLook();
+}
+const setShape = (shape) => reshape({ shape });
 
 // Only Cloudinary can remove a background, so a photo from anywhere else is copied there first.
 async function cutOut() {
@@ -832,8 +866,7 @@ async function cutOut() {
     home.copies.set(copy.url, editor.src);
     editor.src = copy.url;
   }
-  editor.look.shape = "person";
-  paintLook();
+  setShape("person");
 }
 
 // Loads a photo. Cloudinary answers 423 while it is still removing a background, so ask again until it is done.
@@ -858,7 +891,11 @@ async function photoReady(url, cutOut, wanted) {
 function initLookEditor() {
   const dlg = $("#look"), stage = $("#look-stage"), size = $("#look-size"), zoom = $("#look-zoom");
   const buttons = (names, dot) => Object.entries(names).map(([v, name]) => `<button type="button" class="btn sm" data-v="${v}">${dot(v)}${esc(name)}</button>`).join("");
-  $("#look-shapes").innerHTML = buttons(PhotoLook.SHAPES, () => "");
+  $("#look-shapes").innerHTML = buttons(PhotoLook.SHAPES, () => '<span class="pic yellow"><span class="tone"><img alt="" referrerpolicy="no-referrer"></span></span>');
+  $$("#look-shapes .pic").forEach((pic) => PhotoLook.apply(pic, PhotoLook.clean({ shape: pic.closest("[data-v]").dataset.v, tone: "real" })));
+  // Cutting out a background takes time, so that button shows a drawn figure.
+  $("#look-shapes [data-v=person] img").src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60"><circle cx="30" cy="20" r="11" fill="#333"/><path d="M8 60Q8 34 30 34T52 60Z" fill="#333"/></svg>');
+  $("#look-backs").innerHTML = buttons(PhotoLook.BACKS, () => "");
   $("#look-tones").innerHTML = buttons(PhotoLook.TONES, (v) => PhotoLook.INKS[v] ? `<i style="--dot:${PhotoLook.INKS[v]}"></i>` : "");
   size.min = PhotoLook.MIN;
   size.max = PhotoLook.MAX;
@@ -868,9 +905,17 @@ function initLookEditor() {
     const shape = e.target.closest("[data-v]")?.dataset.v;
     if (!shape) return;
     if (shape === "person") cutOut();
-    else change({ shape });
+    else setShape(shape);
   });
   $("#look-tones").addEventListener("click", (e) => { const tone = e.target.closest("[data-v]")?.dataset.v; if (tone) change({ tone }); });
+  $("#look-backs").addEventListener("click", (e) => { const back = e.target.closest("[data-v]")?.dataset.v; if (back) reshape({ back }); });
+  $("#look-ratios").innerHTML = buttons(RATIOS, () => "");
+  $("#look-ratios").addEventListener("click", (e) => {
+    const v = e.target.closest("[data-v]")?.dataset.v;
+    if (!v || !editor.ratio) return;
+    if (v === "photo") reshape({ ratio: Math.round(ratioOf(v) * 1000) / 1000, crop: null });
+    else reshape({ ratio: Number(v) });
+  });
   size.addEventListener("input", () => change({ size: Number(size.value) }));
 
   const crop = () => editor.look.crop || cropAt(1, 0.5, 0.5);
@@ -893,6 +938,57 @@ function initLookEditor() {
     if (editor.look.crop || Math.hypot(dx, dy) > 4) move(drag.from, dx / drag.side, dy / drag.side);
   });
   ["pointerup", "pointercancel"].forEach((t) => stage.addEventListener(t, () => { drag = null; }));
+
+  // The crop box: drag it, or a corner while the opposite one stays put.
+  const box = $("#crop-box"), area = $("#look-crop");
+  let grab = null;
+  box.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !editor.ratio || grab) return;
+    e.preventDefault();
+    box.focus({ preventScroll: true });
+    box.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, x: e.clientX, y: e.clientY, from: crop(), corner: e.target.dataset.c };
+  });
+  box.addEventListener("pointermove", (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const { from, corner } = grab;
+    const r = area.getBoundingClientRect();
+    const dx = (e.clientX - grab.x) / r.width, dy = (e.clientY - grab.y) / r.height;
+    if (!editor.look.crop && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 3) return;
+    if (!corner) {
+      const [cx, cy] = centreOf(from);
+      change({ crop: cropAt(zoomOf(from), cx + dx, cy + dy) });
+      return;
+    }
+    const west = corner[1] === "w", north = corner[0] === "n";
+    const ax = west ? from.x + from.w : from.x, ay = north ? from.y + from.h : from.y; // the corner that stays
+    if (PhotoLook.isFree(editor.look)) {
+      // Any proportions, between the tallest and the widest allowed.
+      const most = PhotoLook.RATIO_MAX, R = editor.ratio;
+      let w = Math.min(Math.max(from.w + (west ? -dx : dx), 0.05), west ? ax : 1 - ax);
+      let h = Math.min(Math.max(from.h + (north ? -dy : dy), 0.05), north ? ay : 1 - ay);
+      const ratio = Math.min(most, Math.max(1 / most, (w * R) / h));
+      if (ratio * h > w * R + 1e-9) h = (w * R) / ratio; else w = (ratio * h) / R;
+      change({ ratio: Math.round(ratio * 1000) / 1000, crop: { x: west ? ax - w : ax, y: north ? ay - h : ay, w, h } });
+      return;
+    }
+    const tall = highFor(1);
+    const wish = from.w + ((west ? -dx : dx) + (north ? -dy : dy) / tall) / 2;
+    const w = Math.max(widest() / 5, Math.min(wish, west ? ax : 1 - ax, (north ? ay : 1 - ay) / tall));
+    const h = w * tall;
+    change({ crop: { x: Math.max(0, west ? ax - w : ax), y: Math.max(0, north ? ay - h : ay), w, h } });
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => box.addEventListener(t, () => { grab = null; }));
+  box.addEventListener("keydown", (e) => {
+    if (!editor.ratio) return;
+    const from = crop(), [cx, cy] = centreOf(from);
+    const by = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, -0.02], ArrowDown: [0, 0.02] }[e.key];
+    const zoomBy = { "+": 1.1, "=": 1.1, "-": 1 / 1.1 }[e.key];
+    if (!by && !zoomBy) return;
+    e.preventDefault();
+    change({ crop: by ? cropAt(zoomOf(from), cx + by[0], cy + by[1]) : cropAt(Math.min(5, Math.max(1, zoomOf(from) * zoomBy)), cx, cy) });
+  });
+
   stage.addEventListener("keydown", (e) => {
     const by = { ArrowLeft: [-0.04, 0], ArrowRight: [0.04, 0], ArrowUp: [0, -0.04], ArrowDown: [0, 0.04] }[e.key];
     if (!by || !editor.ratio) return;
@@ -916,6 +1012,36 @@ function initLookEditor() {
   });
 }
 
+/* ---------- Stickers ---------- */
+const TILTS = [-8, 7, -5, 10, -12, 6];
+function renderStickers() {
+  $("#sticker-count").textContent = `${home.stickers.length} of ${PhotoLook.STICKERS_MAX}`;
+  $$("#sticker-tray button").forEach((b) => b.setAttribute("aria-pressed", String(home.stickers.some((s) => s.id === b.dataset.id))));
+  $("#sticker-list").innerHTML = home.stickers.map(({ id, size, turn }) => `<div class="sticker-row" data-id="${id}">
+    <img src="${esc(PhotoLook.stickerUrl(id))}" alt="${esc(PhotoLook.STICKERS[id])}">
+    <label>Size <output>${size}×</output><input type="range" data-k="size" min="${PhotoLook.MIN}" max="${PhotoLook.MAX}" step="0.1" value="${size}"></label>
+    <label>Tilt <output>${turn}°</output><input type="range" data-k="turn" min="-45" max="45" step="1" value="${turn}"></label>
+    <button type="button" class="btn sm" aria-label="Remove ${esc(PhotoLook.STICKERS[id])}">Remove</button></div>`).join("");
+  updateHomeStatus();
+}
+function toggleSticker(id) {
+  if (home.stickers.some((s) => s.id === id)) home.stickers = home.stickers.filter((s) => s.id !== id);
+  else if (home.stickers.length >= PhotoLook.STICKERS_MAX) return toast(`Up to ${PhotoLook.STICKERS_MAX} stickers. Remove one first.`, "error");
+  else home.stickers = [...home.stickers, { id, size: 1, turn: TILTS[home.stickers.length] }];
+  renderStickers();
+}
+function initStickers() {
+  $("#sticker-tray").innerHTML = Object.entries(PhotoLook.STICKERS).map(([id, name]) => `<button type="button" data-id="${id}" aria-pressed="false"><img src="${esc(PhotoLook.stickerUrl(id))}" alt="" loading="lazy">${esc(name)}</button>`).join("");
+  $("#sticker-tray").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) toggleSticker(b.dataset.id); });
+  $("#sticker-list").addEventListener("click", (e) => { if (e.target.closest("button")) toggleSticker(e.target.closest("[data-id]").dataset.id); });
+  $("#sticker-list").addEventListener("input", (e) => {
+    const { k } = e.target.dataset, value = Number(e.target.value), { id } = e.target.closest("[data-id]").dataset;
+    home.stickers = home.stickers.map((s) => (s.id === id ? { ...s, [k]: value } : s));
+    $("output", e.target.parentElement).textContent = k === "size" ? `${value}×` : `${value}°`;
+    updateHomeStatus();
+  });
+}
+
 function renderHomePool() {
   if (!homePhotos) return;
   const pool = homePool();
@@ -928,7 +1054,7 @@ function renderHomePool() {
 
 function updateHomeStatus() {
   const now = homeKey(homeDraft());
-  const changed = now !== homeKey({ photos: home.saved, eventPlain: home.savedEventPlain });
+  const changed = now !== homeKey({ photos: home.saved, eventPlain: home.savedEventPlain, stickers: home.savedStickers });
   $("#home-save").disabled = !home.loaded || !changed;
   $("#home-status").textContent = !home.loaded ? "Saved photos not loaded."
     : (changed ? "Not saved yet." : home.saved.length ? "Live on the homepage." : "Automatic: newest event covers.")
@@ -947,13 +1073,15 @@ function onHomePhotosChange() {
 }
 
 async function loadHomePhotos() {
-  const { photos, eventPlain } = await api("/history/home-photos");
+  const { photos, eventPlain, stickers } = await api("/history/home-photos");
+  home.stickers = home.savedStickers = PhotoLook.cleanStickers(stickers);
   home.saved = photos;
   home.savedEventPlain = eventPlain === true;
   home.looks = new Map(photos.map((p) => [p.src, PhotoLook.clean(p.look)]));
   $("#home-event-plain").checked = home.savedEventPlain;
   home.loaded = true;
   homePhotos.set(photos.map((p) => p.src));
+  renderStickers();
 }
 
 function toggleHomePhoto(src) {
@@ -988,7 +1116,8 @@ async function saveHomePhotos() {
   const btn = $("#home-save");
   btn.disabled = true;
   try {
-    const { photos, eventPlain } = await api("/admin/home-photos", { method: "PUT", json: homeDraft() });
+    const { photos, eventPlain, stickers } = await api("/admin/home-photos", { method: "PUT", json: homeDraft() });
+    home.savedStickers = PhotoLook.cleanStickers(stickers);
     home.saved = photos;
     home.savedEventPlain = eventPlain === true;
     toast(photos.length ? "Homepage photos saved." : "Homepage is back to automatic photos.");
@@ -1340,6 +1469,7 @@ function initDashboard() {
 
   homePhotos = createImageField($("#home-photos"), { multiple: true, max: HOME_MAX, onChange: onHomePhotosChange, footer: lookButton });
   initLookEditor();
+  initStickers();
   $("#home-photos").addEventListener("click", (e) => {
     const b = e.target.closest("[data-look]");
     if (b) openLook(b.dataset.look, Number(b.dataset.i));
@@ -1352,7 +1482,7 @@ function initDashboard() {
   });
   $("#home-render").addEventListener("click", renderHomepage);
   $("#home-save").addEventListener("click", saveHomePhotos);
-  $("#home-auto").addEventListener("click", () => homePhotos.set([]));
+  $("#home-auto").addEventListener("click", () => { home.stickers = []; homePhotos.set([]); renderStickers(); });
   $$("[data-view]").forEach((b) => b.addEventListener("click", () => {
     home.view = b.dataset.view;
     $$("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));

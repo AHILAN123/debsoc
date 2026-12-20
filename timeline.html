@@ -21,9 +21,10 @@
   
   <link rel="preload" href="assets/fonts/press-start-2p-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-v15-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/pages/timeline.css">
+  <link rel="stylesheet" href="assets/css/components/cutout-letters.css">
+  <link rel="stylesheet" href="assets/css/components/photo-shapes.css?v=7">
+  <link rel="stylesheet" href="assets/css/pages/timeline.css?v=19">
   <link rel="stylesheet" href="assets/css/editorial.css">
-  <link rel="stylesheet" href="assets/css/placard.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,7 +43,7 @@
         "name": "What are DebSoc’s biggest external results?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "IITGMUN 2024: Best Delegation. IITGMUN 2025: one Best Delegate, two Special Mentions, one Honourable Mention and four Verbal Mentions. Conquest for a Cause MUN 2026: Best Delegate. JUMUN 2026: High Commendation. The homepage tally is 9 Best Speaker and 4 Best Delegation awards outside IIEST."
+          "text": "IITGMUN 2024: Best Delegation. IITGMUN 2025: one Best Delegate, two Special Mentions, one Honourable Mention and four Verbal Mentions. Conquest for a Cause MUN 2026: Best Delegate. JUMUN 2026: High Commendation. The tally is 12 Best Speaker and 5 Best Delegation awards outside IIEST."
         }
       },
       {
@@ -66,7 +67,7 @@
   </script>
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
-  <noscript><style>body.chronicle-page{--nav-h:0px}body.chronicle-page .cr-row-filter{display:none!important}</style></noscript>
+  <noscript><style>body.chronicle-page{--nav-h:0px}</style></noscript>
 </head>
 <body class="editorial-page chronicle-page">
 
@@ -74,183 +75,316 @@
 
 <main class="cr" id="chronicle">
   <section class="cr-hero" aria-labelledby="cr-title">
-    <div class="cr-window">
-      <div class="cr-window-bar" aria-hidden="true"><span>CHRONICLE.TXT</span><span class="cr-dots"><i></i><i></i><i></i></span></div>
-      <div class="cr-window-body">
-        <p class="cr-kicker">Active since 2009 · Written records from 2013</p>
-        <h1 id="cr-title">The <br>Chronicle</h1>
-        <p class="cr-lead">Every debate, session and delegation we have on record, newest first.</p>
+    <div class="cr-intro">
+      <div class="cr-intro-body">
+        <h1 id="cr-title"><span class="sr">The Chronicle</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-5deg;--y:0em;--s:0.944">he</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:4deg;--y:-0.06em;--s:1.041">hronicle</span></span></h1>
+        <p class="cr-lead">Every debate, session and MUN DebSoc has run or travelled to since 2013. If you study at IIEST, all of it is open to you.</p>
+        <p class="cr-actions"><a class="cr-link cr-start" href="#y2026" data-jump>See what we did this year</a> <a class="cr-link" href="#cr-join">How to join</a></p>
         <!-- Years and entries are recounted from the cards below by timeline.js; these are the no-JavaScript values. -->
         <ul class="cr-stats" role="list">
           <li><b data-count="years">13</b><span>Years</span></li>
-          <li><b data-count="entries">39</b><span>Entries</span></li>
-          <li><b>9</b><span>Best Speaker</span></li>
-          <li><b>4</b><span>Best Delegation</span></li>
+          <li><b data-count="entries">49</b><span>Entries</span></li>
+          <li><b>12</b><span>Best Speaker</span></li>
+          <li><b>5</b><span>Best Delegation</span></li>
         </ul>
       </div>
     </div>
     <div class="cr-art">
-      <div class="cr-circle"><img src="assets/images/history/2026-2-900.webp" alt="Ten delegates in formal wear standing behind large IITGMUN letters" width="900" height="675" fetchpriority="high"></div>
-      <div class="cr-polaroid cr-polaroid-a"><img src="assets/images/history/2013-1-900.webp" alt="DebSoc members standing together for a group photo" width="900" height="357" loading="lazy" decoding="async"></div>
-      <div class="cr-polaroid cr-polaroid-b"><img src="assets/images/history/2019-1.webp" alt="Students seated in rows in a lecture theatre, facing the camera" width="843" height="526" loading="lazy" decoding="async"></div>
-      <p class="cr-sticker"><span>Since</span> <b>2009</b></p>
+      <div class="cr-circle"><span class="cr-circle-in"><img src="assets/images/history/2026-nsec-2.webp" alt="The DebSoc team on a sofa with the NSEC Polemics trophies and certificates on the table" width="1200" height="900" fetchpriority="high"></span></div>
+      <p class="cr-art-tag">NSEC Polemics 2026, Best Delegation</p>
+      <figure class="cr-snap cr-snap--becon"><img src="assets/images/history/2026-becon-group.webp" alt="Delegates and organisers on the steps behind the big BECON letters" width="1280" height="960" decoding="async"><figcaption>BECON 2026</figcaption></figure>
+      <figure class="cr-snap cr-snap--vox"><img src="assets/images/history/2026-voxpop-group.webp" alt="The DebSoc VoxPop team at the Jadavpur University gate" width="825" height="1100" decoding="async"><figcaption>JU VoxPop</figcaption></figure>
+      <img class="cr-sticker-art cr-sticker-art--2" src="assets/images/stickers/marigold.svg?v=1" alt="" width="448" height="448">
+      <img class="cr-sticker-art" src="assets/images/stickers/bridge.svg?v=1" alt="" width="448" height="448">
+      <p class="cr-since">Since <span class="cutout cutout--num"><span class="cutout-sr">2009</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--0" style="--r:0deg;--y:0em">0</span><span class="cutout-tile cutout-tile--1" style="--r:-6deg;--y:0em">9</span></span></span></span></p>
     </div>
   </section>
 
   <section class="cr-awards" aria-labelledby="cr-awards-title">
     <div class="cr-wrap">
-      <p class="cr-kicker">Hall of Fame</p>
       <div class="cr-awards-head">
-        <h2 id="cr-awards-title">Highlight awards</h2>
-        <p>9 Best Speaker · 4 Best Delegation · Won outside IIEST</p>
+        <h2 id="cr-awards-title"><span class="sr">Highlight Awards</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UH.png" alt="" width="70" height="113" style="--r:-3deg;--y:-0.03em;--s:0.974">ighlight</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UA.png" alt="" width="107" height="123" style="--r:6deg;--y:-0.06em;--s:1.011">wards</span></span></h2>
+        <p>12 Best Speaker and 5 Best Delegation awards, all won outside IIEST by DebSoc members. The next delegation could include you.</p>
       </div>
-      <ul class="cr-awards-list" role="list">
-        <li class="is-top">
-          <span class="cr-aw-award">Best Delegation <span class="cr-top">Top</span></span>
-          <span class="cr-aw-event">IITGMUN 2024</span>
-          <span class="cr-aw-note">Nine-member delegation; team award</span>
-          <span class="cr-aw-year">2024</span>
-          <a class="cr-aw-see" href="#iitgmun-2024" data-jump>See <span aria-hidden="true">↓</span><span class="cr-vh"> IITGMUN 2024, Best Delegation, in the timeline</span></a>
+      <fieldset class="cr-aw-switch">
+        <legend class="sr">Which awards to show</legend>
+        <label><input type="radio" name="cr-aw-view" value="top" checked> Highlights</label>
+        <label><input type="radio" name="cr-aw-view" value="all"> All awards</label>
+      </fieldset>
+      <ul class="cr-awards-list sb-list" role="list">
+        <li class="sb-spread sb-ruled">
+          <div class="chap-frame is-picture fr-hoarding sb-photo" style="--ar:1"><span class="chap-window"><img src="assets/images/history/2026-nsec-1.webp" alt="The DebSoc team on stage at NSEC Polemics 2026, receiving the Best Delegation award" width="1200" height="513" loading="lazy" decoding="async"></span></div>
+          <img class="sb-sticker sb-s4" src="assets/images/stickers/marigold.svg?v=1" alt="" width="448" height="448" loading="lazy" decoding="async">
+          <div class="sb-note">
+            <p class="cr-aw-award">Best Delegation</p>
+            <h3 class="cr-aw-event"><span class="sr">NSEC Polemics 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-5deg;--y:-0.06em;--s:0.978"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:4deg;--y:-0.03em;--s:0.996"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-3deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:6deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-4deg;--y:-0.06em;--s:1.086">olemics</span> <span class="cutout cutout--num"><span class="cutout-sr">2026</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--2" style="--r:0deg;--y:-0.03em">6</span></span></span></span></span></h3>
+            <p class="cr-aw-note">Plus a runner-up finish, 2 finalists and a Special Mention.</p>
+            <a class="cr-aw-see" href="#nsec-polemics-2026" data-jump>In the timeline<span class="cr-vh"> NSEC Polemics 2026, Best Delegation, in the timeline</span></a>
+          </div>
         </li>
-        <li>
-          <span class="cr-aw-award">Best Delegate</span>
-          <span class="cr-aw-event">IITGMUN 2025</span>
-          <span class="cr-aw-note">Plus 2 Special, 1 Honourable, 4 Verbal Mentions</span>
-          <span class="cr-aw-year">2025</span>
-          <a class="cr-aw-see" href="#iitgmun-2025" data-jump>See <span aria-hidden="true">↓</span><span class="cr-vh"> IITGMUN 2025, Best Delegate, in the timeline</span></a>
+        <li class="sb-spread sb-kraft">
+          <div class="chap-frame is-picture fr-print sb-photo" style="--ar:1"><span class="chap-window"><img src="assets/images/history/2025-1.webp" alt="Award winners standing on stage under an IIT Guwahati Model United Nations banner" width="800" height="720" loading="lazy" decoding="async"></span></div>
+          <img class="sb-sticker sb-s5" src="assets/images/stickers/peacock.svg?v=1" alt="" width="448" height="448" loading="lazy" decoding="async">
+          <div class="sb-note">
+            <p class="cr-aw-award">Best Delegate</p>
+            <h3 class="cr-aw-event"><span class="sr">IITGMUN 2025</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:4deg;--y:0em;--s:0.944"><img class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-3deg;--y:0em;--s:0.974"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span> <span class="cutout cutout--num"><span class="cutout-sr">2025</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--1" style="--r:-6deg;--y:-0.06em">5</span></span></span></span></span></h3>
+            <p class="cr-aw-note">Plus 2 Special, 1 Honourable and 4 Verbal Mentions, in DISEC, ECOFIN and the Lok Sabha.</p>
+            <a class="cr-aw-see" href="#iitgmun-2025" data-jump>In the timeline<span class="cr-vh"> IITGMUN 2025, Best Delegate, in the timeline</span></a>
+          </div>
         </li>
-        <li>
-          <span class="cr-aw-award">Best Delegate</span>
-          <span class="cr-aw-event">Conquest for a Cause MUN</span>
-          <span class="cr-aw-note">Won by a DebSoc member</span>
-          <span class="cr-aw-year">2026</span>
-          <a class="cr-aw-see" href="#conquest-mun-2026" data-jump>See <span aria-hidden="true">↓</span><span class="cr-vh"> Conquest for a Cause MUN, Best Delegate, in the timeline</span></a>
+        <li class="sb-spread sb-clip is-top">
+          <div class="chap-frame is-picture fr-jharokha sb-photo" style="--ar:1"><span class="chap-window"><img src="assets/images/home/awards-feature.webp" alt="DebSoc members holding their awards and certificates" width="1080" height="1350" loading="lazy" decoding="async"></span></div>
+          <img class="sb-sticker sb-s6" src="assets/images/stickers/tiger.svg?v=1" alt="" width="448" height="448" loading="lazy" decoding="async">
+          <div class="sb-note">
+            <span class="sb-stamp" aria-hidden="true">Our best</span>
+            <p class="cr-aw-award">Best Delegation</p>
+            <h3 class="cr-aw-event"><span class="sr">IITGMUN 2024</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-5deg;--y:-0.06em;--s:0.978"></span> <span class="cutout cutout--num"><span class="cutout-sr">2024</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:0.06em">4</span></span></span></span></span></h3>
+            <p class="cr-aw-note">A nine-member delegation took the team award, plus a Best Delegate and 2 Special Mentions.</p>
+            <a class="cr-aw-see" href="#iitgmun-2024" data-jump>In the timeline<span class="cr-vh"> IITGMUN 2024, Best Delegation, in the timeline</span></a>
+          </div>
         </li>
-        <li>
-          <span class="cr-aw-award">High Commendation</span>
-          <span class="cr-aw-event">JUMUN 2026</span>
-          <span class="cr-aw-note">Two-member delegation won the committee</span>
-          <span class="cr-aw-year">2026</span>
-          <a class="cr-aw-see" href="#jumun-2026" data-jump>See <span aria-hidden="true">↓</span><span class="cr-vh"> JUMUN 2026, High Commendation, in the timeline</span></a>
-        </li>
-        <li>
-          <span class="cr-aw-award">Best Delegate</span>
-          <span class="cr-aw-event">IITGMUN 2024</span>
-          <span class="cr-aw-note">Alongside Best Delegation</span>
-          <span class="cr-aw-year">2024</span>
-          <a class="cr-aw-see" href="#iitgmun-2024" data-jump>See <span aria-hidden="true">↓</span><span class="cr-vh"> IITGMUN 2024, Best Delegate, in the timeline</span></a>
-        </li>
-        <li>
-          <span class="cr-aw-award">Honourable Mention</span>
-          <span class="cr-aw-event">BESCAON 2026</span>
-          <span class="cr-aw-note">Top-4 finish in NATO and UNCOPS</span>
-          <span class="cr-aw-year">2026</span>
-          <a class="cr-aw-see" href="#bescaon-2026" data-jump>See <span aria-hidden="true">↓</span><span class="cr-vh"> BESCAON 2026, Honourable Mention, in the timeline</span></a>
+        <li class="sb-spread sb-ticket">
+          <div class="chap-frame is-picture fr-stamp sb-photo" style="--ar:1"><span class="chap-window"><img src="assets/images/history/2024-3.webp" alt="Two DebSoc delegates with a trophy in front of the IIT Kharagpur main building at night" width="800" height="1065" loading="lazy" decoding="async"></span></div>
+          <img class="sb-sticker sb-s7" src="assets/images/stickers/chai.svg?v=1" alt="" width="448" height="448" loading="lazy" decoding="async">
+          <div class="sb-note">
+            <p class="cr-aw-award">High Commendation</p>
+            <h3 class="cr-aw-event"><span class="sr">IIT Kharagpur GMUN 2024</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:6deg;--y:0em;--s:0.944"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-4deg;--y:0.06em;--s:1.083">haragpur</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:3deg;--y:0em;--s:0.974"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span> <span class="cutout cutout--num"><span class="cutout-sr">2024</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:0.06em">4</span></span></span></span></span></h3>
+            <p class="cr-aw-note">Plus a Special Mention and an Honourable Mention.</p>
+            <a class="cr-aw-see" href="#iitkgp-gmun-2024" data-jump>In the timeline<span class="cr-vh"> IIT Kharagpur GMUN 2024, High Commendation, in the timeline</span></a>
+          </div>
         </li>
       </ul>
+      <div class="cr-all">
+      <p class="cr-all-count">49 awards won by DebSoc members, one per line, newest first, 2013 to 2026. Events with an entry in the timeline link to it.</p>
+      <div class="cr-sheet">
+        <table class="cr-lines">
+          <caption class="sr">Every award won by DebSoc members, newest first</caption>
+          <thead><tr><th class="cr-ln" scope="col"><span class="sr">Line</span></th><th scope="col">Year</th><th scope="col">Event</th><th scope="col">Award</th><th scope="col">Detail</th></tr></thead>
+          <tbody>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">1</td><td>2026</td><td><a href="#nsec-polemics-2026" data-jump><span class="sr">NSEC Polemics</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-5deg;--y:-0.06em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:4deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-3deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:6deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-4deg;--y:-0.06em;--s:1.086">olemics</span></span></a></td><td>Best Delegation</td><td>Team award</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">2</td><td>2026</td><td><a href="#nsec-polemics-2026" data-jump><span class="sr">NSEC Polemics</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-2deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-5deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:4deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-3deg;--y:-0.06em;--s:1.086">olemics</span></span></a></td><td>Runner-up</td><td>Opposition</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">3</td><td>2026</td><td><a href="#nsec-polemics-2026" data-jump><span class="sr">NSEC Polemics</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:6deg;--y:-0.06em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-4deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:3deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-2deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-5deg;--y:-0.06em;--s:1.086">olemics</span></span></a></td><td>Finalist</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">4</td><td>2026</td><td><a href="#nsec-polemics-2026" data-jump><span class="sr">NSEC Polemics</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:4deg;--y:-0.06em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-3deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:6deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-4deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:3deg;--y:-0.06em;--s:1.086">olemics</span></span></a></td><td>Finalist</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">5</td><td>2026</td><td><a href="#nsec-polemics-2026" data-jump><span class="sr">NSEC Polemics</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-5deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:4deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-3deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:6deg;--y:-0.06em;--s:1.086">olemics</span></span></a></td><td>Special Mention</td><td></td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">6</td><td>2026</td><td><a href="#uemcon-2026" data-jump><span class="sr">UEMCON</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:3deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-2deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-5deg;--y:-0.06em;--s:1.041"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:4deg;--y:0.06em;--s:0.963"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Best Delegate, joint</td><td>Merit of Leadership, UNCSC</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">7</td><td>2026</td><td><a href="#uemcon-2026" data-jump><span class="sr">UEMCON</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:6deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-4deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:3deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-2deg;--y:-0.06em;--s:1.041"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-5deg;--y:0.06em;--s:0.963"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:4deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td>UNCSC, the flagship committee</td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">8</td><td>2026</td><td><a href="#eminence-mun-2026" data-jump><span class="sr">Eminence MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-3deg;--y:-0.06em;--s:0.951">minence</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Best Delegate</td><td>ILO</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">9</td><td>2026</td><td><a href="#eminence-mun-2026" data-jump><span class="sr">Eminence MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-2deg;--y:-0.06em;--s:0.951">minence</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td>ILO</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">10</td><td>2026</td><td><a href="#iiijs-2026" data-jump><span class="sr">IIIJS RNM MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:3deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:-2deg;--y:0.03em;--s:0.985"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-5deg;--y:-0.03em;--s:0.996"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:4deg;--y:-0.06em;--s:1.034"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>High Commendation</td><td>Rashtriya Niti Manch, ECOSOC, UEM Law</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">11</td><td>2026</td><td><a href="#iiijs-2026" data-jump><span class="sr">IIIJS RNM MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:6deg;--y:0.03em;--s:0.985"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-4deg;--y:-0.03em;--s:0.996"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:3deg;--y:-0.06em;--s:1.034"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:6deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>High Commendation</td><td>ECOSOC</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">12</td><td>2026</td><td><a href="#ju-voxpop-2026" data-jump><span class="sr">JU VoxPop</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:-4deg;--y:0.03em;--s:0.985"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UV.png" alt="" width="114" height="127" style="--r:-2deg;--y:0em;--s:1.026">ox<img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-5deg;--y:-0.06em;--s:1.086">op</span></span></a></td><td>Semi-finalist</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">13</td><td>2026</td><td><a href="#bds-2026" data-jump><span class="sr">Bengal Diplomacy Summit</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:4deg;--y:0.06em;--s:0.925">engal</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-3deg;--y:-0.03em;--s:0.978">iplomacy</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:6deg;--y:-0.03em;--s:0.996">ummit</span></span></a></td><td>High Commendation</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">14</td><td>2026</td><td><a href="#bds-2026" data-jump><span class="sr">Bengal Diplomacy Summit</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:-4deg;--y:0.06em;--s:0.925">engal</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:3deg;--y:-0.03em;--s:0.978">iplomacy</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-2deg;--y:-0.03em;--s:0.996">ummit</span></span></a></td><td>Special Mention</td><td>UNCSW</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">15</td><td>2026</td><td><a href="#bds-2026" data-jump><span class="sr">Bengal Diplomacy Summit</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:-5deg;--y:0.06em;--s:0.925">engal</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:4deg;--y:-0.03em;--s:0.978">iplomacy</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-3deg;--y:-0.03em;--s:0.996">ummit</span></span></a></td><td>Verbal Mention</td><td></td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">16</td><td>2026</td><td><a href="#conquest-mun-2026" data-jump><span class="sr">Conquest MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:6deg;--y:-0.06em;--s:1.041">onquest</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Best Delegate</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">17</td><td>2026</td><td><a href="#jumun-2026" data-jump><span class="sr">JUMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:-5deg;--y:0.03em;--s:0.985"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-3deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:6deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-4deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>High Commendation</td><td>Top award given</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">18</td><td>2026</td><td><a href="#jumun-2026" data-jump><span class="sr">JUMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:3deg;--y:0.03em;--s:0.985"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-2deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Verbal Mention</td><td>UNODC</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">19</td><td>2026</td><td><a href="#iitgmun-2026" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-2deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td>UNSC</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">20</td><td>2026</td><td><a href="#iitgmun-2026" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-2deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Verbal Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">21</td><td>2026</td><td><a href="#iitgmun-2026" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-2deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Verbal Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">22</td><td>2026</td><td><a href="#bescaon-2026" data-jump><span class="sr">BESCAON</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:6deg;--y:0.06em;--s:0.925"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-4deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:3deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-2deg;--y:-0.06em;--s:1.041"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UA.png" alt="" width="107" height="123" style="--r:-5deg;--y:-0.06em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:4deg;--y:0.06em;--s:0.963"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Honourable Mention</td><td>NATO, Bhawanipur</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">23</td><td>2026</td><td><a href="#bescaon-2026" data-jump><span class="sr">BESCAON</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:6deg;--y:0.06em;--s:0.925"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-4deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:3deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-2deg;--y:-0.06em;--s:1.041"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UA.png" alt="" width="107" height="123" style="--r:-5deg;--y:-0.06em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:4deg;--y:0.06em;--s:0.963"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Verbal Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">24</td><td>2026</td><td><a href="#becon-2026" data-jump><span class="sr">BECON</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:6deg;--y:0.06em;--s:0.925"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-4deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:3deg;--y:-0.06em;--s:1.041"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-2deg;--y:0.06em;--s:0.963"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-5deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td>DISEC, at our own MUN</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">25</td><td>2026</td><td><span class="cr-ev"><span class="sr">IIT Kharagpur MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:6deg;--y:0em;--s:0.944"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-4deg;--y:0.06em;--s:1.083">haragpur</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:3deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-2deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-5deg;--y:-0.06em;--s:0.978"></span></span></span></td><td>Special Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">26</td><td>2026</td><td><span class="cr-ev"><span class="sr">Diplomacia</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:4deg;--y:-0.03em;--s:0.978">iplomacia</span></span></span></td><td>Special Mention</td><td>UNCSW</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">27</td><td>2026</td><td><span class="cr-ev"><span class="sr">IvyMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011">vy<img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span></span></span></td><td>Verbal Mention</td><td>UNHRC</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">28</td><td>2026</td><td><span class="cr-ev"><span class="sr">KODC Prarambh II</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-2deg;--y:0.06em;--s:1.083"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-5deg;--y:0.06em;--s:0.963"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:4deg;--y:-0.03em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-3deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:6deg;--y:-0.06em;--s:1.086">rarambh</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:3deg;--y:0em;--s:1.011"></span></span></span></td><td>2nd Runner-up</td><td>Debate</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">29</td><td>2026</td><td><span class="cr-ev"><span class="sr">KODC Prarambh III</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-2deg;--y:0.06em;--s:1.083"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-5deg;--y:0.06em;--s:0.963"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:4deg;--y:-0.03em;--s:0.978"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-3deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:6deg;--y:-0.06em;--s:1.086">rarambh</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:3deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011"></span></span></span></td><td>Finalist</td><td>Debate</td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">30</td><td>2025</td><td><a href="#iitgmun-2025" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Best Delegate</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">31</td><td>2025</td><td><a href="#iitgmun-2025" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td>DISEC</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">32</td><td>2025</td><td><a href="#iitgmun-2025" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">33</td><td>2025</td><td><a href="#iitgmun-2025" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Honourable Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">34</td><td>2025</td><td><a href="#iitgmun-2025" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Verbal Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">35</td><td>2025</td><td><a href="#iitgmun-2025" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Verbal Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">36</td><td>2025</td><td><a href="#iitgmun-2025" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Verbal Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">37</td><td>2025</td><td><a href="#iitgmun-2025" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Verbal Mention</td><td></td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">38</td><td>2025</td><td><span class="cr-ev"><span class="sr">Techno India Nitisabha</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-5deg;--y:0em;--s:0.944">echno</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011">ndia</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978">itisabha</span></span></span></td><td>Best Delegate</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">39</td><td>2025</td><td><span class="cr-ev"><span class="sr">VoxPop Nationals</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UV.png" alt="" width="114" height="127" style="--r:6deg;--y:0em;--s:1.026">ox<img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-4deg;--y:-0.06em;--s:1.086">op</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978">ationals</span></span></span></td><td>Semi-finalist</td><td></td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">40</td><td>2024</td><td><a href="#iitgmun-2024" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:4deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-3deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Best Delegation</td><td>Nine delegates</td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">41</td><td>2024</td><td><a href="#iitgmun-2024" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:4deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-3deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Best Delegate</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">42</td><td>2024</td><td><a href="#iitgmun-2024" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:4deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-3deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">43</td><td>2024</td><td><a href="#iitgmun-2024" data-jump><span class="sr">IITGMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:4deg;--y:0em;--s:0.944"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-3deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">44</td><td>2024</td><td><a href="#iitkgp-gmun-2024" data-jump><span class="sr">IIT Kharagpur GMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:4deg;--y:0em;--s:0.944"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-3deg;--y:0.06em;--s:1.083">haragpur</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:6deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>High Commendation</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">45</td><td>2024</td><td><a href="#iitkgp-gmun-2024" data-jump><span class="sr">IIT Kharagpur GMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-5deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-3deg;--y:0em;--s:0.944"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:6deg;--y:0.06em;--s:1.083">haragpur</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-4deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:3deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-2deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-5deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Special Mention</td><td></td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">46</td><td>2024</td><td><a href="#iitkgp-gmun-2024" data-jump><span class="sr">IIT Kharagpur GMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:6deg;--y:0em;--s:0.944"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-4deg;--y:0.06em;--s:1.083">haragpur</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:3deg;--y:0em;--s:0.974"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-2deg;--y:0.06em;--s:0.884"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-5deg;--y:-0.03em;--s:1.019"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:4deg;--y:-0.06em;--s:0.978"></span></span></a></td><td>Honourable Mention</td><td></td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">47</td><td>2015</td><td><a href="#entry-2015-1" data-jump><span class="sr">IISER Kolkata Open Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-4deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:3deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:-2deg;--y:-0.06em;--s:1.034"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-5deg;--y:0.06em;--s:1.083">olkata</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:4deg;--y:0.06em;--s:0.963">pen</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-3deg;--y:-0.03em;--s:0.978">ebate</span></span></a></td><td>Winners</td><td>Second year running</td></tr>
+          <tr><td class="cr-ln" aria-hidden="true">48</td><td>2015</td><td><a href="#entry-2015-2" data-jump><span class="sr">IMechE Speak Out</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884">ech<img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:3deg;--y:-0.06em;--s:0.951"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-2deg;--y:-0.03em;--s:0.996">peak</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-5deg;--y:0.06em;--s:0.963">ut</span></span></a></td><td>National runner-up</td><td>Kshitij, IIT Kharagpur</td></tr>
+          <tr class="is-top"><td class="cr-ln" aria-hidden="true">49</td><td>2013</td><td><a href="#entry-2013-2" data-jump><span class="sr">IISER Kolkata Open Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:6deg;--y:-0.03em;--s:0.996"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-4deg;--y:-0.06em;--s:0.951"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:3deg;--y:-0.06em;--s:1.034"></span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-2deg;--y:0.06em;--s:1.083">olkata</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-5deg;--y:0.06em;--s:0.963">pen</span> <span class="cap-word"><img loading="lazy" class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:4deg;--y:-0.03em;--s:0.978">ebate</span></span></a></td><td>Winners</td><td>Two freshers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
       <a class="cr-link cr-awards-more" href="winners.html">Every result on the winners page</a>
     </div>
   </section>
 
   <div class="cr-timeline">
-    <div class="cr-control" id="cr-control">
-      <div class="cr-wrap">
-        <div class="cr-row">
-          <span class="cr-label" id="cr-jump-label">Jump to</span>
-          <div class="cr-years" role="navigation" aria-labelledby="cr-jump-label">
-            <a href="#y2026" data-jump data-year="2026">2026</a>
-            <a href="#y2025" data-jump data-year="2025">2025</a>
-            <a href="#y2024" data-jump data-year="2024">2024</a>
-            <a href="#y2023" data-jump data-year="2023">2023</a>
-            <span role="link" aria-disabled="true" aria-label="2022, nothing on record">2022</span>
-            <a href="#y2021" data-jump data-year="2021">2021</a>
-            <a href="#y2020" data-jump data-year="2020">2020</a>
-            <a href="#y2019" data-jump data-year="2019">2019</a>
-            <a href="#y2018" data-jump data-year="2018">2018</a>
-            <a href="#y2017" data-jump data-year="2017">2017</a>
-            <a href="#y2016" data-jump data-year="2016">2016</a>
-            <a href="#y2015" data-jump data-year="2015">2015</a>
-            <a href="#y2014" data-jump data-year="2014">2014</a>
-            <a href="#y2013" data-jump data-year="2013">2013</a>
-          </div>
-        </div>
-        <div class="cr-row cr-row-filter">
-          <span class="cr-label" id="cr-show-label">Show</span>
-          <div class="cr-filters" role="group" aria-labelledby="cr-show-label">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="mun" aria-pressed="false"><i data-swatch="mun" aria-hidden="true"></i>MUN</button>
-            <button type="button" data-filter="debate" aria-pressed="false"><i data-swatch="debate" aria-hidden="true"></i>Debate</button>
-            <button type="button" data-filter="train" aria-pressed="false"><i data-swatch="train" aria-hidden="true"></i>Training</button>
-            <button type="button" data-filter="ext" aria-pressed="false"><i data-swatch="ext" aria-hidden="true"></i>External</button>
-          </div>
-        </div>
-        <p class="cr-vh" id="cr-status" role="status" aria-live="polite"></p>
-      </div>
-    </div>
-
     <div class="cr-wrap cr-open">
       <section class="cr-year" data-year="2026" aria-labelledby="y2026">
         <div class="cr-rail">
           <div class="cr-rail-in">
-            <h2 id="y2026" tabindex="-1">2026</h2>
-            <p class="cr-count" data-year-count>6 entries</p>
-            <ul class="cr-tally" role="list"><li>1 Best Delegate</li><li>1 High Commendation</li><li>1 Honourable Mention</li><li>1 Special Mention</li><li>4 Verbal Mentions</li></ul>
+            <h2 id="y2026" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2026</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--2" style="--r:0deg;--y:-0.03em">6</span></span></span></span></h2>
+            <p class="cr-count" data-year-count>16 entries</p>
+            <ul class="cr-tally" role="list"><li>1 Best Delegation</li><li>4 Best Delegates</li><li>1 Runner-up</li><li>3 High Commendations</li><li>1 Honourable Mention</li><li>5 Special Mentions</li><li>5 Verbal Mentions</li><li>2 Finalists</li><li>1 Semi-finalist</li></ul>
           </div>
         </div>
         <div class="cr-main">
-          <div class="cr-photos" data-n="4">
-            <div class="cr-polaroid"><img src="assets/images/history/2026-2-900.webp" alt="Ten delegates in formal wear standing behind large IITGMUN letters" width="900" height="675" loading="lazy" decoding="async"></div>
-            <div class="cr-polaroid"><img src="assets/images/history/2026-1-900.webp" alt="Delegates seated in a tiered hall holding up their placards" width="900" height="506" loading="lazy" decoding="async"></div>
-            <div class="cr-polaroid"><img src="assets/images/history/2026-3-900.webp" alt="Delegates raising placards to speak in a classroom committee session" width="900" height="675" loading="lazy" decoding="async"></div>
-            <div class="cr-polaroid"><img src="assets/images/history/2026-4-900.webp" alt="DebSoc members in formal wear posing on a lawn in front of a campus building" width="900" height="675" loading="lazy" decoding="async"></div>
-          </div>
           <div class="cr-grid">
+            <div class="cr-pair">
             <article class="cr-card is-wide" data-category="mun" id="becon-2026">
-              <p class="cr-bar"><span>MUN</span><span>28–29 Mar · IIEST Shibpur</span></p>
+              <p class="cr-bar"><span>MUN</span><span>28–29 Mar, IIEST Shibpur</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">Bengal Engineering Conclave of Nations (BECON)</h3>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">Bengal Engineering Conclave of Nations (BECON)</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:-5deg;--y:0.06em;--s:0.925">engal</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:4deg;--y:-0.06em;--s:0.951">ngineering</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-3deg;--y:-0.06em;--s:1.041">onclave</span> of <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:6deg;--y:-0.06em;--s:0.978">ations</span> <span class="cap-word">(<img class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:-4deg;--y:0.06em;--s:0.925"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:3deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-2deg;--y:-0.06em;--s:1.041"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-5deg;--y:0.06em;--s:0.963"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:4deg;--y:-0.06em;--s:0.978">)</span></span></h3>
                 <ul class="cr-chips" role="list"><li class="is-lead">122 delegates</li><li>34 institutes</li><li>2 committees</li></ul>
-                <p class="cr-text">The flagship Model United Nations conference organised by The Debating Society of IIEST Shibpur. In its first edition, BECON brought together 122 students from 34 institutes for two days of discussion, learning, and friendly competition. Participants took part in committee sessions based on the United Nations and the Indian Parliament, where they exchanged ideas and worked through real-world issues. The conference provided an opportunity for students to meet peers from different institutions, improve their speaking and critical thinking skills, and be recognised for their performances.</p>
+                <p class="cr-text">Our own Model United Nations conference, in its first edition. 122 students from 34 institutes spent two days in committees modelled on the United Nations and the Indian Parliament, working through real issues. Delegates met people from other colleges, practised speaking and argument, and the best performances won awards.</p>
                 <a class="cr-link" href="becon.html">Open BECON</a>
               </div>
             </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-4-900.webp" alt="The BECON team in formal wear on a lawn at IIEST" width="900" height="675" loading="lazy" decoding="async"><figcaption>BECON 2026</figcaption></figure>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-3-900.webp" alt="BECON delegates raising placards to speak in a committee session" width="900" height="675" loading="lazy" decoding="async"><figcaption>BECON 2026, in committee</figcaption></figure>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-becon-1.webp" alt="Delegates and organisers standing behind large BECON letters" width="1200" height="800" loading="lazy" decoding="async"><figcaption>BECON 2026</figcaption></figure>
+            </div>
+            <div class="cr-pair">
+            <article class="cr-card" data-category="ext" id="nsec-polemics-2026">
+              <p class="cr-bar"><span>External</span><span>2026</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">NSEC Polemics 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:6deg;--y:-0.03em;--s:0.996"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-4deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:3deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-2deg;--y:-0.06em;--s:1.086">olemics</span> 2026</span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">Best Delegation</li><li>Runner-up</li><li>2 Finalists</li><li>Special Mention</li></ul>
+                <p class="cr-text">DebSoc won Best Delegation at NSEC Polemics 2026, with a runner-up finish, two finalists and a Special Mention.</p>
+              </div>
+            </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-nsec-2.webp" alt="The NSEC Polemics team sitting together with their trophies and certificates" width="1200" height="900" loading="lazy" decoding="async"><figcaption>NSEC Polemics 2026</figcaption></figure>
+            </div>
+            <article class="cr-card" data-category="ext" id="uemcon-2026">
+              <p class="cr-bar"><span>External</span><span>2026</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">UEMCON 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-5deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:4deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-3deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:6deg;--y:-0.06em;--s:1.041"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-4deg;--y:0.06em;--s:0.963"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span> 2026</span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">Joint Best Delegate</li><li>Special Mention</li></ul>
+                <p class="cr-text">A Merit of Leadership (joint Best Delegate) in UNCSC, the flagship committee, and a Special Mention.</p>
+              </div>
+            </article>
+            <article class="cr-card" data-category="ext" id="eminence-mun-2026">
+              <p class="cr-bar"><span>External</span><span>2026</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">Eminence MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-2deg;--y:-0.06em;--s:0.951">minence</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-3deg;--y:-0.06em;--s:0.978"></span></span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">Best Delegate</li><li>Special Mention</li></ul>
+                <p class="cr-text">A Best Delegate and a Special Mention in the ILO committee.</p>
+              </div>
+            </article>
+            <div class="cr-pair">
+            <article class="cr-card" data-category="ext" id="iiijs-2026">
+              <p class="cr-bar"><span>External</span><span>2026</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">IIIJS 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:-2deg;--y:0.03em;--s:0.985"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-5deg;--y:-0.03em;--s:0.996"></span> 2026</span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">2 High Commendations</li></ul>
+                <p class="cr-text">At the first MUN run by UEM Law College, DebSoc took two of the conference’s top three awards: two High Commendations in ECOSOC.</p>
+              </div>
+            </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-iiijs-1.webp" alt="DebSoc delegates taking a selfie together outside at IIIJS RNM MUN" width="1200" height="900" loading="lazy" decoding="async"><figcaption>IIIJS RNM MUN</figcaption></figure>
+            </div>
+            <div class="cr-pair">
+            <article class="cr-card" data-category="ext" id="ju-voxpop-2026">
+              <p class="cr-bar"><span>External</span><span>2026</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">JU Voxpop</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:4deg;--y:0.03em;--s:0.985"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-3deg;--y:-0.03em;--s:1.019"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UV.png" alt="" width="114" height="127" style="--r:6deg;--y:0em;--s:1.026">oxpop</span></span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">Semi-finalist</li></ul>
+                <p class="cr-text">VoxPop at Jadavpur University is a trilingual Oxford-style debate with more than 500 participants every year. Eight of us went, and one reached the semi-finals.</p>
+              </div>
+            </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-voxpop-1.webp" alt="A DebSoc speaker at the Jadavpur University podium during VoxPop" width="554" height="739" loading="lazy" decoding="async"><figcaption>JU VoxPop</figcaption></figure>
+            </div>
+            <article class="cr-card" data-category="ext" id="judging-2026">
+              <p class="cr-bar"><span>External</span><span>Judging</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">Diplomacia, EYSMUN and KMC Mock MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-4deg;--y:-0.03em;--s:0.978">iplomacia,</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:5deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_UY.png" alt="" width="116" height="127" style="--r:-3deg;--y:0.03em;--s:1.026"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:6deg;--y:-0.03em;--s:0.996"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span> and <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-4deg;--y:0.06em;--s:1.083"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:5deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-3deg;--y:-0.06em;--s:1.041"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884">ock</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span></span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">Director</li><li>Co-chair</li><li>Chair</li></ul>
+                <p class="cr-text">Kahini Thakur judged three conferences this year: Director at Diplomacia, Co-chair at EYSMUN and Chair of the KMC Mock MUN.</p>
+              </div>
+            </article>
+            <div class="cr-pair">
+            <article class="cr-card" data-category="train" id="session-1-2026">
+              <p class="cr-bar"><span>Training</span><span>25 Sep, CSD 205</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">DebSoc Session 1</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-5deg;--y:-0.03em;--s:0.978">eb<img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:4deg;--y:-0.03em;--s:0.996">oc</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-3deg;--y:-0.03em;--s:0.996">ession</span> 1</span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">Two motions</li></ul>
+                <p class="cr-text">An introduction to formal debating in the Oxford style. Two motions were debated, so everyone saw how a structured debate runs, from reading the motion to building and delivering the arguments. We also covered some of the theory used in competitive debating.</p>
+              </div>
+            </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-session-1.webp" alt="Students at desks during DebSoc Session 1 in CSD 205" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Session 1</figcaption></figure>
+            </div>
+            <div class="cr-pair">
+            <article class="cr-card" data-category="debate" id="becollege-debate-2026">
+              <p class="cr-bar"><span>Debate</span><span>15 Sep, Salt Lake</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">BE College Ex Students' Club Annual Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:6deg;--y:0.06em;--s:0.925"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-4deg;--y:-0.06em;--s:0.951"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:3deg;--y:-0.06em;--s:1.041">ollege</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-2deg;--y:-0.06em;--s:0.951">x</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-5deg;--y:-0.03em;--s:0.996">tudents'</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:4deg;--y:-0.06em;--s:1.041">lub</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UA.png" alt="" width="107" height="123" style="--r:-3deg;--y:-0.06em;--s:1.011">nnual</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:6deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">Two panelists</li></ul>
+                <p class="cr-text">The annual Engineer's Day debate at the BE College Ex Students' Club. Two DebSoc members spoke on the panel, one for the motion and one against.</p>
+              </div>
+            </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-becollege-1.webp" alt="The panel and audience at the BE College Ex Students' Club annual debate" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Engineer's Day debate</figcaption></figure>
+            </div>
+            <div class="cr-pair">
+            <article class="cr-card" data-category="train" id="induction-2026">
+              <p class="cr-bar"><span>Training</span><span>10 Sep, Amenities</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">DebSoc Induction 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-4deg;--y:-0.03em;--s:0.978">eb<img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:3deg;--y:-0.03em;--s:0.996">oc</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011">nduction</span> 2026</span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">5v5 debate</li><li>Q&amp;A</li></ul>
+                <p class="cr-text">Induction for new members: a 5v5 debate, then questions from the floor. Students turned up keen, and we hope they left with the confidence to come back.</p>
+              </div>
+            </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-induction-1.webp" alt="A crowd of new students taking a group selfie at the DebSoc induction" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Induction 2026</figcaption></figure>
+            </div>
+            <div class="cr-pair">
+            <article class="cr-card" data-category="ext" id="bds-2026">
+              <p class="cr-bar"><span>External</span><span>4 Jul, ICCR</span></p>
+              <div class="cr-body">
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">Bengal Diplomacy Summit 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:-5deg;--y:0.06em;--s:0.925">engal</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:4deg;--y:-0.03em;--s:0.978">iplomacy</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-3deg;--y:-0.03em;--s:0.996">ummit</span> 2026</span></h3>
+                <ul class="cr-chips" role="list"><li class="is-lead">High Commendation</li><li>Special Mention</li><li>Verbal Mention</li></ul>
+                <p class="cr-text">Three of us went over the summer break, and all three came back with an award.</p>
+              </div>
+            </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-bds-1.webp" alt="The DebSoc delegation at Bengal Diplomacy Summit 2026" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Bengal Diplomacy Summit</figcaption></figure>
+            </div>
             <article class="cr-card" data-category="ext" id="conquest-mun-2026">
               <p class="cr-bar"><span>External</span><span>2026</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">Conquest MUN 2026</h3>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">Conquest MUN 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:6deg;--y:-0.06em;--s:1.041">onquest</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:3deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-2deg;--y:-0.06em;--s:0.978"></span> 2026</span></h3>
                 <ul class="cr-chips" role="list"><li class="is-lead">Best Delegate</li></ul>
-                <p class="cr-text">A DebSoc member won best delegate award at Conquest for a Cause MUN 2026.</p>
+                <p class="cr-text">A DebSoc member won Best Delegate at Conquest for a Cause MUN 2026.</p>
               </div>
             </article>
             <article class="cr-card" data-category="ext" id="jumun-2026">
               <p class="cr-bar"><span>External</span><span>2 delegates</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">JUMUN 2026</h3>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">JUMUN 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:-5deg;--y:0.03em;--s:0.985"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:4deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-3deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:6deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-4deg;--y:-0.06em;--s:0.978"></span> 2026</span></h3>
                 <ul class="cr-chips" role="list"><li class="is-lead">High Commendation</li><li>Verbal Mention</li></ul>
-                <p class="cr-text">A two-member delegation participated in JUMUN 2026, securing a High Commendation (winning the committee) and a Verbal Mention in ECOSOC and UNODC. Despite the compact delegation, the society recorded another impactful external performance.</p>
+                <p class="cr-text">Two delegates went, in ECOSOC and UNODC. They won a High Commendation, the committee’s top award since no Best Delegate was given, and a Verbal Mention.</p>
               </div>
             </article>
+            <div class="cr-pair">
             <article class="cr-card" data-category="ext" id="iitgmun-2026">
               <p class="cr-bar"><span>External</span><span>12 delegates</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">IITGMUN 2026</h3>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">IITGMUN 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-5deg;--y:0em;--s:0.944"><img class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:4deg;--y:0em;--s:0.974"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-3deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:6deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-4deg;--y:-0.06em;--s:0.978"></span> 2026</span></h3>
                 <ul class="cr-chips" role="list"><li class="is-lead">1 Special Mention</li><li>2 Verbal Mentions</li></ul>
-                <p class="cr-text">Team IIEST Shibpur sent a 12-member delegation to IITGMUN 2026, securing 1 Special Mention and 2 Verbal Mentions across multiple committees. The participation reflected the society's expanding national footprint and sustained involvement in premier collegiate MUN circuits.</p>
+                <p class="cr-text">Team IIEST Shibpur took 12 delegates to IITGMUN 2026 and came back with a Special Mention and two Verbal Mentions. It was our third time there, and we sat in all three committees on offer.</p>
               </div>
             </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2026-2-900.webp" alt="Ten delegates in formal wear standing behind large IITGMUN letters" width="900" height="675" loading="lazy" decoding="async"><figcaption>IITGMUN 2026</figcaption></figure>
+            </div>
             <article class="cr-card" data-category="ext" id="bescaon-2026">
               <p class="cr-bar"><span>External</span><span>2 delegates</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">BESCAON 2026</h3>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">BESCAON 2026</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:3deg;--y:0.06em;--s:0.925"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-2deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-5deg;--y:-0.03em;--s:0.996"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:4deg;--y:-0.06em;--s:1.041"><img class="cutout-letter" src="assets/fonts/letters/let_UA.png" alt="" width="107" height="123" style="--r:-3deg;--y:-0.06em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:6deg;--y:0.06em;--s:0.963"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-4deg;--y:-0.06em;--s:0.978"></span> 2026</span></h3>
                 <ul class="cr-chips" role="list"><li class="is-lead">Honourable Mention</li><li>Verbal Mention</li></ul>
-                <p class="cr-text">DebSoc earned an Honourable Mention and a Verbal Mention (Top 4 finish) at BESCAON 2026. The two-member delegation represented IIEST in NATO and UNCOPS, continuing the society's consistent performances in external debating and MUN circuits.</p>
+                <p class="cr-text">Two delegates represented IIEST, in NATO and UNCOPS. They won an Honourable Mention and a Verbal Mention, a top four finish.</p>
               </div>
             </article>
             <article class="cr-card is-wide" data-category="debate" id="entry-2026-6">
               <p class="cr-bar"><span>Debate</span><span>Annual events</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">VicharAgni, TechManthan &amp; REBECA</h3>
-                <p class="cr-text">DebSoc continued its flagship annual events through VicharAgni in collaboration with Instruo, and TechManthan in collaboration with the Mechanical Engineering Department, featuring an Oxford-style debate format. Another Oxford-style debate was organised during REBECA, alongside the Paramesh Ranjan Dhar Memorial Debate and two Mock-MUN training sessions ahead of BECON, further strengthening the society's debating culture.</p>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">VicharAgni, TechManthan &amp; REBECA</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UV.png" alt="" width="114" height="127" style="--r:3deg;--y:0em;--s:1.026">ichar<img class="cutout-letter" src="assets/fonts/letters/let_UA.png" alt="" width="107" height="123" style="--r:-2deg;--y:-0.06em;--s:1.011">gni,</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-5deg;--y:0em;--s:0.944">ech<img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:4deg;--y:0.06em;--s:0.884">anthan</span> &amp; <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:-3deg;--y:-0.06em;--s:1.034"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:6deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:-4deg;--y:0.06em;--s:0.925"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:3deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-2deg;--y:-0.06em;--s:1.041"><img class="cutout-letter" src="assets/fonts/letters/let_UA.png" alt="" width="107" height="123" style="--r:-5deg;--y:-0.06em;--s:1.011"></span></span></h3>
+                <p class="cr-text">VicharAgni ran again with Instruo, and TechManthan with the Mechanical Engineering Department, both as Oxford-style debates. REBECA had another Oxford-style debate, the Paramesh Ranjan Dhar Memorial Debate, and two mock MUN sessions to train for BECON.</p>
               </div>
             </article>
           </div>
@@ -259,460 +393,469 @@
       <section class="cr-year" data-year="2025" aria-labelledby="y2025">
         <div class="cr-rail">
           <div class="cr-rail-in">
-            <h2 id="y2025" tabindex="-1">2025</h2>
+            <h2 id="y2025" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2025</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--1" style="--r:-6deg;--y:-0.06em">5</span></span></span></span></h2>
             <p class="cr-count" data-year-count>1 entry</p>
             <ul class="cr-tally" role="list"><li>1 Best Delegate</li><li>2 Special Mentions</li><li>1 Honourable Mention</li><li>4 Verbal Mentions</li></ul>
           </div>
         </div>
         <div class="cr-main">
-          <div class="cr-photos" data-n="2">
-            <div class="cr-polaroid"><img src="assets/images/history/2025-1.webp" alt="Award winners standing on stage under an IIT Guwahati Model United Nations banner" width="800" height="720" loading="lazy" decoding="async"></div>
-            <div class="cr-polaroid"><img src="assets/images/history/2025-2-900.webp" alt="A student standing to read from a sheet while others sit on the floor around them" width="900" height="675" loading="lazy" decoding="async"></div>
-          </div>
           <div class="cr-grid">
+            <div class="cr-pair">
             <article class="cr-card" data-category="ext" id="iitgmun-2025">
-              <p class="cr-bar"><span>External</span><span>DISEC · ECOFIN · Lok Sabha</span></p>
+              <p class="cr-bar"><span>External</span><span>DISEC, ECOFIN, Lok Sabha</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">IITGMUN 2025</h3>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">IITGMUN 2025</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:6deg;--y:0em;--s:0.944"><img class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-4deg;--y:0em;--s:0.974"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:3deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-2deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-5deg;--y:-0.06em;--s:0.978"></span> 2025</span></h3>
                 <ul class="cr-chips" role="list"><li class="is-lead">Best Delegate</li><li>2 Special Mentions</li><li>Honourable Mention</li><li>4 Verbal Mentions</li></ul>
-                <p class="cr-text">Team IIEST Shibpur delivers one of its strongest performances at IITGMUN 2025, securing 1 Best Delegate, 2 Special Mentions, 1 Honourable Mention, and 4 Verbal Mentions across committees including DISEC, ECOFIN, and Lok Sabha. The results mark a major national-level achievement for the society.</p>
+                <p class="cr-text">One of our best results yet. Team IIEST Shibpur won a Best Delegate, two Special Mentions, an Honourable Mention and four Verbal Mentions, in committees including DISEC, ECOFIN and the Lok Sabha.</p>
               </div>
             </article>
-          </div>
+              <figure class="cr-polaroid"><img src="assets/images/history/2025-1.webp" alt="Award winners standing on stage under an IIT Guwahati Model United Nations banner" width="800" height="720" loading="lazy" decoding="async"><figcaption>IITGMUN 2025</figcaption></figure>
+              <figure class="cr-polaroid"><img src="assets/images/history/2025-2-900.webp" alt="A student standing to read from a sheet while others sit on the floor around them" width="900" height="675" loading="lazy" decoding="async"><figcaption>2025</figcaption></figure>
+            </div>
+            </div>
         </div>
       </section>
       <section class="cr-year" data-year="2024" aria-labelledby="y2024">
         <div class="cr-rail">
           <div class="cr-rail-in">
-            <h2 id="y2024" tabindex="-1">2024</h2>
+            <h2 id="y2024" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2024</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:0.06em">4</span></span></span></span></h2>
             <p class="cr-count" data-year-count>4 entries</p>
             <ul class="cr-tally" role="list"><li>Best Delegation</li><li>1 Best Delegate</li><li>3 Special Mentions</li><li>1 High Commendation</li><li>1 Honourable Mention</li></ul>
           </div>
         </div>
         <div class="cr-main">
-          <div class="cr-photos" data-n="2">
-            <div class="cr-polaroid"><img src="assets/images/history/2024-1-900.webp" alt="MUN delegates posing with their country placards in front of a whiteboard" width="900" height="573" loading="lazy" decoding="async"></div>
-            <div class="cr-polaroid"><img src="assets/images/history/2024-2-900.webp" alt="Delegates in suits listening as one of them makes a point" width="900" height="599" loading="lazy" decoding="async"></div>
-          </div>
           <div class="cr-grid">
             <article class="cr-card" data-category="ext" id="iitgmun-2024">
               <p class="cr-bar"><span>External</span><span>9 delegates</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">IITGMUN 2024</h3>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">IITGMUN 2024</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:6deg;--y:0em;--s:0.944"><img class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-4deg;--y:0em;--s:0.974"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:3deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-2deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-5deg;--y:-0.06em;--s:0.978"></span> 2024</span></h3>
                 <ul class="cr-chips" role="list"><li class="is-lead">Best Delegation</li><li>Best Delegate</li><li>2 Special Mentions</li></ul>
-                <p class="cr-text">9 member delegation secured 1 Best Delegate, 2 Special Mentions and the best delegation award at IITGMUN2024, a national level conference.</p>
+                <p class="cr-text">A nine-member delegation won Best Delegation at IITGMUN 2024, a national conference, along with a Best Delegate and two Special Mentions.</p>
               </div>
             </article>
+            <div class="cr-pair">
             <article class="cr-card" data-category="ext" id="iitkgp-gmun-2024">
               <p class="cr-bar"><span>External</span><span>2024</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">IIT Kharagpur GMUN 2024</h3>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">IIT Kharagpur GMUN 2024</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:6deg;--y:0em;--s:0.944"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UK.png" alt="" width="81" height="142" style="--r:-4deg;--y:0.06em;--s:1.083">haragpur</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:3deg;--y:0em;--s:0.974"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-2deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-5deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:4deg;--y:-0.06em;--s:0.978"></span> 2024</span></h3>
                 <ul class="cr-chips" role="list"><li class="is-lead">High Commendation</li><li>Special Mention</li><li>Honourable Mention</li></ul>
-                <p class="cr-text">The delegation secured 1 High Commendation, 1 Special Mentions and one Honourable Mention award at IITKgp2024, one of the best conference in eastern India.</p>
+                <p class="cr-text">The delegation won a High Commendation, a Special Mention and an Honourable Mention at IIT Kharagpur’s 2024 conference, one of the best in eastern India.</p>
               </div>
             </article>
+              <figure class="cr-polaroid"><img src="assets/images/history/2024-3.webp" alt="Two DebSoc delegates with a trophy in front of the IIT Kharagpur main building at night" width="800" height="1065" loading="lazy" decoding="async"><figcaption>IIT Kharagpur GMUN 2024</figcaption></figure>
+            </div>
             <article class="cr-card" data-category="mun" id="entry-2024-4">
-              <p class="cr-bar"><span>MUN</span><span>20–21 Apr · SnT Building</span></p>
+              <p class="cr-bar"><span>MUN</span><span>20–21 Apr, SnT Building</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">IIEST-GMUN</h3>
-                <p class="cr-text">DebSoc presents IIEST GMUN through REBECA, two days, 20–21 April, in the SnT Building. Open registration, diplomatic simulation, the whole arc from general debate to resolution-writing. The MUN tradition now large enough to carry its own identity.</p>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">IIEST-GMUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-4deg;--y:-0.06em;--s:0.951"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:3deg;--y:-0.03em;--s:0.996"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-2deg;--y:0em;--s:0.944">-<img class="cutout-letter" src="assets/fonts/letters/let_UG.png" alt="" width="120" height="113" style="--r:-5deg;--y:0em;--s:0.974"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:4deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-3deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:6deg;--y:-0.06em;--s:0.978"></span></span></h3>
+                <p class="cr-text">DebSoc ran IIEST GMUN as part of REBECA, on 20 and 21 April in the SnT Building. Registration was open to all, and the two days went from general debate to writing resolutions. Our MUN had grown big enough to stand as an event of its own.</p>
               </div>
             </article>
+            <div class="cr-pair">
             <article class="cr-card" data-category="debate" id="entry-2024-3">
               <p class="cr-bar"><span>Debate</span><span>Memorial</span></p>
               <div class="cr-body">
-                <h3 class="cr-card-title" tabindex="-1">Paramesh Ranjan Dhar Memorial Debate</h3>
-                <p class="cr-text">Another edition of the memorial debate, eminent alumni, guests, and professors in the audience. Three winners recognised across the top spots. The standard of debate made judging difficult, which is always the best sign.</p>
+                <h3 class="cr-card-title" tabindex="-1"><span class="sr">Paramesh Ranjan Dhar Memorial Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-4deg;--y:-0.06em;--s:1.086">aramesh</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:3deg;--y:-0.06em;--s:1.034">anjan</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-2deg;--y:-0.03em;--s:0.978">har</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-5deg;--y:0.06em;--s:0.884">emorial</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:4deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                <p class="cr-text">Another memorial debate, with alumni, guests and professors in the audience. Three winners took the top places, and the judges had a hard time choosing them.</p>
               </div>
             </article>
-          </div>
+              <figure class="cr-polaroid"><img src="assets/images/history/2024-1-900.webp" alt="MUN delegates posing with their country placards in front of a whiteboard" width="900" height="573" loading="lazy" decoding="async"><figcaption>2024</figcaption></figure>
+              <figure class="cr-polaroid"><img src="assets/images/history/2024-2-900.webp" alt="Delegates in suits listening as one of them makes a point" width="900" height="599" loading="lazy" decoding="async"><figcaption>2024</figcaption></figure>
+            </div>
+            </div>
         </div>
       </section>
     </div>
 
     <section class="cr-wrap cr-older" aria-labelledby="cr-older-title">
       <div class="cr-older-head">
-        <h2 id="cr-older-title">2023 – 2013</h2>
-        <button type="button" class="cr-expand" id="cr-expand" aria-expanded="false" hidden>Expand all</button>
+        <h2 id="cr-older-title">2023 to 2013</h2>
       </div>
       <div class="cr-older-list">
-        <details class="cr-year cr-fold" data-year="2023">
-          <summary>
-            <h2 id="y2023" tabindex="-1">2023</h2>
-            <span class="cr-count" data-year-count>1 entry</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="debate"></i></span>
-            <span class="cr-titles"><span data-cat="debate">Paramesh Ranjan Dhar Memorial Debate</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="1">
-              <div class="cr-polaroid"><img src="assets/images/history/2023-1-900.webp" alt="A speaker at the podium addressing the audience in a seminar hall, 20 February 2023" width="900" height="680" loading="lazy" decoding="async"></div>
+        <section class="cr-year cr-past" data-year="2023" aria-labelledby="y2023">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2023" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2023</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--3" style="--r:6deg;--y:-0.06em">3</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>1 entry</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
+              <div class="cr-pair">
               <article class="cr-card" data-category="debate" id="entry-2023-1">
                 <p class="cr-bar"><span>Debate</span><span>20 Feb</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Paramesh Ranjan Dhar Memorial Debate</h3>
-                  <p class="cr-text">Held on 20th February, the tradition holds. Faculty, alumni, and professionals in attendance. The event remembered as a tribute to an alumnus who embodied both technical excellence and the power of reasoned speech.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Paramesh Ranjan Dhar Memorial Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-3deg;--y:-0.06em;--s:1.086">aramesh</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:6deg;--y:-0.06em;--s:1.034">anjan</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-4deg;--y:-0.03em;--s:0.978">har</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:3deg;--y:0.06em;--s:0.884">emorial</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-2deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                  <p class="cr-text">Held on 20 February, with faculty, alumni and professionals in the audience. The debate remembers an alumnus who was both a fine engineer and a fine speaker.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2023-1-900.webp" alt="A speaker at the podium addressing the audience in a seminar hall, 20 February 2023" width="900" height="680" loading="lazy" decoding="async"><figcaption>The memorial debate, 2023</figcaption></figure>
+              </div>
             </div>
           </div>
-        </details>
-        <div class="cr-none" id="y2022"><span class="cr-none-year">2022</span><p>Nothing on record for 2022</p><span class="cr-plus" aria-hidden="true"></span></div>
-        <details class="cr-year cr-fold" data-year="2021">
-          <summary>
-            <h2 id="y2021" tabindex="-1">2021</h2>
-            <span class="cr-count" data-year-count>2 entries</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="train"></i><i data-swatch="debate"></i></span>
-            <span class="cr-titles"><span data-cat="train">Online Induction</span> <span data-cat="debate">Halla Bol</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
+        </section>
+        <div class="cr-none" id="y2022"><span class="cr-none-year"><span class="cutout cutout--num"><span class="cutout-sr">2022</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--2" style="--r:0deg;--y:0.06em">2</span></span></span></span></span><p>Nothing on record for 2022</p><span class="cr-plus" aria-hidden="true"></span></div>
+        <section class="cr-year cr-past" data-year="2021" aria-labelledby="y2021">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2021" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2021</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--1" style="--r:-6deg;--y:0.03em">1</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>2 entries</p>
+            </div>
+          </div>
           <div class="cr-main">
             <div class="cr-grid">
               <article class="cr-card" data-category="train" id="entry-2021-1">
                 <p class="cr-bar"><span>Training</span><span>January</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Online Induction</h3>
-                  <p class="cr-text">January, an online induction session for new members, a sign that the club had adapted fully to the remote format.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Online Induction</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-5deg;--y:0.06em;--s:0.963">nline</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011">nduction</span></span></h3>
+                  <p class="cr-text">In January the induction for new members was held online. By then the club had moved fully to remote sessions.</p>
                 </div>
               </article>
               <article class="cr-card" data-category="debate" id="entry-2021-2">
                 <p class="cr-bar"><span>Debate</span><span>2021</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Halla Bol</h3>
-                  <p class="cr-text">As part of Azadi ka Amrit Mahotsav, DebSoc organises "Halla Bol", a public speaking and debating event, open to beginners and veterans. Everyone's voice counted.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Halla Bol</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UH.png" alt="" width="70" height="113" style="--r:-3deg;--y:-0.03em;--s:0.974">alla</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UB.png" alt="" width="99" height="100" style="--r:6deg;--y:0.06em;--s:0.925">ol</span></span></h3>
+                  <p class="cr-text">For Azadi ka Amrit Mahotsav, DebSoc ran Halla Bol, a public speaking and debating event open to beginners and experienced speakers alike.</p>
                 </div>
               </article>
             </div>
           </div>
-        </details>
-        <details class="cr-year cr-fold" data-year="2020">
-          <summary>
-            <h2 id="y2020" tabindex="-1">2020</h2>
-            <span class="cr-count" data-year-count>3 entries</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="train"></i><i data-swatch="debate"></i><i data-swatch="train"></i></span>
-            <span class="cr-titles"><span data-cat="train">Sessions, Jan/Feb</span> <span data-cat="debate">Paramesh Ranjan Dhar Memorial Debate</span> <span data-cat="train">Quarantine Debate Series</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="2">
-              <div class="cr-polaroid"><img src="assets/images/history/2020-1.webp" alt="Students talking around a small white table" width="590" height="443" loading="lazy" decoding="async"></div>
-              <div class="cr-polaroid"><img src="assets/images/history/2020-2-900.webp" alt="Students and guests behind a Paramesh Ranjan Dhar Memorial Debate banner" width="900" height="675" loading="lazy" decoding="async"></div>
+        </section>
+        <section class="cr-year cr-past" data-year="2020" aria-labelledby="y2020">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2020" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2020</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:0em">2</span><span class="cutout-tile cutout-tile--0" style="--r:-1.5deg;--y:0.06em">0</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>3 entries</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
               <article class="cr-card" data-category="train" id="entry-2020-1">
                 <p class="cr-bar"><span>Training</span><span>Jan/Feb</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Sessions, Jan/Feb</h3>
-                  <p class="cr-text">The year began actively, a Parliamentary Debate Training Session with a legal advisor from the Parliament of India, followed by practice sessions in Boxing Ring Debate and Rebuttal Tennis formats. A group discussion on legalisation of cannabis. The club was building vocabulary across debate formats.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Sessions, Jan/Feb</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-4deg;--y:-0.03em;--s:0.996">essions,</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UJ.png" alt="" width="87" height="116" style="--r:3deg;--y:0.03em;--s:0.985">an/<img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:-2deg;--y:-0.03em;--s:1.030">eb</span></span></h3>
+                  <p class="cr-text">The year opened with a parliamentary debate training session led by a legal advisor from the Parliament of India. Practice followed in the Boxing Ring Debate and Rebuttal Tennis formats, and a group discussion on legalising cannabis.</p>
                 </div>
               </article>
+              <div class="cr-pair">
               <article class="cr-card" data-category="debate" id="entry-2020-2">
                 <p class="cr-bar"><span>Debate</span><span>20 Feb</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Paramesh Ranjan Dhar Memorial Debate</h3>
-                  <p class="cr-text">Held on 20th February. Topic: "Women should enjoy equal status as men in India's Armed Forces." The memorial debate was now a fixed point in the calendar.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Paramesh Ranjan Dhar Memorial Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-5deg;--y:-0.06em;--s:1.086">aramesh</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:4deg;--y:-0.06em;--s:1.034">anjan</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-3deg;--y:-0.03em;--s:0.978">har</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884">emorial</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-4deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                  <p class="cr-text">Held on 20 February. The motion: “Women should enjoy equal status as men in India’s Armed Forces.” By now the memorial debate had a fixed place in the calendar.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2020-2-900.webp" alt="Students and guests behind a Paramesh Ranjan Dhar Memorial Debate banner" width="900" height="675" loading="lazy" decoding="async"><figcaption>The memorial debate, 2020</figcaption></figure>
+              </div>
+              <div class="cr-pair">
               <article class="cr-card" data-category="train" id="entry-2020-3">
-                <p class="cr-bar"><span>Training</span><span>Apr–May · Online</span></p>
+                <p class="cr-bar"><span>Training</span><span>Apr–May, Online</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Quarantine Debate Series</h3>
-                  <p class="cr-text">When the pandemic hit and campuses shut, DebSoc did not go quiet. In April and May, the club ran an online Quarantine Debate Series, Rebuttal Tennis, Boxing Ring Debate, and Oxford-Style formats, now held over the internet. Keeping the flame alive when everything else had paused.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Quarantine Debate Series</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UQ.png" alt="" width="97" height="114" style="--r:3deg;--y:-0.03em;--s:0.978">uarantine</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-2deg;--y:-0.03em;--s:0.978">ebate</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-5deg;--y:-0.03em;--s:0.996">eries</span></span></h3>
+                  <p class="cr-text">When the pandemic shut the campus, DebSoc moved online. In April and May the Quarantine Debate Series ran Rebuttal Tennis, Boxing Ring Debate and Oxford-style debates over the internet.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2020-1.webp" alt="Students talking around a small white table" width="590" height="443" loading="lazy" decoding="async"><figcaption>2020</figcaption></figure>
+              </div>
             </div>
           </div>
-        </details>
-        <details class="cr-year cr-fold" data-year="2019">
-          <summary>
-            <h2 id="y2019" tabindex="-1">2019</h2>
-            <span class="cr-count" data-year-count>6 entries</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="debate"></i><i data-swatch="train"></i><i data-swatch="debate"></i><i data-swatch="mun"></i><i data-swatch="debate"></i><i data-swatch="ext"></i></span>
-            <span class="cr-titles"><span data-cat="debate">Vox Populi, Freshers' Debate</span> <span data-cat="train">National Youth Day</span> <span data-cat="debate">Paramesh Ranjan Dhar Memorial Debate</span> <span data-cat="mun">MUN</span> <span data-cat="debate">Face Off (Instruo)</span> <span data-cat="ext">IOCL Collaboration</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="2">
-              <div class="cr-polaroid"><img src="assets/images/history/2019-1.webp" alt="Students seated in rows in a lecture theatre, facing the camera" width="843" height="526" loading="lazy" decoding="async"></div>
-              <div class="cr-polaroid"><img src="assets/images/history/2019-2-900.webp" alt="Around twenty students standing for a group photo in a classroom" width="900" height="675" loading="lazy" decoding="async"></div>
+        </section>
+        <section class="cr-year cr-past" data-year="2019" aria-labelledby="y2019">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2019" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2019</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--1" style="--r:-4.5deg;--y:-0.03em">1</span><span class="cutout-tile cutout-tile--1" style="--r:-6deg;--y:0em">9</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>6 entries</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
               <article class="cr-card" data-category="debate" id="entry-2019-1">
                 <p class="cr-bar"><span>Debate</span><span>2019</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Vox Populi, Freshers' Debate</h3>
-                  <p class="cr-text">The freshers' debate gets a name: Vox Populi. A dedicated event exclusively for first-year students, giving newcomers a stage before they face seniors.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Vox Populi, Freshers' Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UV.png" alt="" width="114" height="127" style="--r:4deg;--y:0em;--s:1.026">ox</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-3deg;--y:-0.06em;--s:1.086">opuli,</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:6deg;--y:-0.03em;--s:1.030">reshers'</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-4deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                  <p class="cr-text">The freshers’ debate got a name: Vox Populi. It is for first years only, so newcomers get a stage before they face seniors.</p>
                 </div>
               </article>
               <article class="cr-card" data-category="train" id="entry-2019-2">
                 <p class="cr-bar"><span>Training</span><span>12 Jan</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">National Youth Day</h3>
-                  <p class="cr-text">DebSoc organises a debate on 12th January to mark National Youth Day, topic: "Education is the manifestation of perfection already present in man." Trophies for winners, food for all. A small, warm event.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">National Youth Day</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978">ational</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UY.png" alt="" width="116" height="127" style="--r:-2deg;--y:0.03em;--s:1.026">outh</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-5deg;--y:-0.03em;--s:0.978">ay</span></span></h3>
+                  <p class="cr-text">A debate on 12 January for National Youth Day. The motion: “Education is the manifestation of perfection already present in man.” Trophies for the winners, food for everyone.</p>
                 </div>
               </article>
               <article class="cr-card" data-category="debate" id="entry-2019-3">
                 <p class="cr-bar"><span>Debate</span><span>16 Apr</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Paramesh Ranjan Dhar Memorial Debate</h3>
-                  <p class="cr-text">Topic: "Democracy is the best form of government." Held on 16th April. The memorial debate finds its footing as a recurring institutional event.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Paramesh Ranjan Dhar Memorial Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:4deg;--y:-0.06em;--s:1.086">aramesh</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:-3deg;--y:-0.06em;--s:1.034">anjan</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:6deg;--y:-0.03em;--s:0.978">har</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-4deg;--y:0.06em;--s:0.884">emorial</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:3deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                  <p class="cr-text">Held on 16 April. The motion: “Democracy is the best form of government.” The memorial debate was becoming a fixture.</p>
                 </div>
               </article>
               <article class="cr-card" data-category="mun" id="entry-2019-4">
                 <p class="cr-bar"><span>MUN</span><span>UNGA DISEC</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">MUN</h3>
-                  <p class="cr-text">IIEST MUN 2019, Committee: UNGA DISEC. Agenda: Territorial Disputes in the South China Sea. Awards given for best delegation (USA), high commendation (UK), special mention (Vietnam), and verbal mention (Russia, China).</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-2deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-5deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:4deg;--y:-0.06em;--s:0.978"></span></span></h3>
+                  <p class="cr-text">IIEST MUN 2019 had one committee, UNGA DISEC, on territorial disputes in the South China Sea. Awards: Best Delegation (USA), High Commendation (UK), Special Mention (Vietnam) and Verbal Mentions (Russia, China).</p>
                 </div>
               </article>
               <article class="cr-card" data-category="debate" id="entry-2019-5">
                 <p class="cr-bar"><span>Debate</span><span>Instruo</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Face Off (Instruo)</h3>
-                  <p class="cr-text">Face Off 2019, team awards for 1st, 2nd, and a three-way 3rd place. Individual awards: best speaker for, best speaker against, and best interjector. A well-structured and closely fought competition.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Face Off (Instruo)</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:-3deg;--y:-0.03em;--s:1.030">ace</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:6deg;--y:0.06em;--s:0.963">ff</span> <span class="cap-word">(<img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011">nstruo)</span></span></h3>
+                  <p class="cr-text">Team awards for first, second and a three-way third place. Individual awards for the best speakers for and against the motion, and the best interjector. A close contest.</p>
                 </div>
               </article>
+              <div class="cr-pair">
               <article class="cr-card" data-category="ext" id="entry-2019-6">
                 <p class="cr-bar"><span>External</span><span>Vigilance Awareness Week</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">IOCL Collaboration</h3>
-                  <p class="cr-text">In collaboration with IOCL, DebSoc holds a debate during Vigilance Awareness Week, topic: "Success should not be concerned with integrity." The society's reach extending beyond campus.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">IOCL Collaboration</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:3deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-2deg;--y:0.06em;--s:0.963"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-5deg;--y:-0.06em;--s:1.041"><img class="cutout-letter" src="assets/fonts/letters/let_UL.png" alt="" width="93" height="127" style="--r:4deg;--y:0.03em;--s:1.026"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:-3deg;--y:-0.06em;--s:1.041">ollaboration</span></span></h3>
+                  <p class="cr-text">With IOCL, DebSoc held a debate during Vigilance Awareness Week, taking its debating off campus. The motion: “Success should not be concerned with integrity.”</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2019-1.webp" alt="Students seated in rows in a lecture theatre, facing the camera" width="843" height="526" loading="lazy" decoding="async"><figcaption>2019</figcaption></figure>
+                <figure class="cr-polaroid"><img src="assets/images/history/2019-2-900.webp" alt="Around twenty students standing for a group photo in a classroom" width="900" height="675" loading="lazy" decoding="async"><figcaption>2019</figcaption></figure>
+              </div>
             </div>
           </div>
-        </details>
-        <details class="cr-year cr-fold" data-year="2018">
-          <summary>
-            <h2 id="y2018" tabindex="-1">2018</h2>
-            <span class="cr-count" data-year-count>4 entries</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="mun"></i><i data-swatch="debate"></i><i data-swatch="debate"></i><i data-swatch="train"></i></span>
-            <span class="cr-titles"><span data-cat="mun">MUN</span> <span data-cat="debate">Paramesh Ranjan Dhar Memorial Debate</span> <span data-cat="debate">Face Off (Instruo)</span> <span data-cat="train">Alumni Interaction Series</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="2">
-              <div class="cr-polaroid"><img src="assets/images/history/2018-1.webp" alt="Trophies on a table beside a microphone" width="590" height="393" loading="lazy" decoding="async"></div>
-              <div class="cr-polaroid"><img src="assets/images/history/2018-2-900.webp" alt="MUN delegates raising placards for Greece and the Russian Federation" width="900" height="600" loading="lazy" decoding="async"></div>
+        </section>
+        <section class="cr-year cr-past" data-year="2018" aria-labelledby="y2018">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2018" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2018</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--1" style="--r:-4.5deg;--y:-0.03em">1</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.03em">8</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>4 entries</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
+              <div class="cr-pair">
               <article class="cr-card" data-category="mun" id="entry-2018-1">
                 <p class="cr-bar"><span>MUN</span><span>UNHRC</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">MUN</h3>
-                  <p class="cr-text">IIEST MUN 2018, Committee: UNHRC. Agenda: International Undocumented Migration and Humanitarian Relief. Awards across best delegation, high commendations, special mentions, and verbal mentions. Multiple countries represented, including USA, Mexico, Sweden, China, Russia, and Syria.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:6deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:-4deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:3deg;--y:-0.06em;--s:0.978"></span></span></h3>
+                  <p class="cr-text">IIEST MUN 2018 had one committee, UNHRC, on undocumented migration and humanitarian relief. Delegates represented countries including the USA, Mexico, Sweden, China, Russia and Syria, with awards from Best Delegation down to Verbal Mentions.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2018-2-900.webp" alt="MUN delegates raising placards for Greece and the Russian Federation" width="900" height="600" loading="lazy" decoding="async"><figcaption>MUN 2018</figcaption></figure>
+              </div>
               <article class="cr-card" data-category="debate" id="entry-2018-2">
                 <p class="cr-bar"><span>Debate</span><span>Alumni Seminar Hall</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Paramesh Ranjan Dhar Memorial Debate</h3>
-                  <p class="cr-text">Topic: "Democracies should not ally with authoritarian regimes." Held in the Alumni Seminar Hall. The first recorded instance of what would become an annual tradition, a tribute to a distinguished civil engineering alumnus who was also a celebrated debater.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Paramesh Ranjan Dhar Memorial Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UP.png" alt="" width="128" height="143" style="--r:-2deg;--y:-0.06em;--s:1.086">aramesh</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:-5deg;--y:-0.06em;--s:1.034">anjan</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:4deg;--y:-0.03em;--s:0.978">har</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-3deg;--y:0.06em;--s:0.884">emorial</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:6deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                  <p class="cr-text">The motion: “Democracies should not ally with authoritarian regimes.” Held in the Alumni Seminar Hall, it is the first memorial debate on record: a tribute to a civil engineering alumnus who was also a well-known debater.</p>
                 </div>
               </article>
               <article class="cr-card" data-category="debate" id="entry-2018-3">
                 <p class="cr-bar"><span>Debate</span><span>Instruo</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Face Off (Instruo)</h3>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Face Off (Instruo)</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:-4deg;--y:-0.03em;--s:1.030">ace</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:3deg;--y:0.06em;--s:0.963">ff</span> <span class="cap-word">(<img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-2deg;--y:0em;--s:1.011">nstruo)</span></span></h3>
                   <ul class="cr-chips" role="list"><li class="is-lead">First place</li></ul>
-                  <p class="cr-text">An IIEST team takes first place, with JU in second, another strong showing in the club's marquee inter-college event. Individual awards for best speaker (for and against) and best interjector.</p>
+                  <p class="cr-text">An IIEST team won, with JU second. Individual awards went to the best speakers for and against the motion and the best interjector.</p>
                 </div>
               </article>
+              <div class="cr-pair">
               <article class="cr-card" data-category="train" id="entry-2018-4">
                 <p class="cr-bar"><span>Training</span><span>2018</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Alumni Interaction Series</h3>
-                  <p class="cr-text">The club hosts a session on CAT preparation with an IIEST alumnus who scored 100 percentile and graduated from XLRI. A small but meaningful sign of the community DebSoc was trying to build.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Alumni Interaction Series</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UA.png" alt="" width="107" height="123" style="--r:-5deg;--y:-0.06em;--s:1.011">lumni</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:4deg;--y:0em;--s:1.011">nteraction</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-3deg;--y:-0.03em;--s:0.996">eries</span></span></h3>
+                  <p class="cr-text">An IIEST alumnus who scored 100 percentile in CAT and graduated from XLRI ran a session on preparing for the exam.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2018-1.webp" alt="Trophies on a table beside a microphone" width="590" height="393" loading="lazy" decoding="async"><figcaption>2018</figcaption></figure>
+              </div>
             </div>
           </div>
-        </details>
-        <details class="cr-year cr-fold" data-year="2017">
-          <summary>
-            <h2 id="y2017" tabindex="-1">2017</h2>
-            <span class="cr-count" data-year-count>3 entries</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="debate"></i><i data-swatch="debate"></i><i data-swatch="train"></i></span>
-            <span class="cr-titles"><span data-cat="debate">Face Off (Instruo)</span> <span data-cat="debate">Freshers' Debate</span> <span data-cat="train">Sessions</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="1">
-              <div class="cr-polaroid"><img src="assets/images/history/2017-1.webp" alt="A student standing among a seated audience" width="640" height="960" loading="lazy" decoding="async"></div>
+        </section>
+        <section class="cr-year cr-past" data-year="2017" aria-labelledby="y2017">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2017" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2017</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--1" style="--r:-4.5deg;--y:-0.03em">1</span><span class="cutout-tile cutout-tile--3" style="--r:-4.5deg;--y:-0.06em">7</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>3 entries</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
               <article class="cr-card" data-category="debate" id="entry-2017-1">
                 <p class="cr-bar"><span>Debate</span><span>Instruo</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Face Off (Instruo)</h3>
-                  <p class="cr-text">Winners came from St. Xavier's, IIEST, and HIT, a competitive inter-college field. Individual awards for best speaker and best interjector went to participants from Xavier's and JU, showing this was a genuinely contested event, not a home win.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Face Off (Instruo)</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:6deg;--y:-0.03em;--s:1.030">ace</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:-4deg;--y:0.06em;--s:0.963">ff</span> <span class="cap-word">(<img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:3deg;--y:0em;--s:1.011">nstruo)</span></span></h3>
+                  <p class="cr-text">The winners came from St. Xavier’s, IIEST and HIT. Best speaker and best interjector went to speakers from Xavier’s and JU, so this was no home win.</p>
                 </div>
               </article>
               <article class="cr-card" data-category="debate" id="entry-2017-2">
                 <p class="cr-bar"><span>Debate</span><span>2017</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Freshers' Debate</h3>
-                  <p class="cr-text">Freshers' Debate 2017 held, new members got their first taste of competitive speaking.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Freshers' Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:-2deg;--y:-0.03em;--s:1.030">reshers'</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-5deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                  <p class="cr-text">The Freshers’ Debate 2017 gave new members their first taste of competitive speaking.</p>
                 </div>
               </article>
+              <div class="cr-pair">
               <article class="cr-card" data-category="train" id="entry-2017-3">
                 <p class="cr-bar"><span>Training</span><span>2017</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Sessions</h3>
-                  <p class="cr-text">Internal sessions continued through the year, the quiet backbone that keeps a debate society running.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Sessions</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:4deg;--y:-0.03em;--s:0.996">essions</span></span></h3>
+                  <p class="cr-text">Internal sessions ran through the year.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2017-1.webp" alt="A student standing among a seated audience" width="640" height="960" loading="lazy" decoding="async"><figcaption>2017</figcaption></figure>
+              </div>
             </div>
           </div>
-        </details>
-        <details class="cr-year cr-fold" data-year="2016">
-          <summary>
-            <h2 id="y2016" tabindex="-1">2016</h2>
-            <span class="cr-count" data-year-count>3 entries</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="mun"></i><i data-swatch="debate"></i><i data-swatch="debate"></i></span>
-            <span class="cr-titles"><span data-cat="mun">MUN</span> <span data-cat="debate">Freshers' Debate</span> <span data-cat="debate">Face Off (Instruo)</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="2">
-              <div class="cr-polaroid"><img src="assets/images/history/2016-1-900.webp" alt="The executive board seated under the Intra IIEST Model United Nations 2016 banner" width="900" height="600" loading="lazy" decoding="async"></div>
-              <div class="cr-polaroid"><img src="assets/images/history/2016-2-900.webp" alt="A crowd of delegates huddled together with notes in hand" width="900" height="600" loading="lazy" decoding="async"></div>
+        </section>
+        <section class="cr-year cr-past" data-year="2016" aria-labelledby="y2016">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2016" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2016</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--1" style="--r:-4.5deg;--y:-0.03em">1</span><span class="cutout-tile cutout-tile--2" style="--r:0deg;--y:-0.03em">6</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>3 entries</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
+              <div class="cr-pair">
               <article class="cr-card" data-category="mun" id="entry-2016-1">
                 <p class="cr-bar"><span>MUN</span><span>UNGA DISEC</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">MUN</h3>
-                  <p class="cr-text">IIEST MUN 2016, Committee: UNGA DISEC. Agenda: State-Sponsored Terrorism in the 21st Century. Awards given for best delegate, high commendations, honourable mentions, and verbal mentions across multiple countries. A full-scale committee with real diplomatic rigour.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">MUN</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:-3deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:6deg;--y:-0.03em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:-4deg;--y:-0.06em;--s:0.978"></span></span></h3>
+                  <p class="cr-text">IIEST MUN 2016 had one committee, UNGA DISEC, on state-sponsored terrorism in the 21st century. Awards went to a Best Delegate, with High Commendations, Honourable Mentions and Verbal Mentions across several countries.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2016-2-900.webp" alt="A crowd of delegates huddled together with notes in hand" width="900" height="600" loading="lazy" decoding="async"><figcaption>MUN 2016</figcaption></figure>
+                <figure class="cr-polaroid"><img src="assets/images/history/2016-1-900.webp" alt="The executive board seated under the Intra IIEST Model United Nations 2016 banner" width="900" height="600" loading="lazy" decoding="async"><figcaption>MUN 2016</figcaption></figure>
+              </div>
               <article class="cr-card" data-category="debate" id="entry-2016-2">
                 <p class="cr-bar"><span>Debate</span><span>2016</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Freshers' Debate</h3>
-                  <p class="cr-text">Prelims topic: free speech and its limits. Finals topic: government access to citizens' internet data. Heavy topics, the club clearly expected its newest members to think seriously.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Freshers' Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:3deg;--y:-0.03em;--s:1.030">reshers'</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:-2deg;--y:-0.03em;--s:0.978">ebate</span></span></h3>
+                  <p class="cr-text">The prelims motion was on free speech and its limits; the final, on government access to citizens’ internet data. Heavy topics for first years.</p>
                 </div>
               </article>
               <article class="cr-card" data-category="debate" id="entry-2016-3">
                 <p class="cr-bar"><span>Debate</span><span>Instruo</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Face Off (Instruo)</h3>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Face Off (Instruo)</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:-5deg;--y:-0.03em;--s:1.030">ace</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:4deg;--y:0.06em;--s:0.963">ff</span> <span class="cap-word">(<img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-3deg;--y:0em;--s:1.011">nstruo)</span></span></h3>
                   <p class="cr-text">DebSoc hosts Face Off at Instruo 2016, with cash prizes up to ₹24,000.</p>
                 </div>
               </article>
             </div>
           </div>
-        </details>
-        <details class="cr-year cr-fold" data-year="2015">
-          <summary>
-            <h2 id="y2015" tabindex="-1">2015</h2>
-            <span class="cr-count" data-year-count>3 entries</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="ext"></i><i data-swatch="ext"></i><i data-swatch="debate"></i></span>
-            <span class="cr-titles"><span data-cat="ext">External</span> <span data-cat="ext">IMechE Speak Out for Engineering</span> <span data-cat="debate">Invitational</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="1">
-              <div class="cr-polaroid"><img src="assets/images/history/2015-1.webp" alt="A student speaking into a microphone beside a projector screen" width="590" height="392" loading="lazy" decoding="async"></div>
+        </section>
+        <section class="cr-year cr-past" data-year="2015" aria-labelledby="y2015">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2015" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2015</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--1" style="--r:-4.5deg;--y:-0.03em">1</span><span class="cutout-tile cutout-tile--1" style="--r:-6deg;--y:-0.06em">5</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>3 entries</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
               <article class="cr-card" data-category="ext" id="entry-2015-1">
                 <p class="cr-bar"><span>External</span><span>IISER Kolkata</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">External</h3>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">External</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:6deg;--y:-0.06em;--s:0.951">xternal</span></span></h3>
                   <ul class="cr-chips" role="list"><li class="is-lead">Open debate win</li></ul>
-                  <p class="cr-text">IIEST wins the open debate at IISER Kolkata, two years in a row.</p>
+                  <p class="cr-text">IIEST won the open debate at IISER Kolkata for the second year running.</p>
                 </div>
               </article>
               <article class="cr-card" data-category="ext" id="entry-2015-2">
-                <p class="cr-bar"><span>External</span><span>Kshitij · IIT Kharagpur</span></p>
+                <p class="cr-bar"><span>External</span><span>Kshitij, IIT Kharagpur</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">IMechE Speak Out for Engineering</h3>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">IMechE Speak Out for Engineering</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:-4deg;--y:0em;--s:1.011"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:3deg;--y:0.06em;--s:0.884">ech<img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-2deg;--y:-0.06em;--s:0.951"></span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_US.png" alt="" width="107" height="119" style="--r:-5deg;--y:-0.03em;--s:0.996">peak</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UO.png" alt="" width="89" height="110" style="--r:4deg;--y:0.06em;--s:0.963">ut</span> for <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-3deg;--y:-0.06em;--s:0.951">ngineering</span></span></h3>
                   <ul class="cr-chips" role="list"><li class="is-lead">National runners-up</li></ul>
-                  <p class="cr-text">A first-year student becomes national runners-up at Kshitij, IIT Kharagpur. The previous year's runners-up was also from IIEST, a remarkable back-to-back showing at a nationally certified engineering communication event.</p>
+                  <p class="cr-text">A first-year student finished national runner-up at Kshitij, IIT Kharagpur, a national engineering communication event. The year before, the runner-up was also from IIEST.</p>
                 </div>
               </article>
+              <div class="cr-pair">
               <article class="cr-card" data-category="debate" id="entry-2015-3">
                 <p class="cr-bar"><span>Debate</span><span>Oxford-style</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Invitational</h3>
-                  <p class="cr-text">DebSoc hosts its own Oxford-style invitational debate, open to all students including alumni, a sign that the club had grown enough to run its own open tournament.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Invitational</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UI.png" alt="" width="65" height="123" style="--r:6deg;--y:0em;--s:1.011">nvitational</span></span></h3>
+                  <p class="cr-text">DebSoc hosted its own Oxford-style invitational debate, open to all students and alumni.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2015-1.webp" alt="A student speaking into a microphone beside a projector screen" width="590" height="392" loading="lazy" decoding="async"><figcaption>2015</figcaption></figure>
+              </div>
             </div>
           </div>
-        </details>
-        <details class="cr-year cr-fold" data-year="2014">
-          <summary>
-            <h2 id="y2014" tabindex="-1">2014</h2>
-            <span class="cr-count" data-year-count>1 entry</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="train"></i></span>
-            <span class="cr-titles"><span data-cat="train">Training</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="1">
-              <div class="cr-polaroid"><img src="assets/images/history/2014-1-900.webp" alt="Three students seated in an auditorium, listening" width="900" height="675" loading="lazy" decoding="async"></div>
+        </section>
+        <section class="cr-year cr-past" data-year="2014" aria-labelledby="y2014">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2014" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2014</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--1" style="--r:-4.5deg;--y:-0.03em">1</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:0.06em">4</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>1 entry</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
+              <div class="cr-pair">
               <article class="cr-card" data-category="train" id="entry-2014-1">
                 <p class="cr-bar"><span>Training</span><span>Weekly sessions</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Training</h3>
-                  <p class="cr-text">Regular weekly sessions continued through the year, with parliamentary and group discussion formats. Members debated questions from westernisation of Indian society to matters of national identity.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Training</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-4deg;--y:0em;--s:0.944">raining</span></span></h3>
+                  <p class="cr-text">Weekly sessions continued in parliamentary and group discussion formats, on questions from the westernisation of Indian society to national identity.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2014-1-900.webp" alt="Three students seated in an auditorium, listening" width="900" height="675" loading="lazy" decoding="async"><figcaption>2014</figcaption></figure>
+              </div>
             </div>
           </div>
-        </details>
-        <details class="cr-year cr-fold" data-year="2013">
-          <summary>
-            <h2 id="y2013" tabindex="-1">2013</h2>
-            <span class="cr-count" data-year-count>2 entries</span>
-            <span class="cr-cats" aria-hidden="true"><i data-swatch="train"></i><i data-swatch="ext"></i></span>
-            <span class="cr-titles"><span data-cat="train">Training</span> <span data-cat="ext">External</span></span>
-            <span class="cr-plus" aria-hidden="true"></span>
-          </summary>
-          <div class="cr-main">
-            <div class="cr-photos" data-n="1">
-              <div class="cr-polaroid"><img src="assets/images/history/2013-1-900.webp" alt="DebSoc members standing together for a group photo" width="900" height="357" loading="lazy" decoding="async"></div>
+        </section>
+        <section class="cr-year cr-past" data-year="2013" aria-labelledby="y2013">
+          <div class="cr-rail">
+            <div class="cr-rail-in">
+              <h2 id="y2013" tabindex="-1"><span class="cutout cutout--num"><span class="cutout-sr">2013</span><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><span class="cutout-tile cutout-tile--2" style="--r:1.5deg;--y:-0.06em">2</span><span class="cutout-tile cutout-tile--0" style="--r:1.5deg;--y:-0.06em">0</span><span class="cutout-tile cutout-tile--1" style="--r:-4.5deg;--y:-0.03em">1</span><span class="cutout-tile cutout-tile--3" style="--r:6deg;--y:-0.06em">3</span></span></span></span></h2>
+              <p class="cr-count" data-year-count>2 entries</p>
             </div>
+          </div>
+          <div class="cr-main">
             <div class="cr-grid">
               <article class="cr-card" data-category="train" id="entry-2013-1">
                 <p class="cr-bar"><span>Training</span><span>Weekly sessions</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">Training</h3>
-                  <p class="cr-text">Weekly group discussion sessions underway. Topics ranged widely, the society was finding its rhythm.</p>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">Training</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:3deg;--y:0em;--s:0.944">raining</span></span></h3>
+                  <p class="cr-text">Weekly group discussions began, on a wide range of topics.</p>
                 </div>
               </article>
+              <div class="cr-pair">
               <article class="cr-card" data-category="ext" id="entry-2013-2">
                 <p class="cr-bar"><span>External</span><span>IISER Kolkata</span></p>
                 <div class="cr-body">
-                  <h3 class="cr-card-title" tabindex="-1">External</h3>
+                  <h3 class="cr-card-title" tabindex="-1"><span class="sr">External</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UE.png" alt="" width="99" height="107" style="--r:-2deg;--y:-0.06em;--s:0.951">xternal</span></span></h3>
                   <ul class="cr-chips" role="list"><li class="is-lead">Open debate win</li></ul>
-                  <p class="cr-text">Two IIEST freshers win the open debate at IISER Kolkata, an early signal of what was coming.</p>
+                  <p class="cr-text">Two IIEST freshers won the open debate at IISER Kolkata.</p>
                 </div>
               </article>
+                <figure class="cr-polaroid"><img src="assets/images/history/2013-1-900.webp" alt="DebSoc members standing together for a group photo" width="900" height="357" loading="lazy" decoding="async"><figcaption>2013</figcaption></figure>
+              </div>
             </div>
           </div>
-        </details>
+        </section>
       </div>
     </section>
   </div>
+  <section class="cr-join" id="cr-join" aria-labelledby="cr-join-title">
+    <div class="cr-wrap">
+      <h2 id="cr-join-title"><span class="sr">Your First Debate</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UY.png" alt="" width="116" height="127" style="--r:6deg;--y:0.03em;--s:1.026">our</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UF.png" alt="" width="84" height="128" style="--r:-4deg;--y:-0.03em;--s:1.030">irst</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:3deg;--y:-0.03em;--s:0.978">ebate</span></span></h2>
+      <p class="cr-join-lead">No experience needed. Here is how a year with DebSoc usually goes.</p>
+      <ol class="cr-join-steps" role="list">
+        <li><b>Come to induction</b><span>Our welcome for new members. In September 2026 it was a 5v5 debate, then open questions.</span></li>
+        <li><b>Learn at the sessions</b><span>Oxford-style debates on real motions, with the theory explained as we go.</span></li>
+        <li><b>Go with the delegation</b><span>We take teams to MUNs and debates across Kolkata and beyond, from Jadavpur to IIT Guwahati.</span></li>
+        <li><b>Help run BECON</b><span>Our own MUN brought 122 delegates from 34 institutes to IIEST in its first edition.</span></li>
+      </ol>
+      <p class="cr-join-go"><a class="cr-link" href="contact.html">Talk to us</a> <a class="cr-link" href="about.html">About DebSoc</a></p>
+    </div>
+  </section>
 </main>
 
 <section class="pl-notes pl-tone-dark" id="pl-notes" aria-labelledby="pl-notes-title">
   <div class="pl-wrap">
     <header class="pl-head">
-      <h2 class="pl-title" id="pl-notes-title">Reading the chronicle</h2>
+      <h2 class="pl-title" id="pl-notes-title"><span class="sr">Reading The Chronicle</span><span class="cap-head" aria-hidden="true"><span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UR.png" alt="" width="100" height="129" style="--r:-4deg;--y:-0.06em;--s:1.034">eading</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UT.png" alt="" width="102" height="105" style="--r:-5deg;--y:0em;--s:0.944">he</span> <span class="cap-word"><img class="cutout-letter" src="assets/fonts/letters/let_UC.png" alt="" width="96" height="131" style="--r:4deg;--y:-0.06em;--s:1.041">hronicle</span></span></h2>
     </header>
     <div class="pl-stack">
       <details class="pl-card">
         <summary>What are DebSoc’s biggest external results?</summary>
         <div class="pl-a">
-          <p>IITGMUN 2024: Best Delegation. IITGMUN 2025: one Best Delegate, two Special Mentions, one Honourable Mention and four Verbal Mentions. Conquest for a Cause MUN 2026: Best Delegate. JUMUN 2026: High Commendation. The homepage tally is 9 Best Speaker and 4 Best Delegation awards outside IIEST.</p>
+          <p>IITGMUN 2024: Best Delegation. IITGMUN 2025: one Best Delegate, two Special Mentions, one Honourable Mention and four Verbal Mentions. Conquest for a Cause MUN 2026: Best Delegate. JUMUN 2026: High Commendation. The tally is 12 Best Speaker and 5 Best Delegation awards outside IIEST.</p>
           <svg class="pl-pen" viewBox="0 0 84 22" aria-hidden="true" focusable="false"><path d="M2 14c8-12 14 6 22-4s10-6 16 2 12 4 18-6 12 4 24-2"/></svg>
         </div>
       </details>
@@ -736,6 +879,6 @@
 
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/nav.js"></script>
-<script src="assets/js/timeline.js"></script>
+<script src="assets/js/timeline.js?v=3"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import multer from 'multer';
 import { body, param } from 'express-validator';
 import prisma from '../config/db.js';
-import { getHomeFeature, getHomeFeatureId, setHomeFeature, getHomePhotos, setHomePhotos, cleanLook, HOME_PHOTOS_MAX } from '../utils/homeFeature.js';
+import { getHomeFeature, getHomeFeatureId, setHomeFeature, getHomePhotos, setHomePhotos, cleanLook, cleanStickers, HOME_PHOTOS_MAX } from '../utils/homeFeature.js';
 import cloudinary from '../config/cloudinary.js';
 import { verifyToken } from '../middlewares/auth.middleware.js';
 import { requireAdmin } from '../middlewares/authorize.js';
@@ -334,7 +334,7 @@ router.put('/home-feature', [
   }
 });
 
-// 7c. Photos for the homepage circles, in order: { photos: [{ src, title, look }], eventPlain }.
+// 7c. Photos for the homepage circles, in order, and stickers: { photos: [{ src, title, look }], eventPlain, stickers }.
 // An empty list restores the automatic choice; eventPlain shows the event window's photo in real colour.
 router.put('/home-photos', async (req, res) => {
   const list = req.body?.photos;
@@ -343,9 +343,10 @@ router.put('/home-photos', async (req, res) => {
   if (!valid) return res.status(400).json({ error: `Send up to ${HOME_PHOTOS_MAX} photos with http(s) image URLs.` });
   const photos = list.map((p) => ({ src: p.src, title: typeof p.title === 'string' ? p.title.slice(0, 200) : '', look: cleanLook(p.look) }));
   const eventPlain = req.body.eventPlain === true;
+  const stickers = cleanStickers(req.body.stickers);
   try {
-    await setHomePhotos({ photos, eventPlain }, req.user.id);
-    res.json({ photos, eventPlain });
+    await setHomePhotos({ photos, eventPlain, stickers }, req.user.id);
+    res.json({ photos, eventPlain, stickers });
   } catch (e) {
     console.error('Home photos error:', e);
     res.status(500).json({ error: 'Failed to update the homepage photos.' });
