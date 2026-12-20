@@ -195,9 +195,9 @@ body.editorial-page.chronicle-page .cr .cr-aw-switch label:has(input:checked){ba
 .chronicle-page .cr-aw-switch input:checked::before{scale:1}
 .chronicle-page .cr-aw-switch input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;transition:none}
 .chronicle-page .cr-aw-switch label:has(input:checked) input:focus-visible{outline-color:var(--text)}
-.chronicle-page .cr-all{display:none}
+.chronicle-page .cr-all{display:block}
 .chronicle-page .cr-awards:has(input[value="all"]:checked) .sb-list{display:none}
-.chronicle-page .cr-awards:has(input[value="all"]:checked) .cr-all{display:block}
+.chronicle-page .cr-awards:has(input[value="top"]:checked) .cr-all{display:none}
 
 /* every award: one sheet, one award per line, numbered down the side like a text file */
 body.editorial-page.chronicle-page .cr p.cr-all-count{margin-bottom:28px;color:var(--muted) !important;font-size:18px}
