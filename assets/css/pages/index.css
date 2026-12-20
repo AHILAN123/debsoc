@@ -74,12 +74,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .register:focus-visible{outline-color:#000;outline-offset:-9px}
 
 /* ---------- Stage (desktop) ---------- */
-/* The scene always fits between the top of the screen and the taskbar (68px), so nothing hides behind it */
-.stage{position:relative;width:100%;max-width:1440px;height:clamp(500px,calc(100svh - 68px),min(860px,max(620px,59.7vw)));margin:0 auto;overflow:hidden;container:stage / size}
+.stage{position:relative;width:100%;max-width:1440px;margin:0 auto;overflow:hidden;container:stage / size}
 .poster{position:absolute;inset:0}
 /* DEBSOC on top, then the welcome window beside a group of round prints.
    --x, --y and --d are each circle's left, top and size, in hundredths of the group's width. There is one
-   arrangement per shape of space: phone (here), then tall, wide and very short further down.
+   arrangement for phones (here) and one for desktop further down.
    assets/js/hero-pics.js adds the mouse, throwing and bumping, and keeps them from covering each other. */
 .pics{position:relative;aspect-ratio:.9;container-type:inline-size}
 .pic{position:absolute;left:calc(var(--x) * 1cqw);top:calc(var(--y) * 1cqw);width:calc(var(--d) * 1cqw);aspect-ratio:1;overflow:hidden;isolation:isolate;background:var(--ink);border-radius:50%}
@@ -152,89 +151,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .win-becon .link:hover{color:var(--black);background:var(--yellow)}
 
 
-/* ---------- Desktop (900px up, including zoomed or scaled laptops): scene on the left, BECON page on the right ---------- */
-@media (min-width:900px){
-  .stage{--panel:clamp(280px,30cqw,600px);--scene:calc(100cqw - var(--panel));max-width:none;height:clamp(400px,calc(100svh - 68px),1200px)}
-  .page-home .site-nav .site-nav-inner{max-width:none;padding-inline:24px}
-
-  .poster{right:var(--panel);overflow:hidden}
-  /* --mark: height of DEBSOC. --box: width of the welcome window; the photo takes the rest. --row: where both start. */
-  .stage{--ratio:1.2;--mark:min(calc(var(--scene) * .13),15cqh);--box:236px;--edge:calc(var(--scene) * .04);--row:calc(5cqh + var(--mark) + max(10cqh,56px))}
-  .wordmark{top:5cqh;bottom:auto;left:var(--edge);font-size:var(--mark)}
-  .stage-label{top:calc(5cqh + var(--mark) + 2.6cqh);bottom:auto;left:var(--edge)}
-  .pics{position:absolute;top:var(--row);right:calc(var(--edge) * .6);aspect-ratio:var(--ratio);width:min(calc(var(--scene) - var(--box) - var(--edge) * 2.3),calc((97cqh - var(--row)) * var(--ratio)))}
-  /* tall: the fourth circle sits under the welcome window */
-  .pic:nth-child(1){--x:0;--y:0;--d:56}
-  .pic:nth-child(2){--x:58.5;--y:0;--d:41}
-  .pic:nth-child(3){--x:62;--y:45;--d:38}
-  .pic:nth-child(4){--x:-32;--y:47;--d:36}
-  .pic:nth-child(5){--x:31;--y:55.2;--d:28}
-  .win-welcome{top:var(--row);left:var(--edge);width:var(--box)}
-
-  .win-becon{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:var(--panel);border-width:0 0 0 4px}
-  .win-becon .win-bar{flex:none;min-height:40px;padding:0 20px}
-  .win-becon .win-controls i{width:16px;height:16px}
-  .win-becon .win-body{flex:1;min-height:0;padding:clamp(12px,3.6cqh,44px) clamp(20px,2.8cqw,56px)}
-  .win-becon h2{font-size:clamp(24px,2.1cqw,40px)}
-  .becon-photo{flex:1;min-height:0;width:112%;margin:clamp(12px,2.6cqh,30px) 0 clamp(14px,3cqh,36px) -14%;container-type:size}
-  .print{width:min(100cqw,calc((100cqh - var(--rim) - var(--foot)) * var(--shape,1.314) + var(--rim) * 2))}
-  .win-becon p{margin:0;font-size:clamp(18px,1.35cqw,24px);line-height:1.4}
-  /* small and in line with its sentence: the photo is the main thing here */
-  .big-number{display:inline;margin-right:.15em;font-size:clamp(24px,min(2.6cqw,6cqh),44px)}
-}
-@media (min-width:900px){
-/* small laptops, where the space is narrower than it is tall */
-@container stage (max-aspect-ratio:1.68){
-  .pics{--ratio:1.05}
-  .pic:nth-child(1){--x:0;--y:0;--d:56}
-  .pic:nth-child(2){--x:58.5;--y:0;--d:41}
-  .pic:nth-child(3){--x:58;--y:46;--d:42}
-  .pic:nth-child(4){--x:-37;--y:61;--d:34}
-  .pic:nth-child(5){--x:24;--y:59.5;--d:32}
-}
-/* wide */
-@container stage (min-aspect-ratio:2.08){
-  .pics{--ratio:1.65}
-  .pic:nth-child(1){--x:0;--y:0;--d:43}
-  .pic:nth-child(2){--x:46;--y:0;--d:34}
-  .pic:nth-child(3){--x:69;--y:29.5;--d:31}
-  .pic:nth-child(4){--x:35;--y:34.5;--d:26}
-  .pic:nth-child(5){--x:0.5;--y:43.3;--d:17}
-}
-/* very short */
-@container stage (min-aspect-ratio:2.7){
-  .pics{--ratio:2.38}
-  .pic:nth-child(1){--x:0;--y:0.5;--d:41}
-  .pic:nth-child(2){--x:42.5;--y:0;--d:27}
-  .pic:nth-child(3){--x:71;--y:5.5;--d:29}
-  .pic:nth-child(4){--x:40;--y:28;--d:14}
-  .pic:nth-child(5){--x:59;--y:27.5;--d:14}
-}
-}
-/* room for the next session */
-@media (min-width:1200px) and (min-height:780px){
-  .stage{--box:248px}
-  .win-welcome .next-session{display:block}
-}
-/* short windows: zoomed laptops, half-height browsers */
-@media (min-width:900px) and (max-height:660px){
-  .stage-label{font-size:18px}
-  .stage{--box:220px}
-  .win-welcome .win-body{padding:8px 10px 11px}
-  .win-welcome h1{--cutout-h:24px;font-size:16px}
-  .win-becon .win-bar{min-height:32px}
-  .print{--rim:5px;--foot:13px}
-  .win-becon .link{min-height:44px;margin-top:8px}
-  .win-becon .win-body{padding-block:10px}
-  .win-becon h2{font-size:22px}
-  .win-becon p{font-size:17px;line-height:1.3}
-  .becon-photo{margin-block:14px 18px}
-}
-/* short: smaller awards and a two-line description, so the photo keeps its room */
-@media (min-width:900px) and (max-height:700px){
-  .big-award{margin-bottom:4px;font-size:clamp(18px,1.5cqw,22px)}
-  .event-desc{margin-top:4px;-webkit-line-clamp:2;line-clamp:2}
-}
 @media (prefers-reduced-motion:reduce){
   .file{transition:none}
   .becon-photo{transition:none}
@@ -298,11 +214,66 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
 .bottom-bar{display:none}
 
 @media (max-width:1240px){
-  .page-home :is(.site-nav-inner,.site-nav-links,.site-nav-auth){gap:4px}
-  html body.page-home .site-nav .site-nav-inner :is(.site-nav-link,.site-nav-trigger){padding:0 6px}
-  .page-home .site-nav-auth a{max-width:72px}
   .ticker ul{gap:10px 16px}
   .ticker li{gap:16px}
+}
+
+/* ---------- Desktop (900px up, including zoomed or scaled laptops) ----------
+   One fixed picture, 1440 x 900 with the taskbar, that only ever gets bigger or smaller. Nothing is rearranged for
+   short, wide or zoomed windows. Every size is a number of --u: one pixel of that picture on this screen.
+   Wider windows get the same picture with more black around the poster; the event panel stays on the right edge. */
+@media (min-width:900px){
+  .page-home{--u:max(.4px,min(100vw / 1440,100svh / 900))}
+  .stage{--side:max(0px,calc((100vw - 1440 * var(--u)) / 2));--left:calc(var(--side) + 40 * var(--u));max-width:none;height:calc(832 * var(--u))}
+
+  .poster{right:calc(427.5 * var(--u));overflow:hidden}
+  .wordmark{top:calc(41.6 * var(--u));bottom:auto;left:var(--left);font-size:calc(124.8 * var(--u));text-shadow:calc(10 * var(--u)) calc(10 * var(--u)) 0 var(--red)}
+  .stage-label{top:calc(188 * var(--u));bottom:auto;left:var(--left);font-size:calc(21.4 * var(--u))}
+  .pics{position:absolute;top:calc(249.6 * var(--u));left:calc(var(--side) + 315.8 * var(--u));width:calc(657.7 * var(--u));aspect-ratio:1.2}
+  .pic:nth-child(1){--x:0;--y:0;--d:56}
+  .pic:nth-child(2){--x:58.5;--y:0;--d:41}
+  .pic:nth-child(3){--x:62;--y:45;--d:38}
+  .pic:nth-child(4){--x:-32;--y:47;--d:36} /* under the welcome window */
+  .pic:nth-child(5){--x:31;--y:55.2;--d:28}
+
+  .win-welcome{top:calc(249.6 * var(--u));left:var(--left);width:calc(248 * var(--u));border-width:calc(2 * var(--u))}
+  .win-welcome .win-bar{min-height:calc(26 * var(--u));padding:0 calc(10 * var(--u));font-size:calc(13 * var(--u))}
+  .win-welcome .win-controls{gap:calc(6 * var(--u))}
+  .win-welcome .win-controls i{width:calc(11 * var(--u));height:calc(11 * var(--u));border-width:calc(2 * var(--u))}
+  .win-welcome .win-body{padding:calc(11 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u))}
+  .win-welcome h1{--cutout-h:calc(27 * var(--u));gap:calc(3 * var(--u));font-size:calc(17 * var(--u))}
+  .cut-line .cutout-word{gap:calc(1 * var(--u))}
+  .win-welcome p{font-size:calc(15 * var(--u))}
+  .win-welcome .register{gap:calc(5 * var(--u));min-height:calc(52 * var(--u));margin-top:calc(9 * var(--u));padding:calc(6 * var(--u));border-width:calc(3 * var(--u));box-shadow:calc(4 * var(--u)) calc(4 * var(--u)) 0 var(--red)}
+  .win-welcome .register-title{font-size:calc(14 * var(--u))}
+  .win-welcome .register-sub{font-size:calc(15 * var(--u))}
+  .win-welcome .register-row{gap:calc(8 * var(--u))}
+  .win-welcome .register-cat{width:calc(62 * var(--u));height:calc(36 * var(--u));margin:calc(-6 * var(--u)) 0}
+  .win-welcome .next-session{display:block;margin-top:calc(12 * var(--u))}
+
+  .win-becon{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:calc(427.5 * var(--u));border-width:0 0 0 calc(4 * var(--u))}
+  .win-becon .win-bar{flex:none;min-height:calc(40 * var(--u));padding:0 calc(20 * var(--u));font-size:calc(15 * var(--u))}
+  .win-becon .win-controls{gap:calc(6 * var(--u))}
+  .win-becon .win-controls i{width:calc(16 * var(--u));height:calc(16 * var(--u));border-width:calc(2 * var(--u))}
+  .win-becon .win-body{flex:1;min-height:0;padding:calc(30 * var(--u)) calc(39.9 * var(--u))}
+  .win-becon h2{font-size:calc(29.9 * var(--u))}
+  .becon-photo{flex:1;min-height:0;width:112%;margin:calc(21.6 * var(--u)) 0 calc(25 * var(--u)) -14%;container-type:size}
+  .print{--rim:calc(7 * var(--u));--foot:calc(18 * var(--u));width:min(100cqw,calc((100cqh - var(--rim) - var(--foot)) * var(--shape,1.314) + var(--rim) * 2));box-shadow:calc(8 * var(--u)) calc(8 * var(--u)) 0 rgba(0,0,0,.35)}
+  .win-becon p{margin:0;font-size:calc(19.2 * var(--u));line-height:1.4}
+  /* small and in line with its sentence: the photo is the main thing here */
+  .big-number{display:inline;margin-right:.15em;font-size:calc(37 * var(--u))}
+  .big-award{margin-bottom:calc(10 * var(--u));font-size:calc(25.7 * var(--u))}
+  .event-desc{margin-top:calc(8 * var(--u))}
+  .win-becon .link{min-height:calc(48 * var(--u));margin-top:calc(14 * var(--u));padding:0 calc(20 * var(--u));font-size:calc(18 * var(--u))}
+
+  /* the taskbar is part of the picture */
+  .page-home .site-nav{border-top-width:calc(2 * var(--u))}
+  .page-home .site-nav-inner{gap:calc(8 * var(--u));max-width:none;min-height:calc(64 * var(--u));padding:calc(6 * var(--u)) calc(24 * var(--u))}
+  .page-home :is(.site-nav-links,.site-nav-auth){gap:calc(8 * var(--u))}
+  html body.page-home .site-nav .site-nav-inner :is(.site-nav-link,.site-nav-trigger){min-height:calc(48 * var(--u));padding:0 calc(13.7 * var(--u));border-width:calc(2 * var(--u));font-size:calc(13.7 * var(--u))!important}
+  .page-home .site-nav-auth a{max-width:calc(170 * var(--u));line-height:calc(44 * var(--u))}
+  .page-home .site-nav-auth-container > a[href="register.html"]::after{font-size:calc(13.7 * var(--u))}
+  .page-home:not(:has(> .site-nav))::before{height:calc(66 * var(--u))}
 }
 
 /* ---------- Mobile ---------- */
@@ -359,6 +330,7 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
   .page-home .site-nav{border-top:0;border-bottom:2px solid #3d3a34}
   .page-home .site-nav-inner{justify-content:space-between;min-height:60px}
   .page-home .site-nav-links{display:flex}
+  html body.page-home .site-nav .site-nav-inner .site-nav-link{padding:0 6px}
   .page-home .site-nav-links > :not([href="index.html"]),
   .page-home .site-nav-auth-container{display:none}
   .page-home .site-nav-menu-button{display:flex;align-items:center;justify-content:center;width:auto;height:48px;padding:0 14px;color:var(--cream);border:2px solid #57524a;font:12px/1 var(--pixel)}
