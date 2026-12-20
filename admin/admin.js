@@ -267,7 +267,7 @@ function renderMedia() {
   }
   grid.innerHTML = state.media.items.map((m) => `
     <div class="mi">
-      <img src="${esc(thumb(m.url))}" alt="" loading="lazy">
+      <img referrerpolicy="no-referrer" src="${esc(thumb(m.url))}" alt="" loading="lazy">
       <div class="info">${esc(mediaInfo(m))}</div>
       <div class="acts">
         <button type="button" data-action="copy-url" data-url="${esc(m.url)}">Copy URL</button>
@@ -325,7 +325,7 @@ function renderPicker() {
   }
   grid.innerHTML = state.media.items.map((m) => `
     <div class="mi pick ${picker.selected.includes(m.url) ? "sel" : ""}" data-url="${esc(m.url)}">
-      <img src="${esc(thumb(m.url))}" alt="" loading="lazy"><div class="info">${esc(mediaInfo(m))}</div>
+      <img referrerpolicy="no-referrer" src="${esc(thumb(m.url))}" alt="" loading="lazy"><div class="info">${esc(mediaInfo(m))}</div>
     </div>`).join("");
 }
 
@@ -341,7 +341,7 @@ function pickFiles(multiple, cb) {
   input.click();
 }
 
-function createImageField(root, { multiple = false, max = 1, onChange = () => {} } = {}) {
+function createImageField(root, { multiple = false, max = 1, onChange = () => {}, footer = () => "" } = {}) {
   let urls = [];
   let dragIdx = null;
   root.innerHTML = `
@@ -390,7 +390,7 @@ function createImageField(root, { multiple = false, max = 1, onChange = () => {}
   function render() {
     grid.innerHTML = urls.map((u, i) => `
       <div class="th" draggable="${multiple}" data-i="${i}">
-        <img src="${esc(thumb(u, 240, 180))}" alt="Image ${i + 1}" draggable="false" loading="lazy">
+        <img referrerpolicy="no-referrer" src="${esc(thumb(u, 240, 180))}" alt="Image ${i + 1}" draggable="false" loading="lazy">
         ${multiple ? `<span class="ix">${i + 1}</span>` : ""}
         <div class="ctl">
           ${multiple ? `<button type="button" data-a="left" aria-label="Move earlier" ${i === 0 ? "disabled" : ""}>◀</button>
@@ -398,6 +398,7 @@ function createImageField(root, { multiple = false, max = 1, onChange = () => {}
           <button type="button" data-a="replace" title="Replace with a new upload" aria-label="Replace">↻</button>
           <button type="button" class="rm" data-a="remove" aria-label="Remove">✕</button>
         </div>
+        ${footer(u, i)}
       </div>`).join("");
   }
 
@@ -469,13 +470,13 @@ function createImageField(root, { multiple = false, max = 1, onChange = () => {}
    ========================================================================== */
 function paintPreview(el, d) {
   el.innerHTML = `
-    ${d.cover ? `<img class="pv-cover" src="${esc(thumb(d.cover, 800, 450))}" alt="">` : `<div class="pv-cover ph">No cover image</div>`}
+    ${d.cover ? `<img referrerpolicy="no-referrer" class="pv-cover" src="${esc(thumb(d.cover, 800, 450))}" alt="">` : `<div class="pv-cover ph">No cover image</div>`}
     <span class="pill blue">${esc(d.type)}</span>
     <h4>${esc(d.title || "Untitled")}</h4>
     <div class="meta">${esc(d.meta.filter(Boolean).join(", "))}</div>
     ${d.warn ? `<div class="warn">${esc(d.warn)}</div>` : ""}
     <div class="rt">${d.body.trim() ? renderRichText(d.body) : '<span class="rt-empty">The description will appear here.</span>'}</div>
-    ${d.gallery?.length ? `<div class="strip">${d.gallery.slice(0, 4).map((u) => `<img src="${esc(thumb(u, 200, 200))}" alt="">`).join("")}</div>` : ""}`;
+    ${d.gallery?.length ? `<div class="strip">${d.gallery.slice(0, 4).map((u) => `<img referrerpolicy="no-referrer" src="${esc(thumb(u, 200, 200))}" alt="">`).join("")}</div>` : ""}`;
 }
 
 /* ==========================================================================
@@ -511,7 +512,7 @@ function renderEvents() {
     const photos = (ev.images || []).length;
     return `
       <div class="item">
-        <img class="thumb" src="${esc(thumb(ev.coverImage, 128, 96))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img referrerpolicy="no-referrer" class="thumb" src="${esc(thumb(ev.coverImage, 128, 96))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div>
           <div class="t">${esc(ev.title)}</div>
           <div class="m"><span class="pill blue">${esc(ev.eventType || "MAIN")}</span>${esc(fmtDT(ev.eventDate))}, ${esc(ev.location || "IIEST")}</div>
@@ -650,7 +651,7 @@ function renderHistory() {
       : "";
     return `
       <div class="item">
-        <img class="thumb" src="${esc(thumb(h.coverImage, 128, 96))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img referrerpolicy="no-referrer" class="thumb" src="${esc(thumb(h.coverImage, 128, 96))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div>
           <div class="t">${esc(h.title)}</div>
           <div class="m"><span class="pill blue">${esc(h.eventType || "MAIN")}</span>${h.featuredOnHome ? `<span class="pill open">On homepage</span>` : ""}${esc(fmtDate(h.eventDate))}, ${esc(h.location || "")}, ${claimed} of ${total} awards claimed, ${(h.images || []).length} gallery images</div>
@@ -703,8 +704,8 @@ async function saveHomeFeature() {
    unsaved picks (index.html?render reads them from sessionStorage).
    ========================================================================== */
 const HOME_MAX = 5;
-const home = { saved: [], loaded: false, rendered: null, view: "desktop" };
-const HOME_VIEWS = { desktop: [1440, 900], phone: [390, 844] };
+const home = { saved: [], savedEventPlain: false, looks: new Map(), copies: new Map(), loaded: false, rendered: null, view: "desktop" };
+const HOME_VIEWS = { desktop: [1440, 900], wide: [1440, 700], phone: [390, 844] };
 
 // Every cover and gallery photo, newest event first, each once.
 function homePool() {
@@ -715,28 +716,219 @@ function homePool() {
     .filter(({ src }) => src && !src.includes("via.placeholder.com") && !seen.has(src) && seen.add(src));
 }
 
+// A cut-out of a photo from another site uses a copy of it; copies: copy -> original.
+const originalOf = (src) => home.copies.get(src) || src;
+const chosenFor = (src) => homePhotos.get().find((u) => u === src || originalOf(u) === src);
+
+const lookOf = (src) => home.looks.get(src) || PhotoLook.clean();
+
 function homeDraft() {
   const pool = homePool();
-  return homePhotos.get().map((src) => ({
+  const photos = homePhotos.get().map((src) => ({
     src,
-    title: (pool.find((p) => p.src === src) || home.saved.find((p) => p.src === src))?.title || ""
+    look: lookOf(src),
+    title: (pool.find((p) => p.src === originalOf(src)) || home.saved.find((p) => p.src === src))?.title || ""
   }));
+  return { photos, eventPlain: $("#home-event-plain").checked };
+}
+
+// What the admin can change, as text, to tell saved, rendered and current apart.
+const homeKey = ({ photos, eventPlain }) => JSON.stringify([photos.map((p) => [p.src, PhotoLook.clean(p.look)]), !!eventPlain]);
+
+const lookButton = (src, i) => {
+  const { shape, tone, size, crop } = lookOf(src);
+  const about = [PhotoLook.SHAPES[shape], tone !== "auto" && PhotoLook.TONES[tone], crop && "Cropped", size !== 1 && `${size}×`].filter(Boolean).join(", ");
+  return `<button type="button" class="look-btn" data-look="${esc(src)}" data-i="${i}">Edit look<small>${esc(about)}</small></button>`;
+};
+
+/* ---------- Look editor: shape, colour, crop and size of one photo ---------- */
+const editor = { from: "", src: "", look: null, ratio: 0, turn: 0 };
+const CIRCLE_INKS = ["red", "yellow", "pink", "white", "yellow"]; // as in index.html
+
+// The biggest square in the photo, divided by the zoom, as parts of its width and height.
+const cropAt = (zoom, cx, cy) => {
+  const w = Math.min(1, 1 / editor.ratio) / zoom;
+  const h = Math.min(1, editor.ratio) / zoom;
+  const inside = (v, part) => Math.min(Math.max(v - part / 2, 0), 1 - part);
+  return { x: inside(cx, w), y: inside(cy, h), w, h };
+};
+const zoomOf = (crop) => Math.min(1, 1 / editor.ratio) / crop.w;
+const centreOf = (crop) => [crop.x + crop.w / 2, crop.y + crop.h / 2];
+
+function openLook(src, i) {
+  editor.from = editor.src = src;
+  editor.look = { ...lookOf(src) };
+  editor.ratio = 0;
+  $("#look-title").textContent = `Photo ${i + 1}`;
+  $("#look-pic").className = `pic ${CIRCLE_INKS[i]}`;
+  $("#look").showModal();
+  // Its proportions, needed for cropping.
+  const whole = new Image();
+  whole.referrerPolicy = "no-referrer";
+  whole.onload = () => { if (editor.from === src) { editor.ratio = whole.naturalWidth / whole.naturalHeight; paintCrop(); } };
+  whole.src = src.includes("res.cloudinary.com") ? src.replace("/upload/", "/upload/c_limit,w_400/") : src;
+  paintLook();
+}
+
+function paintCrop() {
+  const { look, ratio } = editor;
+  $("#look-zoom").disabled = !ratio;
+  $("#look-zoom").value = look.crop && ratio ? zoomOf(look.crop) : 1;
+  $("#look-zoom-out").textContent = look.crop ? "by hand" : "automatic";
+  $("#look-auto").disabled = !look.crop;
+}
+
+async function paintLook() {
+  const { look, src } = editor;
+  const set = (id, value) => $$(`#${id} [data-v]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === value)));
+  set("look-shapes", look.shape);
+  set("look-tones", look.tone);
+  $("#look-size").value = look.size;
+  $("#look-size-out").textContent = `${look.size}×`;
+  paintCrop();
+
+  const pic = $("#look-pic"), img = $("img", pic), stage = $("#look-stage"), status = $("#look-status"), done = $("#look-done");
+  const url = PhotoLook.url(src, look, 600);
+  const mine = ++editor.turn; // whatever was still loading no longer matters
+  const busy = (on) => { stage.classList.toggle("busy", on); done.disabled = on; };
+  const ready = "Drag the photo to choose the part that shows.";
+  if (img.getAttribute("src") === url) {
+    busy(false);
+    status.textContent = ready;
+    PhotoLook.apply(pic, look);
+    return;
+  }
+  busy(true);
+  status.textContent = look.shape === "person" ? "Cutting out the background. The first time can take up to a minute…" : "Loading…";
+  const ok = await photoReady(url, look.shape === "person", () => mine === editor.turn);
+  if (mine !== editor.turn) return;
+  if (!ok && look.shape === "person") {
+    toast("The background could not be removed from this photo.", "error");
+    look.shape = "circle";
+    paintLook();
+    return;
+  }
+  busy(false);
+  status.textContent = ok ? ready : "This photo could not be loaded.";
+  img.src = url;
+  PhotoLook.apply(pic, look);
+}
+
+// Only Cloudinary can remove a background, so a photo from anywhere else is copied there first.
+async function cutOut() {
+  if (!PhotoLook.canCutOut(editor.src)) {
+    const mine = ++editor.turn;
+    $("#look-stage").classList.add("busy");
+    $("#look-done").disabled = true;
+    $("#look-status").textContent = "Copying this photo to your media library…";
+    let copy;
+    try {
+      copy = (await api("/admin/media/import", { method: "POST", json: { url: editor.src } })).media;
+    } catch (e) {
+      if (mine === editor.turn) { toast(e.message, "error"); paintLook(); }
+      return;
+    }
+    if (mine !== editor.turn) return; // closed, or another choice was made meanwhile
+    home.copies.set(copy.url, editor.src);
+    editor.src = copy.url;
+  }
+  editor.look.shape = "person";
+  paintLook();
+}
+
+// Loads a photo. Cloudinary answers 423 while it is still removing a background, so ask again until it is done.
+async function photoReady(url, cutOut, wanted) {
+  for (const end = Date.now() + 90000; cutOut;) {
+    const res = await fetch(url, { referrerPolicy: "no-referrer" }).catch(() => null);
+    if (!wanted() || !res) return false;
+    if (res.ok) break;
+    if (res.status !== 423 || Date.now() > end) return false;
+    await new Promise((r) => setTimeout(r, 2000));
+    if (!wanted()) return false;
+  }
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.referrerPolicy = "no-referrer";
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
+}
+
+function initLookEditor() {
+  const dlg = $("#look"), stage = $("#look-stage"), size = $("#look-size"), zoom = $("#look-zoom");
+  const buttons = (names, dot) => Object.entries(names).map(([v, name]) => `<button type="button" class="btn sm" data-v="${v}">${dot(v)}${esc(name)}</button>`).join("");
+  $("#look-shapes").innerHTML = buttons(PhotoLook.SHAPES, () => "");
+  $("#look-tones").innerHTML = buttons(PhotoLook.TONES, (v) => PhotoLook.INKS[v] ? `<i style="--dot:${PhotoLook.INKS[v]}"></i>` : "");
+  size.min = PhotoLook.MIN;
+  size.max = PhotoLook.MAX;
+
+  const change = (part) => { Object.assign(editor.look, part); paintLook(); };
+  $("#look-shapes").addEventListener("click", (e) => {
+    const shape = e.target.closest("[data-v]")?.dataset.v;
+    if (!shape) return;
+    if (shape === "person") cutOut();
+    else change({ shape });
+  });
+  $("#look-tones").addEventListener("click", (e) => { const tone = e.target.closest("[data-v]")?.dataset.v; if (tone) change({ tone }); });
+  size.addEventListener("input", () => change({ size: Number(size.value) }));
+
+  const crop = () => editor.look.crop || cropAt(1, 0.5, 0.5);
+  zoom.addEventListener("input", () => change({ crop: cropAt(Number(zoom.value), ...centreOf(crop())) }));
+  $("#look-auto").addEventListener("click", () => change({ crop: null }));
+  // dx, dy: how far the photo moves, as parts of the frame.
+  const move = (from, dx, dy) => {
+    const [cx, cy] = centreOf(from);
+    change({ crop: cropAt(zoomOf(from), cx - dx * from.w, cy - dy * from.h) });
+  };
+  let drag = null;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !editor.ratio || drag) return;
+    stage.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, from: crop(), side: $("#look-pic").offsetWidth };
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (editor.look.crop || Math.hypot(dx, dy) > 4) move(drag.from, dx / drag.side, dy / drag.side);
+  });
+  ["pointerup", "pointercancel"].forEach((t) => stage.addEventListener(t, () => { drag = null; }));
+  stage.addEventListener("keydown", (e) => {
+    const by = { ArrowLeft: [-0.04, 0], ArrowRight: [0.04, 0], ArrowUp: [0, -0.04], ArrowDown: [0, 0.04] }[e.key];
+    if (!by || !editor.ratio) return;
+    e.preventDefault();
+    move(crop(), ...by);
+  });
+
+  $("#look-cancel").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => {
+    if (dlg.open) return; // this event comes late: the next photo may already be open
+    editor.turn++;
+    editor.from = editor.src = "";
+    drag = null;
+  });
+  $("#look-done").addEventListener("click", () => {
+    const { from, src } = editor;
+    home.looks.set(src, PhotoLook.clean(editor.look));
+    dlg.close();
+    homePhotos.set(homePhotos.get().map((u) => (u === from ? src : u))); // also redraws the thumbnails
+    $$("#home-photos [data-look]").find((b) => b.dataset.look === src)?.focus();
+  });
 }
 
 function renderHomePool() {
   if (!homePhotos) return;
   const pool = homePool();
-  const chosen = homePhotos.get();
   $("#home-pool").innerHTML = pool.length ? pool.map((p) => {
-    const on = chosen.includes(p.src);
+    const on = !!chosenFor(p.src);
     return `<button type="button" class="mi pick ${on ? "sel" : ""}" data-src="${esc(p.src)}" aria-pressed="${on}">
       <img src="${esc(thumb(p.src))}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer"><div class="info">${esc(p.title)}</div></button>`;
   }).join("") : `<div class="empty" style="grid-column:1/-1">${state.ready.history ? "No event photos yet." : "Loading…"}</div>`;
 }
 
 function updateHomeStatus() {
-  const now = JSON.stringify(homePhotos.get());
-  const changed = now !== JSON.stringify(home.saved.map((p) => p.src));
+  const now = homeKey(homeDraft());
+  const changed = now !== homeKey({ photos: home.saved, eventPlain: home.savedEventPlain });
   $("#home-save").disabled = !home.loaded || !changed;
   $("#home-status").textContent = !home.loaded ? "Saved photos not loaded."
     : (changed ? "Not saved yet." : home.saved.length ? "Live on the homepage." : "Automatic: newest event covers.")
@@ -746,9 +938,8 @@ function updateHomeStatus() {
 function onHomePhotosChange() {
   if (!homePhotos) return; // still being created
   // Keep the pool in place and only move its ticks, so it does not jump or lose focus.
-  const chosen = homePhotos.get();
   $$("#home-pool [data-src]").forEach((b) => {
-    const on = chosen.includes(b.dataset.src);
+    const on = !!chosenFor(b.dataset.src);
     b.classList.toggle("sel", on);
     b.setAttribute("aria-pressed", String(on));
   });
@@ -756,15 +947,19 @@ function onHomePhotosChange() {
 }
 
 async function loadHomePhotos() {
-  const { photos } = await api("/history/home-photos");
+  const { photos, eventPlain } = await api("/history/home-photos");
   home.saved = photos;
+  home.savedEventPlain = eventPlain === true;
+  home.looks = new Map(photos.map((p) => [p.src, PhotoLook.clean(p.look)]));
+  $("#home-event-plain").checked = home.savedEventPlain;
   home.loaded = true;
   homePhotos.set(photos.map((p) => p.src));
 }
 
 function toggleHomePhoto(src) {
   const chosen = homePhotos.get();
-  if (chosen.includes(src)) homePhotos.set(chosen.filter((u) => u !== src));
+  const picked = chosenFor(src);
+  if (picked) homePhotos.set(chosen.filter((u) => u !== picked));
   else if (chosen.length >= HOME_MAX) toast(`All ${HOME_MAX} circles are taken. Remove one first.`, "error");
   else homePhotos.set([...chosen, src]);
 }
@@ -781,7 +976,7 @@ function fitHomeFrame() {
 
 function renderHomepage() {
   sessionStorage.setItem("debsoc_home_draft", JSON.stringify(homeDraft()));
-  home.rendered = JSON.stringify(homePhotos.get());
+  home.rendered = homeKey(homeDraft());
   $("#home-render-box").classList.remove("hidden");
   fitHomeFrame();
   $("#home-frame").src = `../index.html?render=${Date.now()}`;
@@ -793,8 +988,9 @@ async function saveHomePhotos() {
   const btn = $("#home-save");
   btn.disabled = true;
   try {
-    const { photos } = await api("/admin/home-photos", { method: "PUT", json: { photos: homeDraft() } });
+    const { photos, eventPlain } = await api("/admin/home-photos", { method: "PUT", json: homeDraft() });
     home.saved = photos;
+    home.savedEventPlain = eventPlain === true;
     toast(photos.length ? "Homepage photos saved." : "Homepage is back to automatic photos.");
   } catch (err) {
     toast(err.message, "error");
@@ -1142,7 +1338,13 @@ function initDashboard() {
   histGallery = createImageField($("#hist-gallery"), { multiple: true, max: 12, onChange: updateHistoryPreview });
   histRte = createRichEditor($("#hist-rte"), { onChange: updateHistoryPreview, placeholder: "Flagship MUN, 3-day tournament concluded with over 200 delegates…" });
 
-  homePhotos = createImageField($("#home-photos"), { multiple: true, max: HOME_MAX, onChange: onHomePhotosChange });
+  homePhotos = createImageField($("#home-photos"), { multiple: true, max: HOME_MAX, onChange: onHomePhotosChange, footer: lookButton });
+  initLookEditor();
+  $("#home-photos").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-look]");
+    if (b) openLook(b.dataset.look, Number(b.dataset.i));
+  });
+  $("#home-event-plain").addEventListener("change", updateHomeStatus);
   renderHomePool();
   $("#home-pool").addEventListener("click", (e) => {
     const b = e.target.closest("[data-src]");

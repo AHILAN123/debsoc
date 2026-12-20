@@ -247,12 +247,22 @@ textarea{resize:vertical}
 button.mi{padding:0;border:0}
 .home-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .home-acts .muted{font-size:13px}
-.home-render-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.home-render-head h3{padding:0;margin:0}
-.home-render-head .btn[aria-pressed="true"]{background:var(--cream);color:#000}
-/* The page is laid out at a real screen size, then scaled to fit; admin.js sets --k, --w and --h */
-.home-frame{position:relative;width:calc(var(--w)*var(--k)*1px);height:calc(var(--h)*var(--k)*1px);margin:0 auto;overflow:hidden;border-radius:10px;outline:1px solid var(--line)}
-.home-frame iframe{position:absolute;top:0;left:0;width:calc(var(--w)*1px);height:calc(var(--h)*1px);border:0;transform:scale(var(--k));transform-origin:0 0}
+.home-check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:14px;cursor:pointer}
+.home-check input{width:20px;height:20px;accent-color:var(--blue)}
+.th .look-btn{display:block;width:100%;min-height:48px;padding:4px;background:#2d2d2d;border:0;border-top:1px solid var(--line);color:var(--cream);font-size:12px;font-weight:600;line-height:1.35;cursor:pointer}
+.th .look-btn:hover{background:#3a3a3a}
+.th .look-btn small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.look-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:20px;overflow:auto}
+.look-stage{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:#151515;border-radius:12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.look-stage:active{cursor:grabbing}
+.look-stage .pic{position:relative;width:calc(48% * var(--size,1));aspect-ratio:1}
+.look-stage.busy .pic{opacity:.35}
+.look-set{display:flex;flex-wrap:wrap;gap:8px}
+.look-set .btn[aria-pressed="true"]{background:var(--cream);color:#000}
+.look-set i{width:14px;height:14px;border-radius:50%;background:var(--dot);border:1px solid rgba(0,0,0,.4)}
+#look input[type=range]{display:block;width:100%;height:32px;margin-bottom:6px;accent-color:var(--blue)}
+#look output{color:var(--muted);font-weight:500}
+@media(max-width:640px){.look-body{grid-template-columns:1fr;padding:16px;gap:12px}.look-stage{max-width:260px;margin:0 auto}}
 
 /* ---------- Picker: bottom sheet on phones ---------- */
 dialog{background:var(--panel);color:var(--cream);border:1px solid var(--line);border-radius:16px;padding:0;width:min(880px,94vw);max-height:88vh;overflow:hidden}

@@ -36,18 +36,33 @@ export async function setHomeFeature(feature, actorId) {
 const PHOTOS_ACTION = 'HOME_PHOTOS';
 export const HOME_PHOTOS_MAX = 5;
 
-// [{ src, title }]; empty means the homepage picks them itself.
+// { photos: [{ src, title, look }], eventPlain }. No photos means the homepage picks them itself.
+// look: { shape, tone, size, crop }, see assets/js/photo-look.js. eventPlain: the event window's photo in real colour.
 export async function getHomePhotos() {
   const latest = await prisma.auditLog.findFirst({
     where: { action: PHOTOS_ACTION },
     orderBy: { createdAt: 'desc' },
     select: { metadata: true }
   });
-  return Array.isArray(latest?.metadata?.photos) ? latest.metadata.photos : [];
+  const saved = latest?.metadata;
+  return { photos: Array.isArray(saved?.photos) ? saved.photos : [], eventPlain: saved?.eventPlain === true };
 }
 
-export async function setHomePhotos(photos, actorId) {
+export async function setHomePhotos({ photos, eventPlain }, actorId) {
   await prisma.auditLog.create({
-    data: { actorId, action: PHOTOS_ACTION, targetId: photos.length ? 'custom' : DEFAULT, metadata: { photos } }
+    data: { actorId, action: PHOTOS_ACTION, targetId: photos.length ? 'custom' : DEFAULT, metadata: { photos, eventPlain } }
   });
+}
+
+// Keeps only known values, so the homepage never receives anything else. Same rules as clean() in photo-look.js.
+export function cleanLook(look) {
+  const { shape, tone, size, crop } = look && typeof look === 'object' ? look : {};
+  const parts = crop && typeof crop === 'object' ? [crop.x, crop.y, crop.w, crop.h] : [];
+  const cropped = parts.length === 4 && parts.every((v) => typeof v === 'number' && v >= 0 && v <= 1) && crop.w >= 0.02 && crop.h >= 0.02;
+  return {
+    shape: ['circle', 'torn', 'cut', 'person'].includes(shape) ? shape : 'circle',
+    tone: ['auto', 'red', 'yellow', 'pink', 'white', 'real'].includes(tone) ? tone : 'auto',
+    size: typeof size === 'number' && size > 0 ? Math.min(1.8, Math.max(0.6, size)) : 1,
+    crop: cropped ? { x: crop.x, y: crop.y, w: crop.w, h: crop.h } : null
+  };
 }

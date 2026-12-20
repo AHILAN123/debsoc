@@ -1,10 +1,10 @@
 /* Homepage round photos: they lean towards the mouse, can be grabbed and thrown, and bump into each other
    without overlapping, then spring back to their places. Physics: Matter.js (assets/js/vendor/).
-   Without this script, or with reduced motion on, the photos simply stay where index.css puts them. */
+   With reduced motion on, they only get their places: where index.css puts them, or spread out when the admin
+   dashboard made some of them bigger or another shape. */
 (() => {
   const group = document.querySelector('.pics');
-  if (!group || !window.Matter || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const { Engine, Bodies, Body, Composite } = Matter;
+  if (!group) return;
 
   // World units: 1000 = the group's width, so resizing the page needs no recalculation.
   const UNIT = 10;        // 1cqw
@@ -16,7 +16,6 @@
   const HELD = 0.0004;    // spring to the finger or mouse
   const canHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-  const engine = Engine.create({ gravity: { x: 0, y: 0 }, positionIterations: 12, velocityIterations: 8 });
   const pics = [...group.querySelectorAll('.pic')].map((el) => {
     el.querySelector('img').draggable = false;
     return { el, body: null, home: null, depth: Number(el.dataset.depth) * 12, held: null, up: false, seen: { x: 0, y: 0 } };
@@ -25,8 +24,68 @@
   // Places, sizes and edges all come from the page, so index.css stays in charge of the layout.
   const W = 1000;
   let edge = null; // the area the circles may use
-  let box = null;  // the welcome window, when it stands beside them
-  const measure = () => {
+  let boxes = [];  // the words and the welcome window, when they stand beside them
+  // Half a photo's width, plus something for shapes with corners.
+  const radius = ({ el }, unit) => (el.offsetWidth * unit) / 2 * (el.matches('.pic--torn,.pic--cut') ? 1.15 : el.matches('.pic--person') ? 1.06 : 1) + PAD;
+  const centre = ({ el }, unit) => ({ x: (el.offsetLeft + el.offsetWidth / 2) * unit, y: (el.offsetTop + el.offsetHeight / 2) * unit });
+
+  // Moves overlapping round items apart, out of the boxes and inside the edge. True when nothing touches any more.
+  const spread = (items, passes) => {
+    for (let pass = 0; pass < passes; pass++) {
+      let touching = false;
+      items.forEach((a, i) => items.slice(i + 1).forEach((b) => {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const far = Math.hypot(dx, dy) || 1;
+        const over = a.r + b.r - 2 - far;
+        if (over <= 0.01) return;
+        touching = true;
+        const share = b.mass / (a.mass + b.mass); // the lighter one moves more
+        a.x -= (dx / far) * over * share;
+        a.y -= (dy / far) * over * share;
+        b.x += (dx / far) * over * (1 - share);
+        b.y += (dy / far) * over * (1 - share);
+      }));
+      items.forEach((item) => {
+        const { r } = item;
+        let { x, y } = item;
+        boxes.forEach((box) => {
+          const dx = x - Math.min(Math.max(x, box.l), box.r);
+          const dy = y - Math.min(Math.max(y, box.t), box.b);
+          const far = Math.hypot(dx, dy);
+          if (far && far < r) { x += (dx / far) * (r - far); y += (dy / far) * (r - far); }
+        });
+        x = Math.min(Math.max(x, edge.l + r), edge.r - r);
+        y = Math.min(Math.max(y, edge.t + r), edge.b - r);
+        if (Math.abs(x - item.x) + Math.abs(y - item.y) < 0.01) return;
+        touching = true;
+        item.x = x;
+        item.y = y;
+      });
+      if (!touching) return true;
+    }
+    return false;
+  };
+
+  // Photos resized or reshaped in the admin dashboard: spreads them out, and shrinks all of them together if there is
+  // no room, so their sizes stay in proportion. Untouched circles keep the exact places from index.css.
+  const arrange = (unit) => {
+    pics.forEach(({ el }) => ['--fit', '--nx', '--ny'].forEach((name) => el.style.removeProperty(name)));
+    if (!pics.some(({ el }) => el.matches('.pic--torn,.pic--cut,.pic--person') || (parseFloat(el.style.getPropertyValue('--size')) || 1) !== 1)) return;
+    const start = pics.map((pic) => ({ ...centre(pic, unit), r: radius(pic, unit) - PAD }));
+    for (let fit = 1; fit > 0.3; fit -= 0.03) {
+      const items = start.map(({ x, y, r }) => ({ x, y, r: r * fit + PAD + 5, mass: r * r }));
+      if (!spread(items, 300) && fit > 0.34) continue;
+      pics.forEach(({ el }, i) => {
+        el.style.setProperty('--fit', fit.toFixed(2));
+        el.style.setProperty('--nx', ((items[i].x - start[i].x) / UNIT).toFixed(3));
+        el.style.setProperty('--ny', ((items[i].y - start[i].y) / UNIT).toFixed(3));
+      });
+      return;
+    }
+  };
+
+  const look = () => {
     const unit = W / group.clientWidth;
     const origin = group.getBoundingClientRect();
     const area = (el) => {
@@ -36,14 +95,28 @@
     const poster = area(group.closest('.poster'));
     const win = document.querySelector('.win-welcome');
     const beside = getComputedStyle(win).position === 'absolute';
-    edge = { l: poster.l + 8, t: -45, r: poster.r - 8, b: beside ? poster.b - 4 : group.clientHeight * unit + 15 };
-    box = beside ? area(win) : null;
+    edge = { l: poster.l + 8, t: beside ? poster.t + 8 : -45, r: poster.r - 8, b: beside ? poster.b - 4 : group.clientHeight * unit + 15 };
+    boxes = beside ? [win, ...document.querySelectorAll('.wordmark,.stage-label')].map(area) : [];
+    arrange(unit);
+    return unit;
+  };
 
+  if (!window.Matter || matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    look();
+    group.addEventListener('looks', look);
+    addEventListener('resize', look);
+    document.fonts?.ready.then(look);
+    return;
+  }
+
+  const { Engine, Bodies, Body, Composite } = Matter;
+  const engine = Engine.create({ gravity: { x: 0, y: 0 }, positionIterations: 12, velocityIterations: 8 });
+  const measure = () => {
+    const unit = look();
     Composite.clear(engine.world);
     pics.forEach((pic) => {
-      const r = (pic.el.offsetWidth * unit) / 2;
-      pic.home = { x: pic.el.offsetLeft * unit + r, y: pic.el.offsetTop * unit + r };
-      pic.body = Bodies.circle(pic.home.x, pic.home.y, (r + PAD) * (pic.up ? GROW : 1), { restitution: 0.5, friction: 0, frictionStatic: 0, frictionAir: 0.13, slop: 0.5, inertia: Infinity });
+      pic.home = centre(pic, unit);
+      pic.body = Bodies.circle(pic.home.x, pic.home.y, radius(pic, unit) * (pic.up ? GROW : 1), { restitution: 0.5, friction: 0, frictionStatic: 0, frictionAir: 0.13, slop: 0.5, inertia: Infinity });
     });
     const wall = (l, t, r, b) => Bodies.rectangle((l + r) / 2, (t + b) / 2, r - l, b - t, { isStatic: true, restitution: 0.5, friction: 0 });
     const far = 400;
@@ -51,7 +124,7 @@
       ...pics.map(({ body }) => body),
       wall(edge.l - far, edge.t - far, edge.r + far, edge.t), wall(edge.l - far, edge.b, edge.r + far, edge.b + far),
       wall(edge.l - far, edge.t - far, edge.l, edge.b + far), wall(edge.r, edge.t - far, edge.r + far, edge.b + far),
-      ...(box ? [wall(box.l, box.t, box.r, box.b)] : [])
+      ...boxes.map((box) => wall(box.l, box.t, box.r, box.b))
     ]);
   };
   measure();
@@ -68,36 +141,9 @@
 
   // The engine lets hard-pressed circles sink into each other a little; this moves them fully apart.
   const separate = () => {
-    for (let pass = 0; pass < 30; pass++) {
-      let touching = false;
-      pics.forEach(({ body: a }, i) => pics.slice(i + 1).forEach(({ body: b }) => {
-        const dx = b.position.x - a.position.x;
-        const dy = b.position.y - a.position.y;
-        const far = Math.hypot(dx, dy) || 1;
-        const over = a.circleRadius + b.circleRadius - 2 - far;
-        if (over <= 0) return;
-        touching = true;
-        const share = b.mass / (a.mass + b.mass); // the lighter one moves more
-        Body.translate(a, { x: (-dx / far) * over * share, y: (-dy / far) * over * share });
-        Body.translate(b, { x: (dx / far) * over * (1 - share), y: (dy / far) * over * (1 - share) });
-      }));
-      pics.forEach(({ body }) => {
-        const r = body.circleRadius;
-        let { x, y } = body.position;
-        if (box) {
-          const dx = x - Math.min(Math.max(x, box.l), box.r);
-          const dy = y - Math.min(Math.max(y, box.t), box.b);
-          const far = Math.hypot(dx, dy);
-          if (far && far < r) { x += (dx / far) * (r - far); y += (dy / far) * (r - far); }
-        }
-        x = Math.min(Math.max(x, edge.l + r), edge.r - r);
-        y = Math.min(Math.max(y, edge.t + r), edge.b - r);
-        if (Math.abs(x - body.position.x) + Math.abs(y - body.position.y) < 0.01) return;
-        touching = true;
-        Body.translate(body, { x: x - body.position.x, y: y - body.position.y });
-      });
-      if (!touching) return;
-    }
+    const items = pics.map(({ body }) => ({ x: body.position.x, y: body.position.y, r: body.circleRadius, mass: body.mass }));
+    spread(items, 30);
+    pics.forEach(({ body }, i) => Body.translate(body, { x: items[i].x - body.position.x, y: items[i].y - body.position.y }));
   };
 
   const tick = (time) => {
@@ -200,6 +246,7 @@
     wake();
   });
   document.fonts?.ready.then(() => { measure(); wake(); });
+  group.addEventListener('looks', () => { measure(); wake(); }); // sent by index.html when the photos are in
 
   if (canHover) {
     const stage = document.querySelector('.stage');

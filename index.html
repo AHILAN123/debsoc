@@ -80,7 +80,8 @@
   </script>
   -->
   <link rel="stylesheet" href="assets/css/components/cutout-letters.css">
-  <link rel="stylesheet" href="assets/css/pages/index.css?v=38">
+  <link rel="stylesheet" href="assets/css/components/photo-shapes.css">
+  <link rel="stylesheet" href="assets/css/pages/index.css?v=41">
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
@@ -345,6 +346,7 @@
       });
     })();
   </script>
+  <script src="assets/js/photo-look.js"></script>
   <script>
     /* The becon.exe window shows the event or archive chosen in the admin dashboard.
        The markup above is the default, kept when nothing is chosen or the API is unreachable. */
@@ -452,7 +454,7 @@
       const COVERS_KEY = 'debsoc_home_covers';
       const circles = [...document.querySelectorAll('.pic')].map((el) => {
         const img = el.querySelector('img');
-        return { el, img, className: el.className, src: img.getAttribute('src'), alt: img.alt, style: img.style.cssText };
+        return { el, img, cutout: el.classList.contains('cutout'), src: img.getAttribute('src'), alt: img.alt, style: img.style.cssText };
       });
       const photosOf = (event) => [event.coverImage, ...(Array.isArray(event.images) ? event.images : [])]
         .filter((src) => typeof src === 'string' && src.trim() && !src.includes('via.placeholder.com'));
@@ -478,30 +480,41 @@
         img.src = src;
       });
 
+      // The event window's photo: real colour or duotone, as chosen in the dashboard.
+      const PLAIN_KEY = 'debsoc_home_event_plain';
+      const setEventPlain = (plain) => parts.photo.classList.toggle('is-plain', plain);
+
       let round = 0;
       const fillCircles = async (covers) => {
         const mine = ++round;
         const queue = [...covers];
-        // Each circle asks for a square sharp enough for its size on this screen, in steps of 200px.
-        const next = (circle) => {
+        // Each circle asks for a photo sharp enough for its size on this screen.
+        const next = async (circle) => {
           const cover = queue.shift();
           if (!cover) return null;
-          const side = Math.min(1000, Math.max(200, Math.ceil(circle.el.offsetWidth * Math.min(devicePixelRatio || 1, 2) / 200) * 200));
-          return { title: cover.title, src: cover.src.startsWith('https://res.cloudinary.com/') ? cover.src.replace('/image/upload/', `/image/upload/c_fill,g_auto,w_${side},h_${side},q_auto,f_auto/`) : cover.src };
+          const look = PhotoLook.clean(cover.look);
+          const now = (name) => parseFloat(circle.el.style.getPropertyValue(name)) || 1;
+          const side = circle.el.offsetWidth / now('--size') / now('--fit') * look.size * Math.min(devicePixelRatio || 1, 2);
+          // A cut-out that is not ready yet shows as a plain circle this time.
+          for (const shape of look.shape === 'person' ? ['person', 'circle'] : [look.shape]) {
+            const src = PhotoLook.url(cover.src, { ...look, shape }, side);
+            if (await load(src)) return { title: cover.title, src, look: { ...look, shape } };
+          }
+          return next(circle);
         };
         await Promise.all(circles.map(async (circle) => {
-          let cover = next(circle);
-          while (cover && !(await load(cover.src))) cover = next(circle);
+          const cover = await next(circle);
           if (mine !== round) return;
           const src = cover ? cover.src : circle.src;
+          if (circle.img.getAttribute('src') !== src) circle.img.style.cssText = cover ? '' : circle.style;
+          PhotoLook.apply(circle.el, cover ? cover.look : PhotoLook.clean());
           if (circle.img.getAttribute('src') === src) return;
-          circle.el.className = circle.className;
-          if (cover) circle.el.classList.remove('cutout');
-          circle.img.style.cssText = cover ? '' : circle.style;
+          circle.el.classList.toggle('cutout', !cover && circle.cutout);
           circle.img.alt = cover ? cover.title : circle.alt;
           circle.img.referrerPolicy = 'no-referrer';
           circle.img.src = src;
         }));
+        if (mine === round) document.querySelector('.pics').dispatchEvent(new Event('looks'));
       };
 
       const getJSON = (url) => fetch(url).then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
@@ -515,11 +528,16 @@
           try { localStorage.setItem(KEY, JSON.stringify(event)); } catch { /* storage unavailable */ }
         })
         .catch((error) => console.error('Featured event failed to load:', error));
+      try { if (!rendering) setEventPlain(localStorage.getItem(PLAIN_KEY) === '1'); } catch { /* storage unavailable */ }
       const pickedReady = rendering
-        ? Promise.resolve().then(() => JSON.parse(sessionStorage.getItem('debsoc_home_draft')) || [])
-        : getJSON('/api/history/home-photos').then(({ photos }) => photos);
+        ? Promise.resolve().then(() => JSON.parse(sessionStorage.getItem('debsoc_home_draft')) || { photos: [] })
+        : getJSON('/api/history/home-photos');
       const picked = pickedReady
-        .then((photos) => photos.map(({ src, title }) => ({ src, title: title || 'A DebSoc event' })))
+        .then(({ photos, eventPlain }) => {
+          setEventPlain(eventPlain === true);
+          try { if (!rendering) localStorage.setItem(PLAIN_KEY, eventPlain === true ? '1' : '0'); } catch { /* storage unavailable */ }
+          return photos.map(({ src, title, look }) => ({ src, title: title || 'A DebSoc event', look: PhotoLook.clean(look) }));
+        })
         .catch((error) => { console.error('Picked photos failed to load:', error); return []; });
       // The covers wait for the window, so its own event never appears in a circle first.
       Promise.all([getJSON('/api/history'), picked, featuredReady])
@@ -536,7 +554,7 @@
     })();
   </script>
   <script src="assets/js/vendor/matter-0.20.0.min.js" defer></script>
-  <script src="assets/js/hero-pics.js" defer></script>
+  <script src="assets/js/hero-pics.js?v=3" defer></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/footer.js"></script>
   <script src="assets/js/nav.js"></script>

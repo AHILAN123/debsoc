@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#000000">
   <title>Admin Dashboard — DebSoc IIEST</title>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../assets/css/components/photo-shapes.css">
   <link rel="stylesheet" href="admin.css">
   <link rel="stylesheet" href="../assets/css/components/photo-editor.css">
   <link rel="stylesheet" href="../assets/css/components/cutout-letters.css">
@@ -178,7 +179,9 @@
       <div class="card" style="margin-bottom:18px">
         <span class="lbl">Photos to keep</span>
         <div id="home-photos"></div>
-        <p class="hint">In order: 1 big red, 2 yellow, 3 pink, 4 white, 5 small yellow. Empty places are filled with the newest event covers.</p>
+        <p class="hint">Edit look, under each photo, changes its shape, colour, crop and size.</p>
+        <p class="hint">In order: 1 big red, 2 yellow, 3 pink, 4 white, 5 small yellow. Photos never overlap: if big ones need room, all of them shrink a little. Empty places are filled with the newest event covers.</p>
+        <label class="home-check"><input type="checkbox" id="home-event-plain"> Event poster on the right: real colour, no duotone</label>
         <div class="home-acts">
           <button type="button" id="home-render" class="btn">Render</button>
           <button type="button" id="home-save" class="btn primary" disabled>Save to homepage</button>
@@ -192,6 +195,7 @@
           <h3>Render</h3>
           <div>
             <button type="button" class="btn sm" data-view="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" class="btn sm" data-view="wide" aria-pressed="false">Wide</button>
             <button type="button" class="btn sm" data-view="phone" aria-pressed="false">Phone</button>
           </div>
         </div>
@@ -275,9 +279,33 @@
     </div>
   </dialog>
 
+  <dialog id="look" aria-labelledby="look-title">
+    <div class="dlg">
+      <header><span id="look-title">Edit look</span>
+        <span><button type="button" class="btn sm" id="look-cancel">Cancel</button>
+        <button type="button" class="btn sm primary" id="look-done">Done</button></span></header>
+      <div class="look-body">
+        <div>
+          <div class="look-stage" id="look-stage" tabindex="0" role="group" aria-label="Photo. Drag, or use the arrow keys, to choose the part that shows."><div class="pic" id="look-pic"><span class="tone"><img alt="" draggable="false" referrerpolicy="no-referrer"></span></div></div>
+          <p class="hint" id="look-status" role="status"></p>
+        </div>
+        <div>
+          <div class="field"><span class="lbl">Shape</span><div class="look-set" id="look-shapes"></div></div>
+          <div class="field"><span class="lbl">Colour</span><div class="look-set" id="look-tones"></div></div>
+          <div class="field"><label class="lbl" for="look-zoom">Crop <output id="look-zoom-out"></output></label>
+            <input type="range" id="look-zoom" min="1" max="4" step="0.05">
+            <button type="button" class="btn sm" id="look-auto">Automatic crop</button></div>
+          <div class="field" style="margin:0"><label class="lbl" for="look-size">Size <output id="look-size-out"></output></label>
+            <input type="range" id="look-size" step="0.1"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <footer>DebSoc IIEST Admin Console &copy; 2026</footer>
   <script src="../assets/js/photo-editor.js"></script>
   <script src="../assets/js/cutout-letters.js"></script>
+  <script src="../assets/js/photo-look.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

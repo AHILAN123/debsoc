@@ -81,18 +81,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
    arrangement for phones (here) and one for desktop further down.
    assets/js/hero-pics.js adds the mouse, throwing and bumping, and keeps them from covering each other. */
 .pics{position:relative;aspect-ratio:.9;container-type:inline-size}
-.pic{position:absolute;left:calc(var(--x) * 1cqw);top:calc(var(--y) * 1cqw);width:calc(var(--d) * 1cqw);aspect-ratio:1;overflow:hidden;isolation:isolate;background:var(--ink);border-radius:50%}
-.pic img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);transform:scale(var(--zoom,1.12));transform-origin:var(--at,50% 50%)}
-/* Duotone: the grey photo multiplied onto the colour behind it, so white turns into that colour and black stays black. */
-.tone{position:relative;display:block;overflow:hidden;mix-blend-mode:multiply}
-.tone img{display:block;filter:grayscale(1) brightness(1.3) contrast(1.15)}
-.pic .tone{position:absolute;inset:0}
+/* --D is the circle's own size, --L and --T its place. --size comes from the admin dashboard; --fit, --nx and --ny from
+   hero-pics.js, which shrinks and moves resized photos just enough that they do not overlap.
+   Shapes and duotone: assets/css/components/photo-shapes.css. */
+.pic{--L:calc(var(--x) * 1cqw);--T:calc(var(--y) * 1cqw);--D:calc(var(--d) * 1cqw);--S:calc(var(--size,1) * var(--fit,1));position:absolute;left:calc(var(--L) + var(--D) * (1 - var(--S)) / 2 + var(--nx,0) * 1cqw);top:calc(var(--T) + var(--D) * (1 - var(--S)) / 2 + var(--ny,0) * 1cqw);width:calc(var(--D) * var(--S));aspect-ratio:1}
 .pic{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:scale .25s cubic-bezier(.23,1,.32,1)}
 .pic img{-webkit-user-drag:none}
 /* Under the mouse or finger: a little bigger, and in its real colours */
 .pic.is-up{z-index:1;scale:1.07}
 :is(.pic.is-up,.pic:hover,.becon-photo:hover) .tone{mix-blend-mode:normal}
 :is(.pic.is-up,.pic:hover,.becon-photo:hover) .tone img{filter:none}
+.is-plain .print{background-image:none}
 .pic.is-held{cursor:grabbing}
 .pic.cutout img{object-fit:contain;object-position:50% 100%;transform:none}
 .pic:nth-child(1){--x:0;--y:0;--d:60}
@@ -100,10 +99,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .pic:nth-child(3){--x:49.5;--y:42;--d:50}
 .pic:nth-child(4){--x:1.5;--y:62.5;--d:39}
 .pic:nth-child(5){--x:40;--y:88;--d:22}
-.pic.red{--ink:#f0412f}
-.pic.yellow{--ink:var(--yellow)}
-.pic.pink{--ink:#ff7eb6}
-.pic.white{--ink:#fafafa}
 @media (prefers-reduced-motion:no-preference){
   .pic{animation:pic-in .5s cubic-bezier(.23,1,.32,1) var(--wait) backwards,pic-float var(--time) ease-in-out var(--wait) infinite alternate}
 }
@@ -221,20 +216,23 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
 /* ---------- Desktop (900px up, including zoomed or scaled laptops) ----------
    One fixed picture, 1440 x 900 with the taskbar, that only ever gets bigger or smaller. Nothing is rearranged for
    short, wide or zoomed windows. Every size is a number of --u: one pixel of that picture on this screen.
-   Wider windows get the same picture with more black around the poster; the event panel stays on the right edge. */
+   Wider windows have room to spare beside it: there the circles grow and spread out to fill it, smoothly, up to
+   415 extra pixels (--wide: one of those, per pixel of the picture). --dx, --dy and --dd are how far each circle moves
+   and grows by then; they were checked to keep clear of each other and the text at every width in between. */
 @media (min-width:900px){
   .page-home{--u:max(.4px,min(100vw / 1440,100svh / 900))}
-  .stage{--side:max(0px,calc((100vw - 1440 * var(--u)) / 2));--left:calc(var(--side) + 40 * var(--u));max-width:none;height:calc(832 * var(--u))}
+  .stage{--extra:max(0px,100vw - 1440 * var(--u));--wide:min(var(--extra) / 415,var(--u));--side:calc((var(--extra) - 415 * var(--wide)) / 2);--left:calc(var(--side) + 40 * var(--u));max-width:none;height:calc(832 * var(--u))}
 
   .poster{right:calc(427.5 * var(--u));overflow:hidden}
   .wordmark{top:calc(41.6 * var(--u));bottom:auto;left:var(--left);font-size:calc(124.8 * var(--u));text-shadow:calc(10 * var(--u)) calc(10 * var(--u)) 0 var(--red)}
   .stage-label{top:calc(188 * var(--u));bottom:auto;left:var(--left);font-size:calc(21.4 * var(--u))}
   .pics{position:absolute;top:calc(249.6 * var(--u));left:calc(var(--side) + 315.8 * var(--u));width:calc(657.7 * var(--u));aspect-ratio:1.2}
-  .pic:nth-child(1){--x:0;--y:0;--d:56}
-  .pic:nth-child(2){--x:58.5;--y:0;--d:41}
-  .pic:nth-child(3){--x:62;--y:45;--d:38}
+  .pic{--L:calc(var(--x) * 1cqw + var(--dx,0) * var(--wide));--T:calc(var(--y) * 1cqw + var(--dy,0) * var(--wide));--D:calc(var(--d) * 1cqw + var(--dd,0) * var(--wide))}
+  .pic:nth-child(1){--x:0;--y:0;--d:56;--dx:17;--dd:82}
+  .pic:nth-child(2){--x:58.5;--y:0;--d:41;--dx:119;--dy:-214;--dd:110} /* up beside DEBSOC */
+  .pic:nth-child(3){--x:62;--y:45;--d:38;--dx:256;--dy:-140;--dd:150}
   .pic:nth-child(4){--x:-32;--y:47;--d:36} /* under the welcome window */
-  .pic:nth-child(5){--x:31;--y:55.2;--d:28}
+  .pic:nth-child(5){--x:31;--y:55.2;--d:28;--dx:249;--dy:-22;--dd:24}
 
   .win-welcome{top:calc(249.6 * var(--u));left:var(--left);width:calc(248 * var(--u));border-width:calc(2 * var(--u))}
   .win-welcome .win-bar{min-height:calc(26 * var(--u));padding:0 calc(10 * var(--u));font-size:calc(13 * var(--u))}

@@ -36,7 +36,7 @@ router.get('/history', async (req, res) => {
 // GET /api/history/home-photos - Photos picked for the homepage circles; an empty list means automatic.
 router.get('/history/home-photos', async (req, res) => {
   try {
-    res.json({ photos: await getHomePhotos() });
+    res.json(await getHomePhotos());
   } catch (error) {
     console.error('Error fetching homepage photos:', error);
     res.status(500).json({ error: 'Failed to retrieve the homepage photos.' });
