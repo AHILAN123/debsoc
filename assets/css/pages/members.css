@@ -1,0 +1,16 @@
+/* members.html */
+.find{display:flex;gap:10px;margin-top:26px}
+.find input{flex:1;min-width:0;min-height:52px;padding:0 16px;border:1px solid #857e70;border-radius:0;background:var(--raise);color:var(--cream);font:19px 'Source Serif 4',Georgia,serif}
+.find input::placeholder{color:#a39d90;opacity:1}
+.find .btn{min-height:52px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:0 32px}
+.m-card{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.m-head{display:flex;align-items:center;gap:14px;min-height:48px;text-decoration:none}
+.m-avatar{flex:none;display:grid;place-items:center;width:44px;height:44px;overflow:hidden;background:#33302b;color:var(--cream);font-size:16px}
+.m-avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.m-head:hover .m-avatar img{filter:none}
+.m-name{flex:1;min-width:0;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.m-user{flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft);font-size:15px}
+.m-links{display:flex;flex-wrap:wrap;gap:0 16px;padding-left:58px;font-size:15px;color:var(--soft)}
+.m-links a{display:inline-flex;align-items:center;min-height:32px}
+[hidden]{display:none!important}

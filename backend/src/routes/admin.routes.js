@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import multer from 'multer';
 import { body, param } from 'express-validator';
 import prisma from '../config/db.js';
-import { getHomeFeature, getHomeFeatureId, setHomeFeature } from '../utils/homeFeature.js';
+import { getHomeFeature, getHomeFeatureId, setHomeFeature, getHomePhotos, setHomePhotos, HOME_PHOTOS_MAX } from '../utils/homeFeature.js';
 import cloudinary from '../config/cloudinary.js';
 import { verifyToken } from '../middlewares/auth.middleware.js';
 import { requireAdmin } from '../middlewares/authorize.js';
@@ -55,11 +55,12 @@ const cleanImages = (list) => (Array.isArray(list) ? list : [])
   .map((u) => u.trim())
   .slice(0, 24);
 
-// Where an image URL is currently referenced (event covers/galleries, archive covers/galleries)
+// Where an image URL is currently referenced (event covers/galleries, archive covers/galleries, homepage circles)
 async function findMediaUsage(publicId) {
-  const [events, archives] = await Promise.all([
+  const [events, archives, homePhotos] = await Promise.all([
     prisma.event.findMany({ select: { title: true, coverImage: true, images: true } }),
-    prisma.history.findMany({ select: { title: true, coverImage: true, images: true } })
+    prisma.history.findMany({ select: { title: true, coverImage: true, images: true } }),
+    getHomePhotos()
   ]);
   const usage = [];
   events.forEach((e) => {
@@ -70,6 +71,7 @@ async function findMediaUsage(publicId) {
       usage.push({ type: 'archive', title: h.title });
     }
   });
+  if (homePhotos.some((p) => p.src.includes(publicId))) usage.push({ type: 'homepage', title: 'Homepage photos' });
   return usage;
 }
 
@@ -329,6 +331,22 @@ router.put('/home-feature', [
   } catch (e) {
     console.error('Home feature error:', e);
     res.status(500).json({ error: 'Failed to update the homepage event.' });
+  }
+});
+
+// 7c. Photos for the homepage circles, in order: { photos: [{ src, title }] }. An empty list restores the automatic choice.
+router.put('/home-photos', async (req, res) => {
+  const list = req.body?.photos;
+  const valid = Array.isArray(list) && list.length <= HOME_PHOTOS_MAX &&
+    list.every((p) => typeof p?.src === 'string' && /^https?:\/\/\S+$/.test(p.src) && p.src.length <= 1000);
+  if (!valid) return res.status(400).json({ error: `Send up to ${HOME_PHOTOS_MAX} photos with http(s) image URLs.` });
+  const photos = list.map((p) => ({ src: p.src, title: typeof p.title === 'string' ? p.title.slice(0, 200) : '' }));
+  try {
+    await setHomePhotos(photos, req.user.id);
+    res.json({ photos });
+  } catch (e) {
+    console.error('Home photos error:', e);
+    res.status(500).json({ error: 'Failed to update the homepage photos.' });
   }
 });
 

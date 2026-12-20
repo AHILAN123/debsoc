@@ -1,0 +1,38 @@
+/* The homepage's desktop windows, for committees.html and winners.html.
+   Same values as .win in pages/index.css. Load after scrapbook.css. */
+@font-face{font-family:"Press Start 2P";src:url("../fonts/press-start-2p-v16-latin-regular.woff2") format("woff2");font-display:swap}
+body.win-page{--black:#151515;--cream:#ebe5d6;--red:#c4231a;--yellow:#ffdf5e;--pixel:"Press Start 2P","Courier New",monospace;background:var(--black)}
+.win-page .desk{background:var(--black);color:var(--cream);padding:48px 0 88px}
+.win-page .desk :focus-visible{outline-color:var(--yellow)}
+.shell{max-width:1208px;margin:0 auto;padding:0 28px}
+.shell .ttl{font-size:46px}
+.shell .lead{max-width:60ch;margin:14px 0 36px!important}
+.win{min-width:0;background:var(--black);border:2px solid var(--cream);box-shadow:8px 8px 0 var(--red)}
+.win-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding:7px 12px;color:var(--black);background:var(--cream);font:12px/1.5 var(--pixel)}
+.win-bar h2{margin:0;font:inherit}
+.win-controls{display:flex;flex:none;gap:6px}
+.win-controls i{display:block;width:18px;height:18px;border:2px solid currentColor}
+.win h3{margin:0;color:var(--yellow);font:12px/1.5 var(--pixel)}
+.link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.link:hover{color:var(--yellow)}
+.shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:2px solid var(--cream)}
+
+/* questions, with a photo window beside them */
+.lower{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:56px}
+.ask{padding:8px 24px 16px}
+.ask details{border-bottom:2px solid var(--cream)}
+.ask summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:56px;padding:12px;font-weight:600;line-height:1.35;list-style:none;cursor:pointer}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary::after{content:"+";flex:none;color:var(--yellow);font:14px/1 var(--pixel)}
+.ask details[open] summary{background:var(--red)}
+.ask details[open] summary::after{content:"-"}
+.ask details p{max-width:66ch;padding:12px 12px 0;font-size:17px;line-height:1.6}
+.ask details p:last-child{padding-bottom:18px}
+.ask a{color:inherit;text-underline-offset:4px}
+.ask a:hover{color:var(--yellow)}
+.ask .after{padding:14px 12px 0}
+.photo p{padding:12px 20px 10px}
+@media(max-width:860px){.win-page .desk{padding:36px 0 64px}
+.shell{padding:0 26px 0 18px}
+.lower{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:40px}
+.ask{padding:4px 12px 12px}}

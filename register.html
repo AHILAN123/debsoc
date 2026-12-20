@@ -7,76 +7,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Access — DebSoc IIEST Shibpur</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/press-start-2p-v16-latin-regular.woff2" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;display=swap">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/scrapbook.css">
   <link rel="stylesheet" href="assets/css/pages/register.css">
+  <script src="assets/js/scrapbook.js"></script>
+  <link rel="stylesheet" href="assets/css/components/nav.css">
+  <link rel="stylesheet" href="assets/css/components/footer.css">
 
-<link rel="stylesheet" href="assets/css/editorial.css">
 </head>
 
-<body
- class="editorial-page">
-  
-
-  <!-- Main Container -->
-<main id="rg" data-state="signin">
-  <div class="rg-grid">
-
-    <div class="rg-intro">
-      <p class="rg-kicker">DebSoc Access</p>
-      <p class="rg-join">Join<br>DebSoc</p>
-      <p class="rg-lead">First years welcome. No experience needed. Make an account once, then register for events from any page.</p>
-      <ul class="rg-ticks">
-        <li>Register for events and tournaments</li>
-        <li>Get your own DebSoc handle and profile page</li>
-      </ul>
-    </div>
-
-    <div class="rg-main">
-    <div class="auth-window" id="rg-window">
-
-      <div class="auth-titlebar">
-        <span>DEBSOC ACCESS</span>
-
-        <div class="auth-titlebar-right" aria-hidden="true">
-          <span class="window-button">_</span>
-          <span class="window-button">□</span>
-          <span class="window-button">×</span>
-        </div>
-      </div>
-
-      <div class="auth-menubar">
-        <span>File</span>
-        <span>Account</span>
-        <span>Help</span>
-      </div>
-
-      <div class="auth-body">
-
+<body class="scrap-page">
+<main class="desk" id="rg" data-state="signin"><div class="wrap">
+<section class="left">
+<p class="ttl join"><span class="cut"><span class="sr">Join</span><img class="first" src="assets/fonts/letters/let_UJ.png" width="87" height="116" alt="" style="height: 62px; transform: rotate(-5deg)"><span aria-hidden="true">oin</span></span> <span class="cut"><span class="sr">DebSoc</span><img class="first" src="assets/fonts/letters/let_UD.png" width="89" height="114" alt="" style="height: 58px; transform: rotate(4deg)"><span aria-hidden="true">eb</span><img class="first" src="assets/fonts/letters/let_US.png" width="107" height="119" alt="" style="height: 58px; transform: rotate(-3deg)"><span aria-hidden="true">oc</span></span></p>
+<p class="lead">First years welcome. No experience needed. Make an account once, then register for events from any page.</p>
+<div class="sheet" id="rg-window"><span class="tape" aria-hidden="true" style="left: 42%; top: -13px; transform: rotate(-2deg)"></span>
         <div class="rg-tabs" role="tablist" aria-label="Sign in or create an account">
           <button type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="auth-panel">Sign in</button>
           <button type="button" role="tab" id="tab-create" aria-selected="false" aria-controls="auth-panel" tabindex="-1">Create account</button>
         </div>
-
+<div class="env" aria-hidden="true"><span class="e-back"></span><span class="e-letter"><i></i><i></i><i></i></span><span class="e-front"></span><span class="e-flap"></span><span class="e-stamp"><img src="assets/images/brand/debsoc-logo.webp" width="640" height="640" alt=""></span></div>
         <div id="auth-panel" role="tabpanel" aria-labelledby="tab-signin">
-
         <div class="auth-heading">
           <p class="rg-kicker" id="page-kicker"></p>
-
           <h1 id="page-title">Welcome back</h1>
-
           <p id="page-subtitle">
             Sign in with the email you registered with.
           </p>
         </div>
-
         <div id="auth-alert" class="auth-alert hidden" role="alert"></div>
-
         <form id="register-form" class="auth-form">
-
           <div id="field-displayName" class="auth-field">
             <label for="reg-displayName">Full Name</label>
             <input
@@ -87,7 +48,6 @@
               class="auth-input"
             >
           </div>
-
           <div id="field-username" class="auth-field">
             <label for="reg-username">DebSoc Handle</label>
             <input
@@ -100,7 +60,6 @@
             >
             <p class="rg-help" id="handle-help">Your profile will live at debsociiests.in/profile?u=<span id="handle-preview">your_handle</span></p>
           </div>
-
           <div id="field-email" class="auth-field">
             <label for="reg-email">Email Address</label>
             <input
@@ -111,7 +70,6 @@
               class="auth-input"
             >
           </div>
-
           <div id="field-password" class="auth-field">
             <label for="reg-password">Password</label>
             <div class="rg-pass">
@@ -125,7 +83,6 @@
             <button type="button" class="rg-show" data-for="reg-password" aria-pressed="false">Show<span class="rg-sr"> password</span></button>
             </div>
           </div>
-
           <div id="field-otp" class="auth-field hidden">
             <label for="reg-otp">6-Digit OTP</label>
             <div class="rg-code">
@@ -141,7 +98,6 @@
             <span class="rg-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </div>
           </div>
-
           <a
             href="#"
             id="forgot-password-link"
@@ -149,7 +105,6 @@
           >
             Forgot password?
           </a>
-
           <button
             type="submit"
             id="submit-btn"
@@ -157,18 +112,13 @@
           >
             Complete Registration
           </button>
-
           <div class="rg-code-links">
             <button type="button" class="rg-textbtn" data-resend>Resend code</button>
             <button type="button" class="rg-textbtn" data-back>Wrong email? Go back</button>
           </div>
-
         </form>
-
         <form id="forgot-password-form" class="auth-form hidden">
-
           <div id="forgot-password-alert" class="auth-alert hidden" role="alert"></div>
-
           <div id="field-forgot-email" class="auth-field">
             <label for="forgot-email">Email Address</label>
             <input
@@ -178,7 +128,6 @@
               class="auth-input"
             >
           </div>
-
           <div id="field-forgot-otp" class="auth-field hidden">
             <label for="forgot-otp">Verification Code</label>
             <div class="rg-code">
@@ -194,7 +143,6 @@
             <span class="rg-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </div>
           </div>
-
           <div id="field-forgot-newpassword" class="auth-field hidden">
             <label for="forgot-newpassword">New Password</label>
             <div class="rg-pass">
@@ -207,7 +155,6 @@
             <button type="button" class="rg-show" data-for="forgot-newpassword" aria-pressed="false">Show<span class="rg-sr"> password</span></button>
             </div>
           </div>
-
           <button
             type="submit"
             id="forgot-submit-btn"
@@ -215,12 +162,10 @@
           >
             Send Reset Code
           </button>
-
           <div class="rg-code-links">
             <button type="button" class="rg-textbtn" data-resend>Resend code</button>
             <button type="button" class="rg-textbtn" data-back>Wrong email? Go back</button>
           </div>
-
           <button
             type="button"
             id="back-to-login-btn"
@@ -228,14 +173,11 @@
           >
             ← Back to Sign In
           </button>
-
         </form>
-
         <div class="auth-bottom">
           <span id="toggle-text">
             New here?
           </span>
-
           <button
             id="toggle-mode-btn"
             type="button"
@@ -244,12 +186,9 @@
             Sign In
           </button>
         </div>
-
         </div>
-      </div>
-    </div>
-
-    <section class="rg-card" aria-labelledby="card-name">
+</div>
+<section class="rg-card sheet" aria-labelledby="card-name">
       <p class="rg-kicker">You're in</p>
       <h2 id="card-name">Welcome</h2>
       <p>Your DebSoc profile is ready. Pick up where you left off.</p>
@@ -259,18 +198,20 @@
       </div>
       <button type="button" class="rg-textbtn" id="card-other">Use another account</button>
     </section>
-    </div>
-
-    <div class="rg-art" aria-hidden="true">
-      <figure class="rg-circle"><img src="assets/images/events/freshers.webp" alt="" width="1266" height="785" loading="lazy" decoding="async"></figure>
-      <figure class="rg-photo rg-photo-a"><img src="assets/images/events/members-at-event.webp" alt="" width="1280" height="963" loading="lazy" decoding="async"></figure>
-      <figure class="rg-photo rg-photo-b"><img src="assets/images/history/2026-1.webp" alt="" width="3264" height="1836" loading="lazy" decoding="async"></figure>
-      <p class="rg-sticker">SINCE<b>2009</b></p>
-    </div>
-
-  </div>
-</main>
-
+</section>
+<section class="right" aria-label="Your delegate pass">
+<figure class="pic" style="left: 0; top: 34px; width: 47%; height: 250px; --r: -6deg; --d: 0.1s"><img src="assets/images/events/becon/highlights-10.webp" width="1462" height="975" alt="A delegate reads her speech into a microphone" style="object-position: 45% 40%" decoding="async"><span class="tape" aria-hidden="true" style="left: 34%; top: -12px; transform: rotate(5deg)"></span></figure>
+<figure class="pic" style="right: 0; top: 330px; width: 52%; height: 236px; --r: 5deg; --d: 0.2s"><img src="assets/images/events/becon/highlights-03.webp" width="1462" height="975" alt="Delegates hold up their placards at BECON 2026" style="object-position: 50% 90%" decoding="async"><span class="tape" aria-hidden="true" style="right: 20%; top: -13px; transform: rotate(-6deg)"></span></figure>
+<figure class="pic" style="right: 3%; top: 0; width: 36%; height: 190px; --r: 4deg; --d: 0.3s"><img src="assets/images/events/becon/highlights-09.webp" width="1462" height="975" alt="DISEC delegates draft a resolution around a laptop" style="object-position: 50% 70%" decoding="async"><span class="tape" aria-hidden="true" style="left: 30%; top: -12px; transform: rotate(-4deg)"></span></figure>
+<div class="scrap"><img class="first" src="assets/fonts/letters/let_UA.png" width="107" height="123" alt="" style="height: 44px; transform: rotate(-6deg)"><p><span class="sr">A</span>rguing at IIEST Shibpur since 2009.</p></div>
+<div class="pass" id="pass"><span class="strap" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+<div class="card"><div class="head"><img src="assets/images/brand/debsoc-logo.webp" alt="" width="38" height="38"><span>The Debating Society<br>IIEST Shibpur</span></div>
+<p class="kind">Delegate pass</p>
+<div class="name" id="pass-name" aria-hidden="true"></div>
+<p class="at" id="pass-handle">@your_handle</p>
+<span class="stamp" aria-hidden="true">Admitted</span></div>
+<div class="stub"><span>Entry stub</span><div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+</section></div></main>
 
   <script src="assets/js/auth-page.js"></script>
   <script src="assets/js/register-ui.js"></script>

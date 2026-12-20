@@ -1,6 +1,6 @@
 import express from 'express';
 import prisma from '../config/db.js';
-import { getHomeFeature } from '../utils/homeFeature.js';
+import { getHomeFeature, getHomePhotos } from '../utils/homeFeature.js';
 
 const router = express.Router();
 
@@ -30,6 +30,16 @@ router.get('/history', async (req, res) => {
   } catch (error) {
     console.error('Error fetching history:', error);
     res.status(500).json({ error: 'Failed to retrieve archive history.' });
+  }
+});
+
+// GET /api/history/home-photos - Photos picked for the homepage circles; an empty list means automatic.
+router.get('/history/home-photos', async (req, res) => {
+  try {
+    res.json({ photos: await getHomePhotos() });
+  } catch (error) {
+    console.error('Error fetching homepage photos:', error);
+    res.status(500).json({ error: 'Failed to retrieve the homepage photos.' });
   }
 });
 

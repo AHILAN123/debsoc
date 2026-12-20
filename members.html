@@ -19,29 +19,6 @@
   <meta name="twitter:description" content="Member directory of DebSoc IIEST Shibpur: find members of the Debating Club of IIEST who have an account on this site.">
   <meta name="twitter:image" content="https://debsociiests.in/assets/images/brand/debsoc-logo.jpg">
   <link rel="icon" href="favicon.ico">
-  <script>try { if (localStorage.getItem("debsoc_profile_theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/pages/profile.css">
-  <style>
-    .m-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 3px; background: var(--gd); }
-    .m-card { display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--g); box-shadow: inset 1px 1px 0 #ececec; min-width: 0; }
-    .m-head { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--ink); text-decoration: none; }
-    .m-head:hover .m-name, .m-head:focus-visible .m-name { text-decoration: underline; }
-    .m-links { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 12px var(--sans); }
-    .m-links a { color: var(--blue); }
-    .m-nolinks { font: 12px var(--sans); color: #666; }
-    .m-avatar { flex: none; width: 44px; height: 44px; display: grid; place-items: center; overflow: hidden; border: 2px inset #fff; background: #fff; font: 700 14px var(--mono); color: var(--blue); }
-    .m-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .m-name { display: block; font: 700 14px var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .m-user { display: block; font: 12px var(--mono); color: #444; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .m-empty { padding: 14px; }
-    [data-theme="dark"] .m-nolinks { color: #aaa; }
-    [data-theme="dark"] .m-user { color: #bbb; }
-  </style>
-  <link rel="stylesheet" href="assets/css/placard.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -76,65 +53,22 @@
   </script>
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Source+Serif+4:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/board.css">
+  <link rel="stylesheet" href="assets/css/pages/members.css">
 </head>
-<body>
-  <div class="profile-shell">
-    <div class="win profile-hero">
-
-      <div class="tb">
-        <span>DebSoc Explorer, Members</span>
-        <span class="tb-actions"><span class="wbtns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>&times;</i></span></span>
-      </div>
-
-      <div class="stack">
-        <div class="row menu" role="group" aria-label="Members links">
-          <div class="cell"><a href="index.html">Home</a></div>
-          <div class="cell"><a href="history.html">archive</a></div>
-          <div class="cell"><a href="members.html">members</a></div>
-        </div>
-
-        <form id="members-search-form" class="url">
-          <button type="submit" aria-label="Search members"><span>Search</span></button>
-          <div class="cell">
-            <label class="field">
-              <span>find://</span>
-              <input id="members-search-input" placeholder="name or username" aria-label="Search members" autocomplete="off">
-            </label>
-          </div>
-        </form>
-
-        <div id="members-status" class="cell">Loading members...</div>
-        <div id="members-grid" class="m-grid hidden"></div>
-      </div>
-    </div>
-  </div>
-
-<section class="pl-notes pl-tone-auto" id="pl-notes" aria-labelledby="pl-notes-title">
-  <div class="pl-wrap">
-    <header class="pl-head">
-      <p class="pl-kicker">From the floor</p>
-      <h2 class="pl-title" id="pl-notes-title">Before you sign up</h2>
-    </header>
-    <div class="pl-stack">
-      <details class="pl-card">
-        <summary>Who can become a member of DebSoc?</summary>
-        <div class="pl-a">
-          <p>DebSoc is the Debating Club of IIEST Shibpur, and it inducts new members each year through Disputation. First years are especially encouraged. This directory lists people who have an account on this site.</p>
-          <svg class="pl-pen" viewBox="0 0 84 22" aria-hidden="true" focusable="false"><path d="M2 14c8-12 14 6 22-4s10-6 16 2 12 4 18-6 12 4 24-2"/></svg>
-        </div>
-      </details>
-      <details class="pl-card">
-        <summary>Do I need experience to join?</summary>
-        <div class="pl-a">
-          <p>No. Most members arrive with no debate or public speaking background. Sessions are set up to bring newcomers up to speed, and the <a href="resources.html">handbook</a> covers the basics.</p>
-          <svg class="pl-pen" viewBox="0 0 84 22" aria-hidden="true" focusable="false"><path d="M3 8c10 8 14-6 24 2s14 8 22-2 16 6 30 0"/><path d="M30 18c14-3 28-2 46-6"/></svg>
-        </div>
-      </details>
-    </div>
-    <p class="pl-handbook"><a href="resources.html">New to debate or MUN? Start with the handbook &rarr;</a></p>
-  </div>
-</section>
-
+<body class="board">
+<main class="bd">
+<section class="sec"><div class="top"><h1 class="big">Who said that?</h1><p>Everyone with a DebSoc account.</p></div>
+<form id="members-search-form" class="find" role="search"><input id="members-search-input" placeholder="Type a name or handle" aria-label="Search members" autocomplete="off"><button class="btn big" type="submit">Search</button></form></section>
+<div class="rule"><section class="sec" aria-label="Members"><p id="members-status" class="soft" role="status">Loading members...</p><div id="members-grid" class="people" hidden></div></section></div>
+<div class="rule"><section class="sec qa" id="pl-notes" aria-labelledby="qa-title"><h2 class="big" id="qa-title">Before you sign up</h2>
+<details><summary>Who can become a member of DebSoc?</summary><p>DebSoc is the Debating Club of IIEST Shibpur, and it inducts new members each year through Disputation. First years are especially encouraged. This directory lists people who have an account on this site.</p></details>
+<details><summary>Do I need experience to join?</summary><p>No. Most members arrive with no debate or public speaking background. Sessions are set up to bring newcomers up to speed, and the <a href="resources.html">handbook</a> covers the basics.</p></details>
+<p class="after"><a href="resources.html">New to debate or MUN? Start with the handbook</a></p></section></div>
+</main>
   <script>
     (function () {
       var API = "/api";
@@ -157,31 +91,31 @@
 
       function render(users, q) {
         if (!users.length) {
-          grid.classList.add("hidden");
-          status.classList.remove("hidden");
+          grid.hidden = true;
+          status.hidden = false;
           status.textContent = q ? 'No members match "' + q + '".' : "No members yet.";
           return;
         }
-        status.classList.add("hidden");
-        grid.classList.remove("hidden");
+        status.hidden = true;
+        grid.hidden = false;
         grid.innerHTML = users.map(function (u) {
           var img = safeImg(u.profileImage);
           var links = (Array.isArray(u.socialLinks) ? u.socialLinks : []).filter(function (l) { return l && safeImg(l.url); }).slice(0, 4);
           var linkHtml = links.length
             ? links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label || "Link") + '</a>'; }).join("")
-            : '<span class="m-nolinks">no links yet</span>';
+            : "";
           return '<div class="m-card">' +
             '<a class="m-head" href="profile.html?u=' + encodeURIComponent(u.username) + '">' +
-            '<span class="m-avatar">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : esc(initials(u.displayName))) + '</span>' +
-            '<span style="min-width:0"><span class="m-name">' + esc(u.displayName) + '</span><span class="m-user">@' + esc(u.username) + '</span></span></a>' +
-            '<div class="m-links">' + linkHtml + '</div></div>';
+            '<span class="m-avatar big">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : esc(initials(u.displayName))) + '</span>' +
+            '<span class="m-name big">' + esc(u.displayName) + '</span><span class="m-user">@' + esc(u.username) + '</span></a>' +
+            (linkHtml ? '<div class="m-links">' + linkHtml + '</div>' : "") + '</div>';
         }).join("");
       }
 
       function load(q) {
         var mine = ++seq;
-        status.classList.remove("hidden");
-        grid.classList.add("hidden");
+        status.hidden = false;
+        grid.hidden = true;
         status.textContent = "Loading members...";
         fetch(API + "/users?limit=100" + (q ? "&q=" + encodeURIComponent(q) : ""))
           .then(function (r) {
@@ -195,7 +129,7 @@
             return r.json();
           })
           .then(function (d) { if (mine === seq) render(d.users || [], q); })
-          .catch(function (e) { if (mine === seq) { status.classList.remove("hidden"); grid.classList.add("hidden"); status.textContent = e.message; } });
+          .catch(function (e) { if (mine === seq) { status.hidden = false; grid.hidden = true; console.error(e); status.innerHTML = 'The directory could not load right now. Try again in a moment, or <a href="team.html">meet the team</a>.'; } });
       }
 
       function syncUrl(q) {
@@ -213,7 +147,7 @@
       load(initial.trim());
     })();
   </script>
-  <script src="assets/js/footer.js"></script>
-  <script src="assets/js/nav.js"></script>
+<script src="assets/js/footer.js"></script>
+<script src="assets/js/nav.js"></script>
 </body>
 </html>

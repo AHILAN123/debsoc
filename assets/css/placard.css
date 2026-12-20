@@ -128,7 +128,7 @@
 
 .pl-card > summary {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
   gap: 0 14px;
   padding: 18px 56px 18px 34px;
@@ -142,17 +142,10 @@
 }
 .pl-card > summary::-webkit-details-marker { display: none; }
 .pl-card > summary::marker { content: ""; }
-.pl-card > summary::before {
-  content: counter(pl-n, decimal-leading-zero);
-  text-shadow: none;
-  color: var(--pl-red-ink);
-  font-size: .72em;
-  letter-spacing: .1em;
-}
 .pl-card > summary::after {
   content: "+";
   text-shadow: none;
-  grid-column: 3;
+  grid-column: 2;
   color: var(--pl-red-ink);
   font-size: 1.1em;
   line-height: 1;

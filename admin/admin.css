@@ -243,6 +243,17 @@ textarea{resize:vertical}
 .mi.sel{outline:3px solid var(--blue);outline-offset:-3px}
 .mi.sel::after{content:"\2713";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
 
+/* ---------- Homepage photos and render ---------- */
+button.mi{padding:0;border:0}
+.home-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.home-acts .muted{font-size:13px}
+.home-render-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.home-render-head h3{padding:0;margin:0}
+.home-render-head .btn[aria-pressed="true"]{background:var(--cream);color:#000}
+/* The page is laid out at a real screen size, then scaled to fit; admin.js sets --k, --w and --h */
+.home-frame{position:relative;width:calc(var(--w)*var(--k)*1px);height:calc(var(--h)*var(--k)*1px);margin:0 auto;overflow:hidden;border-radius:10px;outline:1px solid var(--line)}
+.home-frame iframe{position:absolute;top:0;left:0;width:calc(var(--w)*1px);height:calc(var(--h)*1px);border:0;transform:scale(var(--k));transform-origin:0 0}
+
 /* ---------- Picker: bottom sheet on phones ---------- */
 dialog{background:var(--panel);color:var(--cream);border:1px solid var(--line);border-radius:16px;padding:0;width:min(880px,94vw);max-height:88vh;overflow:hidden}
 dialog::backdrop{background:rgba(0,0,0,.72)}

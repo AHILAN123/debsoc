@@ -18,10 +18,6 @@
   <meta name="twitter:title" content="Photo Gallery, DebSoc IIEST Shibpur">
   <meta name="twitter:description" content="Photo gallery of the Debating Club of IIEST Shibpur, from 2013 to BECON MUN 2026: sessions, debates, MUN delegations and events.">
   <meta name="twitter:image" content="https://debsociiests.in/assets/images/brand/debsoc-logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Gochi+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/content.css">
-  <link rel="stylesheet" href="assets/css/placard.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,307 +52,112 @@
   </script>
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Source+Serif+4:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/board.css">
+  <link rel="stylesheet" href="assets/css/pages/gallery.css">
 </head>
-
-<body class="gallery-page">
-
-
-
-<header class="history-masthead">
-  <div class="history-masthead-inner">
-    <p class="history-kicker">The DebSoc photo archive</p>
-    <h1>Gallery<br><span>in session.</span></h1>
-    <p class="history-intro">Moments, memories, and the people behind the debate.</p>
-  </div>
-</header>
-
-<div class="gallery-filter gallery-chips" id="gallery-filter" role="group" aria-label="Filter gallery by year">
-  <button type="button" class="gallery-chip" data-filter="all" aria-pressed="true">All photos</button>
-  <button type="button" class="gallery-chip" data-filter="becon" aria-pressed="false">BECON</button>
-  <button type="button" class="gallery-chip" data-filter="2026" aria-pressed="false">2026</button>
-  <button type="button" class="gallery-chip" data-filter="2025" aria-pressed="false">2025</button>
-  <button type="button" class="gallery-chip" data-filter="2024" aria-pressed="false">2024</button>
-  <button type="button" class="gallery-chip" data-filter="2023" aria-pressed="false">2023</button>
-  <button type="button" class="gallery-chip" data-filter="earlier" aria-pressed="false">2013 &ndash; 2020</button>
-</div>
-
-<main id="gallery-feed" class="history-feed">
-
-  <div class="year-group visible" data-group="becon">
-    <div class="year-label">
-      <span class="year-label-text">BECON 2026</span>
-      <div class="year-label-line"></div>
-      <span class="year-label-count">8 photos</span>
-    </div>
-    <div class="photo-grid has-many" id="grid-becon">
-      <div class="photo-item" data-src="assets/images/events/becon/highlights-01.webp"><img src="assets/images/events/becon/highlights-01.webp" alt="BECON 2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/events/becon/highlights-02.webp"><img src="assets/images/events/becon/highlights-02.webp" alt="BECON 2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/events/becon/highlights-03.webp"><img src="assets/images/events/becon/highlights-03.webp" alt="BECON 2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/events/becon/highlights-04.webp"><img src="assets/images/events/becon/highlights-04.webp" alt="BECON 2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/events/becon/highlights-05.webp"><img src="assets/images/events/becon/highlights-05.webp" alt="BECON 2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/events/becon/highlights-06.webp"><img src="assets/images/events/becon/highlights-06.webp" alt="BECON 2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/events/becon/highlights-07.webp"><img src="assets/images/events/becon/highlights-07.webp" alt="BECON 2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/events/becon/highlights-08.webp"><img src="assets/images/events/becon/highlights-08.webp" alt="BECON 2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-    </div>
-  </div>
-
-  <div class="year-group visible" data-group="2026">
-    <div class="year-label">
-      <span class="year-label-text">2026</span>
-      <div class="year-label-line"></div>
-      <span class="year-label-count">4 photos</span>
-    </div>
-    <div class="photo-grid has-many">
-      <div class="photo-item" data-src="assets/images/history/2026-1.webp"><img src="assets/images/history/2026-1.webp" alt="2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2026-2.webp"><img src="assets/images/history/2026-2.webp" alt="2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2026-3.webp"><img src="assets/images/history/2026-3.webp" alt="2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2026-4.webp"><img src="assets/images/history/2026-4.webp" alt="2026" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-    </div>
-  </div>
-
-  <div class="year-group visible" data-group="2025">
-    <div class="year-label">
-      <span class="year-label-text">2025</span>
-      <div class="year-label-line"></div>
-      <span class="year-label-count">4 photos</span>
-    </div>
-    <div class="photo-grid has-many">
-      <div class="photo-item" data-src="assets/images/history/2025-1.webp"><img src="assets/images/history/2025-1.webp" alt="2025" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2025-2.webp"><img src="assets/images/history/2025-2.webp" alt="2025" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2025-3.webp"><img src="assets/images/history/2025-3.webp" alt="2025" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2025-4.webp"><img src="assets/images/history/2025-4.webp" alt="2025" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-    </div>
-  </div>
-
-  <div class="year-group visible" data-group="2024">
-    <div class="year-label">
-      <span class="year-label-text">2024</span>
-      <div class="year-label-line"></div>
-      <span class="year-label-count">2 photos</span>
-    </div>
-    <div class="photo-grid">
-      <div class="photo-item" data-src="assets/images/history/2024-1.webp"><img src="assets/images/history/2024-1.webp" alt="2024" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2024-2.webp"><img src="assets/images/history/2024-2.webp" alt="2024" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-    </div>
-  </div>
-
-  <div class="year-group visible" data-group="2023">
-    <div class="year-label"><span class="year-label-text">2023</span><div class="year-label-line"></div><span class="year-label-count">1 photo</span></div>
-    <div class="photo-grid"><div class="photo-item" data-src="assets/images/history/2023-1.webp"><img src="assets/images/history/2023-1.webp" alt="2023" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div></div>
-  </div>
-
-  <div class="year-group visible" data-group="2020">
-    <div class="year-label"><span class="year-label-text">2020</span><div class="year-label-line"></div><span class="year-label-count">2 photos</span></div>
-    <div class="photo-grid">
-      <div class="photo-item" data-src="assets/images/history/2020-1.webp"><img src="assets/images/history/2020-1.webp" alt="2020" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2020-2.webp"><img src="assets/images/history/2020-2.webp" alt="2020" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-    </div>
-  </div>
-
-  <div class="year-group visible" data-group="2019">
-    <div class="year-label"><span class="year-label-text">2019</span><div class="year-label-line"></div><span class="year-label-count">2 photos</span></div>
-    <div class="photo-grid">
-      <div class="photo-item" data-src="assets/images/history/2019-1.webp"><img src="assets/images/history/2019-1.webp" alt="2019" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2019-2.webp"><img src="assets/images/history/2019-2.webp" alt="2019" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-    </div>
-  </div>
-
-  <div class="year-group visible" data-group="2018">
-    <div class="year-label"><span class="year-label-text">2018</span><div class="year-label-line"></div><span class="year-label-count">2 photos</span></div>
-    <div class="photo-grid">
-      <div class="photo-item" data-src="assets/images/history/2018-1.webp"><img src="assets/images/history/2018-1.webp" alt="2018" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2018-2.webp"><img src="assets/images/history/2018-2.webp" alt="2018" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-    </div>
-  </div>
-
-  <div class="year-group visible" data-group="2017">
-    <div class="year-label"><span class="year-label-text">2017</span><div class="year-label-line"></div><span class="year-label-count">1 photo</span></div>
-    <div class="photo-grid"><div class="photo-item" data-src="assets/images/history/2017-1.webp"><img src="assets/images/history/2017-1.webp" alt="2017" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div></div>
-  </div>
-
-  <div class="year-group visible" data-group="2016">
-    <div class="year-label"><span class="year-label-text">2016</span><div class="year-label-line"></div><span class="year-label-count">2 photos</span></div>
-    <div class="photo-grid">
-      <div class="photo-item" data-src="assets/images/history/2016-1.webp"><img src="assets/images/history/2016-1.webp" alt="2016" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-      <div class="photo-item" data-src="assets/images/history/2016-2.webp"><img src="assets/images/history/2016-2.webp" alt="2016" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div>
-    </div>
-  </div>
-
-  <div class="year-group visible" data-group="2015">
-    <div class="year-label"><span class="year-label-text">2015</span><div class="year-label-line"></div><span class="year-label-count">1 photo</span></div>
-    <div class="photo-grid"><div class="photo-item" data-src="assets/images/history/2015-1.webp"><img src="assets/images/history/2015-1.webp" alt="2015" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div></div>
-  </div>
-
-  <div class="year-group visible" data-group="2014">
-    <div class="year-label"><span class="year-label-text">2014</span><div class="year-label-line"></div><span class="year-label-count">1 photo</span></div>
-    <div class="photo-grid"><div class="photo-item" data-src="assets/images/history/2014-1.webp"><img src="assets/images/history/2014-1.webp" alt="2014" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div></div>
-  </div>
-
-  <div class="year-group visible" data-group="2013">
-    <div class="year-label"><span class="year-label-text">2013</span><div class="year-label-line"></div><span class="year-label-count">1 photo</span></div>
-    <div class="photo-grid"><div class="photo-item" data-src="assets/images/history/2013-1.webp"><img src="assets/images/history/2013-1.webp" alt="2013" loading="lazy"><div class="photo-item-overlay"><div class="photo-item-expand"><svg width="14" height="14" stroke="white" stroke-width="2.2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div></div></div>
-  </div>
-
+<body class="board">
+<main class="bd">
+<header class="sec evidence"><div class="top"><h1 class="big">Evidence</h1><p>People mid-sentence, 2013 to 2026.</p></div>
+<div class="chips" role="group" aria-label="Filter photos by year"><button type="button" class="chip big" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip big" data-filter="becon" aria-pressed="false">BECON</button><button type="button" class="chip big" data-filter="2026" aria-pressed="false">2026</button><button type="button" class="chip big" data-filter="2025" aria-pressed="false">2025</button><button type="button" class="chip big" data-filter="2024" aria-pressed="false">2024</button><button type="button" class="chip big" data-filter="2023" aria-pressed="false">2023</button><button type="button" class="chip big" data-filter="earlier" aria-pressed="false">2013&ndash;2020</button></div></header>
+<div class="wall all" id="wall">
+<figure class="shot wide" data-group="becon" style="--r:1.499"><button type="button" aria-label="View BECON 2026 photo 1 full screen"><img src="assets/images/events/becon/highlights-05.webp" alt="BECON 2026" width="1462" height="975"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.499"><button type="button" aria-label="View BECON 2026 photo 2 full screen"><img src="assets/images/events/becon/highlights-01.webp" alt="BECON 2026" width="1462" height="975" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.728"><button type="button" aria-label="View BECON 2026 photo 3 full screen"><img src="assets/images/events/becon/highlights-02.webp" alt="BECON 2026" width="1462" height="846" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.499"><button type="button" aria-label="View BECON 2026 photo 4 full screen"><img src="assets/images/events/becon/highlights-03.webp" alt="BECON 2026" width="1462" height="975" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.499"><button type="button" aria-label="View BECON 2026 photo 5 full screen"><img src="assets/images/events/becon/highlights-04.webp" alt="BECON 2026" width="1462" height="975" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.499"><button type="button" aria-label="View BECON 2026 photo 6 full screen"><img src="assets/images/events/becon/highlights-06.webp" alt="BECON 2026" width="1462" height="975" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.881"><button type="button" aria-label="View BECON 2026 photo 7 full screen"><img src="assets/images/events/becon/highlights-07.webp" alt="BECON 2026" width="1591" height="846" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.844"><button type="button" aria-label="View BECON 2026 photo 8 full screen"><img src="assets/images/events/becon/highlights-08.webp" alt="BECON 2026" width="1560" height="846" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.499"><button type="button" aria-label="View BECON 2026 photo 9 full screen"><img src="assets/images/events/becon/highlights-09.webp" alt="BECON 2026" width="1462" height="975" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.499"><button type="button" aria-label="View BECON 2026 photo 10 full screen"><img src="assets/images/events/becon/highlights-10.webp" alt="BECON 2026" width="1462" height="975" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.333"><button type="button" aria-label="View BECON 2026 photo 11 full screen"><img src="assets/images/events/becon/highlights-11.webp" alt="BECON 2026" width="1280" height="960" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="becon" style="--r:1.778"><button type="button" aria-label="View BECON 2026 photo 12 full screen"><img src="assets/images/events/becon/highlights-12.webp" alt="BECON 2026" width="1280" height="720" loading="lazy"></button><figcaption>BECON 2026</figcaption></figure>
+<figure class="shot" data-group="2026" style="--r:1.778"><button type="button" aria-label="View 2026 photo 13 full screen"><img src="assets/images/history/2026-1.webp" srcset="assets/images/history/2026-1-900.webp 900w, assets/images/history/2026-1.webp 3264w" sizes="(max-width: 700px) 92vw, 600px" alt="2026" width="3264" height="1836" loading="lazy"></button><figcaption>2026</figcaption></figure>
+<figure class="shot" data-group="2026" style="--r:1.333"><button type="button" aria-label="View 2026 photo 14 full screen"><img src="assets/images/history/2026-2.webp" srcset="assets/images/history/2026-2-900.webp 900w, assets/images/history/2026-2.webp 1600w" sizes="(max-width: 700px) 92vw, 600px" alt="2026" width="1600" height="1200" loading="lazy"></button><figcaption>2026</figcaption></figure>
+<figure class="shot" data-group="2026" style="--r:1.333"><button type="button" aria-label="View 2026 photo 15 full screen"><img src="assets/images/history/2026-3.webp" srcset="assets/images/history/2026-3-900.webp 900w, assets/images/history/2026-3.webp 1600w" sizes="(max-width: 700px) 92vw, 600px" alt="2026" width="1600" height="1200" loading="lazy"></button><figcaption>2026</figcaption></figure>
+<figure class="shot" data-group="2026" style="--r:1.333"><button type="button" aria-label="View 2026 photo 16 full screen"><img src="assets/images/history/2026-4.webp" srcset="assets/images/history/2026-4-900.webp 900w, assets/images/history/2026-4.webp 1600w" sizes="(max-width: 700px) 92vw, 600px" alt="2026" width="1600" height="1200" loading="lazy"></button><figcaption>2026</figcaption></figure>
+<figure class="shot" data-group="2025" style="--r:1.111"><button type="button" aria-label="View 2025 photo 17 full screen"><img src="assets/images/history/2025-1.webp" alt="2025" width="800" height="720" loading="lazy"></button><figcaption>2025</figcaption></figure>
+<figure class="shot" data-group="2025" style="--r:1.333"><button type="button" aria-label="View 2025 photo 18 full screen"><img src="assets/images/history/2025-2.webp" srcset="assets/images/history/2025-2-900.webp 900w, assets/images/history/2025-2.webp 1280w" sizes="(max-width: 700px) 92vw, 600px" alt="2025" width="1280" height="960" loading="lazy"></button><figcaption>2025</figcaption></figure>
+<figure class="shot" data-group="2025" style="--r:1.333"><button type="button" aria-label="View 2025 photo 19 full screen"><img src="assets/images/history/2025-3.webp" alt="2025" width="1600" height="1200" loading="lazy"></button><figcaption>2025</figcaption></figure>
+<figure class="shot" data-group="2025" style="--r:1.333"><button type="button" aria-label="View 2025 photo 20 full screen"><img src="assets/images/history/2025-4.webp" alt="2025" width="1600" height="1200" loading="lazy"></button><figcaption>2025</figcaption></figure>
+<figure class="shot" data-group="2024" style="--r:1.570"><button type="button" aria-label="View 2024 photo 21 full screen"><img src="assets/images/history/2024-1.webp" srcset="assets/images/history/2024-1-900.webp 900w, assets/images/history/2024-1.webp 1160w" sizes="(max-width: 700px) 92vw, 600px" alt="2024" width="1160" height="739" loading="lazy"></button><figcaption>2024</figcaption></figure>
+<figure class="shot" data-group="2024" style="--r:1.503"><button type="button" aria-label="View 2024 photo 22 full screen"><img src="assets/images/history/2024-2.webp" srcset="assets/images/history/2024-2-900.webp 900w, assets/images/history/2024-2.webp 1512w" sizes="(max-width: 700px) 92vw, 600px" alt="2024" width="1512" height="1006" loading="lazy"></button><figcaption>2024</figcaption></figure>
+<figure class="shot" data-group="2023" style="--r:1.325"><button type="button" aria-label="View 2023 photo 23 full screen"><img src="assets/images/history/2023-1.webp" srcset="assets/images/history/2023-1-900.webp 900w, assets/images/history/2023-1.webp 1600w" sizes="(max-width: 700px) 92vw, 600px" alt="2023" width="1600" height="1208" loading="lazy"></button><figcaption>2023</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.332"><button type="button" aria-label="View 2020 photo 24 full screen"><img src="assets/images/history/2020-1.webp" alt="2020" width="590" height="443" loading="lazy"></button><figcaption>2020</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.333"><button type="button" aria-label="View 2020 photo 25 full screen"><img src="assets/images/history/2020-2.webp" srcset="assets/images/history/2020-2-900.webp 900w, assets/images/history/2020-2.webp 1728w" sizes="(max-width: 700px) 92vw, 600px" alt="2020" width="1728" height="1296" loading="lazy"></button><figcaption>2020</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.603"><button type="button" aria-label="View 2019 photo 26 full screen"><img src="assets/images/history/2019-1.webp" alt="2019" width="843" height="526" loading="lazy"></button><figcaption>2019</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.333"><button type="button" aria-label="View 2019 photo 27 full screen"><img src="assets/images/history/2019-2.webp" srcset="assets/images/history/2019-2-900.webp 900w, assets/images/history/2019-2.webp 2000w" sizes="(max-width: 700px) 92vw, 600px" alt="2019" width="2000" height="1500" loading="lazy"></button><figcaption>2019</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.501"><button type="button" aria-label="View 2018 photo 28 full screen"><img src="assets/images/history/2018-1.webp" alt="2018" width="590" height="393" loading="lazy"></button><figcaption>2018</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.500"><button type="button" aria-label="View 2018 photo 29 full screen"><img src="assets/images/history/2018-2.webp" srcset="assets/images/history/2018-2-900.webp 900w, assets/images/history/2018-2.webp 960w" sizes="(max-width: 700px) 92vw, 600px" alt="2018" width="960" height="640" loading="lazy"></button><figcaption>2018</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:0.667"><button type="button" aria-label="View 2017 photo 30 full screen"><img src="assets/images/history/2017-1.webp" alt="2017" width="640" height="960" loading="lazy"></button><figcaption>2017</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.500"><button type="button" aria-label="View 2016 photo 31 full screen"><img src="assets/images/history/2016-1.webp" srcset="assets/images/history/2016-1-900.webp 900w, assets/images/history/2016-1.webp 960w" sizes="(max-width: 700px) 92vw, 600px" alt="2016" width="960" height="640" loading="lazy"></button><figcaption>2016</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.500"><button type="button" aria-label="View 2016 photo 32 full screen"><img src="assets/images/history/2016-2.webp" srcset="assets/images/history/2016-2-900.webp 900w, assets/images/history/2016-2.webp 960w" sizes="(max-width: 700px) 92vw, 600px" alt="2016" width="960" height="640" loading="lazy"></button><figcaption>2016</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.505"><button type="button" aria-label="View 2015 photo 33 full screen"><img src="assets/images/history/2015-1.webp" alt="2015" width="590" height="392" loading="lazy"></button><figcaption>2015</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:1.333"><button type="button" aria-label="View 2014 photo 34 full screen"><img src="assets/images/history/2014-1.webp" srcset="assets/images/history/2014-1-900.webp 900w, assets/images/history/2014-1.webp 960w" sizes="(max-width: 700px) 92vw, 600px" alt="2014" width="960" height="720" loading="lazy"></button><figcaption>2014</figcaption></figure>
+<figure class="shot" data-group="earlier" style="--r:2.524"><button type="button" aria-label="View 2013 photo 35 full screen"><img src="assets/images/history/2013-1.webp" srcset="assets/images/history/2013-1-900.webp 900w, assets/images/history/2013-1.webp 954w" sizes="(max-width: 700px) 92vw, 600px" alt="2013" width="954" height="378" loading="lazy"></button><figcaption>2013</figcaption></figure></div>
+<div class="rule"><section class="sec qa" id="pl-notes" aria-labelledby="qa-title"><h2 class="big" id="qa-title">Before you borrow a photo</h2>
+<details><summary>Where are the BECON 2026 photos?</summary><p>The DISEC and Lok Sabha photographs are on the <a href="becon.html">BECON page</a>. This gallery is organised by year.</p></details>
+<details><summary>Can I use these photos?</summary><p>Ask first. Email <a href="mailto:debsoc.iiest@gmail.com">debsoc.iiest@gmail.com</a> and credit the Debating Society of IIEST Shibpur when you use them.</p></details>
+<p class="after"><a href="resources.html">New to debate or MUN? Start with the handbook</a></p></section></div>
 </main>
-
-<section class="pl-notes pl-f-content pl-tone-dark" id="pl-notes" aria-labelledby="pl-notes-title">
-  <div class="pl-wrap">
-    <header class="pl-head">
-      <p class="pl-kicker">Delegate’s notes</p>
-      <h2 class="pl-title" id="pl-notes-title">Before you borrow a photo</h2>
-    </header>
-    <div class="pl-stack">
-      <details class="pl-card">
-        <summary>Where are the BECON 2026 photos?</summary>
-        <div class="pl-a">
-          <p>The DISEC and Lok Sabha photographs are on the <a href="becon.html">BECON page</a>. This gallery is organised by year.</p>
-          <p class="pl-sign" aria-hidden="true">signed, DebSoc</p>
-        </div>
-      </details>
-      <details class="pl-card">
-        <summary>Can I use these photos?</summary>
-        <div class="pl-a">
-          <p>Ask first. Email <a href="mailto:debsoc.iiest@gmail.com">debsoc.iiest@gmail.com</a> and credit the Debating Society of IIEST Shibpur when you use them.</p>
-          <p class="pl-sign" aria-hidden="true">see you on the floor</p>
-        </div>
-      </details>
-    </div>
-    <p class="pl-handbook"><a href="resources.html">New to debate or MUN? Start with the handbook &rarr;</a></p>
-  </div>
-</section>
-
-<dialog id="image-viewer" class="image-viewer" aria-label="Gallery image viewer">
-  <button class="image-viewer-close" id="image-viewer-close" type="button" autofocus>Close</button>
-  <button class="image-viewer-nav image-viewer-prev" id="image-viewer-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
-  <button class="image-viewer-nav image-viewer-next" id="image-viewer-next" type="button" aria-label="Next photo">&rsaquo;</button>
-  <p class="image-viewer-count" id="image-viewer-count" aria-live="polite"></p>
-  <img id="image-viewer-image" src="" alt="">
+<dialog id="viewer" class="viewer" aria-label="Photo viewer">
+<button class="close" type="button" autofocus>Close</button>
+<button class="prev" type="button" aria-label="Previous photo">Back</button>
+<button class="next" type="button" aria-label="Next photo">Next</button>
+<p class="count" aria-live="polite"></p>
+<img alt="">
 </dialog>
-
 <script>
-  // Fold the sparse early years (2013-2020, one or two photos each) into a single section.
-  (function mergeEarlyYears() {
-    const early = Array.from(document.querySelectorAll('.year-group')).filter(g => {
-      const year = Number(g.dataset.group);
-      return Number.isFinite(year) && year <= 2020;
-    });
-    if (early.length < 2) return;
-    const target = early[0];
-    const targetGrid = target.querySelector('.photo-grid');
-    early.slice(1).forEach(group => {
-      group.querySelectorAll('.photo-item').forEach(item => targetGrid.appendChild(item));
-      group.remove();
-    });
-    const total = targetGrid.querySelectorAll('.photo-item').length;
-    target.dataset.group = 'earlier';
-    target.querySelector('.year-label-text').textContent = '2013 – 2020';
-    target.querySelector('.year-label-count').textContent = total + ' photos';
-  })();
+(() => {
+  const wall = document.getElementById("wall");
+  const shots = [...wall.querySelectorAll(".shot")];
+  const chips = [...document.querySelectorAll(".chip")];
+  const viewer = document.getElementById("viewer");
+  const image = viewer.querySelector("img");
+  const part = (name) => viewer.querySelector("." + name);
+  let open = [];
+  let at = 0;
 
-  const yearGroups = Array.from(document.querySelectorAll('.year-group'));
-  const chips = Array.from(document.querySelectorAll('.gallery-chip'));
-  const imageViewer = document.getElementById('image-viewer');
-  const viewerImage = document.getElementById('image-viewer-image');
-  const viewerCount = document.getElementById('image-viewer-count');
-  let allItems = [];
-  let currentIndex = 0;
+  chips.forEach((chip) => chip.addEventListener("click", () => {
+    const value = chip.dataset.filter;
+    chips.forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
+    shots.forEach((shot) => { shot.hidden = value !== "all" && shot.dataset.group !== value; });
+    wall.classList.toggle("all", value === "all");
+    wall.classList.toggle("one", shots.filter((shot) => !shot.hidden).length === 1);
+  }));
 
-  yearGroups.forEach(group => {
-    const title = group.querySelector('.year-label-text').textContent.trim();
-    const count = group.querySelector('.year-label-count').textContent.trim();
-    const gallery = group.querySelector('.photo-grid');
-    const photos = Array.from(gallery.querySelectorAll('.photo-item'));
-    const layout = document.createElement('div');
-    const heading = document.createElement('header');
-    const meta = document.createElement('p');
-    const headingTitle = document.createElement('h2');
-    const art = document.createElement('div');
-
-    group.classList.add('history-entry', 'history-entry--collage');
-    layout.className = 'entry-layout';
-    heading.className = 'entry-head';
-    meta.className = 'entry-meta';
-    meta.textContent = count;
-    headingTitle.textContent = title;
-    heading.append(meta, headingTitle);
-    art.className = 'entry-art';
-    gallery.className = photos.length === 1 ? 'event-gallery event-gallery--single' : 'event-gallery';
-    photos.forEach(item => {
-      item.className = 'event-thumb';
-      item.querySelector('.photo-item-overlay').remove();
-    });
-    art.append(gallery);
-    layout.append(heading, art);
-    group.replaceChildren(layout);
+  const show = (index) => {
+    at = (index + open.length) % open.length;
+    const source = open[at].querySelector("img");
+    image.src = source.getAttribute("src"); // the full-size file, not the small one from srcset
+    image.alt = source.alt;
+    part("count").textContent = `${at + 1} / ${open.length}`;
+    part("prev").hidden = part("next").hidden = open.length < 2;
+  };
+  shots.forEach((shot) => shot.querySelector("button").addEventListener("click", () => {
+    open = shots.filter((other) => !other.hidden);
+    show(open.indexOf(shot));
+    viewer.showModal();
+  }));
+  part("close").addEventListener("click", () => viewer.close());
+  part("prev").addEventListener("click", () => show(at - 1));
+  part("next").addEventListener("click", () => show(at + 1));
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(at - 1);
+    if (event.key === "ArrowRight") show(at + 1);
   });
-
-  function shiftLightbox(dir) {
-    currentIndex = (currentIndex + dir + allItems.length) % allItems.length;
-    showLightboxImage();
-  }
-
-  function showLightboxImage() {
-    const image = allItems[currentIndex].querySelector('img');
-    viewerImage.src = image.currentSrc || image.src;
-    viewerImage.alt = image.alt;
-    viewerCount.textContent = (currentIndex + 1) + ' / ' + allItems.length;
-    const single = allItems.length < 2;
-    document.getElementById('image-viewer-prev').hidden = single;
-    document.getElementById('image-viewer-next').hidden = single;
-  }
-
-  function openLightbox(item) {
-    allItems = Array.from(document.querySelectorAll('.year-group:not([hidden]) .event-thumb'));
-    currentIndex = allItems.indexOf(item);
-    showLightboxImage();
-    imageViewer.showModal();
-  }
-
-  yearGroups.forEach(group => {
-    group.hidden = false;
-    group.querySelectorAll('.event-thumb').forEach(item => {
-      item.setAttribute('role', 'button');
-      item.tabIndex = 0;
-      item.setAttribute('aria-label', `View ${item.querySelector('img').alt} full screen`);
-      item.addEventListener('click', () => openLightbox(item));
-      item.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openLightbox(item);
-        }
-      });
-    });
-  });
-
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const value = chip.dataset.filter;
-      chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-      yearGroups.forEach(group => {
-        group.hidden = value !== 'all' && group.dataset.group !== value;
-      });
-    });
-  });
-
-  document.getElementById('image-viewer-close').addEventListener('click', () => imageViewer.close());
-  document.getElementById('image-viewer-prev').addEventListener('click', () => shiftLightbox(-1));
-  document.getElementById('image-viewer-next').addEventListener('click', () => shiftLightbox(1));
-
-  // Swipe left/right on touch screens
-  let touchStartX = null;
-  imageViewer.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-  imageViewer.addEventListener('touchend', e => {
-    if (touchStartX === null || allItems.length < 2) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    touchStartX = null;
-    if (Math.abs(dx) > 50) shiftLightbox(dx < 0 ? 1 : -1);
+  let startX = null;
+  viewer.addEventListener("touchstart", (event) => { startX = event.changedTouches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", (event) => {
+    if (startX === null) return;
+    const moved = event.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(moved) > 50) show(at + (moved < 0 ? 1 : -1));
   }, { passive: true });
-
-  document.addEventListener('keydown', e => {
-    if (!imageViewer.open) return;
-    if (e.key === 'ArrowLeft') shiftLightbox(-1);
-    if (e.key === 'ArrowRight') shiftLightbox(1);
-  });
+})();
 </script>
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/nav.js"></script>

@@ -6,5 +6,8 @@ backend/mnt/
 1.1.txt
 .env.example
 .DS_Store
+nitmun.mp4
 
 
+# Local Claude Code skills (third-party)
+.claude/skills/

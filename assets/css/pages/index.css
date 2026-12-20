@@ -12,7 +12,15 @@
   font-display:swap;
 }
 
+@font-face{
+  font-family:"JetBrains Mono";
+  src:url("../../fonts/jetbrains-mono-v24-latin-variable.woff2") format("woff2");
+  font-weight:400 700;
+  font-display:swap;
+}
+
 :root{
+  --mono:"JetBrains Mono",Consolas,monospace;
   --black:#151515;
   --cream:#ebe5d6; /* off-white, used for every "white" on this page */
   --red:#c4231a;
@@ -38,14 +46,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 /* sticks to the bottom edge while the stage is taller than the screen, then to the top */
 .page-home > .site-nav{order:2;bottom:0}
 /* hold the taskbar's space until nav.js injects it */
-.page-home:not(:has(> .site-nav))::before{content:"";order:2;height:68px;background:var(--cream)}
+.page-home:not(:has(> .site-nav))::before{content:"";order:2;height:68px;background:#000}
 .ticker{order:3}
 .desk{order:4}
 .page-home > footer{order:5}
 
+/* The pixel face is for big words and the taskbar only. Everything people read is the serif; file names are mono. */
+
 /* ---------- Windows ---------- */
 .win{background:var(--black);border:2px solid var(--cream);box-shadow:8px 8px 0 var(--red)}
-.win-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding:0 12px;color:var(--black);background:var(--cream);font:12px/1.2 var(--pixel)}
+.win-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding:0 12px;color:var(--black);background:var(--cream);font:600 15px/1.2 var(--mono)}
 .win-bar h2{font:inherit}
 .win-bar-red{color:var(--cream);background:var(--red)}
 .win-controls{display:flex;gap:6px}
@@ -59,54 +69,88 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .register-title{font:28px/1 var(--pixel)}
 .register-row{display:flex;align-items:center;justify-content:center;gap:14px}
 .register-cat{width:62px;height:36px;margin:-6px 0;image-rendering:pixelated} /* exactly 2x, so the pixels stay crisp */
-.register-sub{font:600 16px/1.25 var(--serif)}
+.register-sub{font:600 17px/1.25 var(--serif)}
 .register:hover{transform:translate(3px,3px);box-shadow:5px 5px 0 var(--red)}
 .register:focus-visible{outline-color:#000;outline-offset:-9px}
 
 /* ---------- Stage (desktop) ---------- */
 /* The scene always fits between the top of the screen and the taskbar (68px), so nothing hides behind it */
-.stage{position:relative;width:100%;max-width:1440px;height:clamp(500px,calc(100svh - 68px),min(860px,max(620px,59.7vw)));margin:0 auto;overflow:hidden;container-type:size}
+.stage{position:relative;width:100%;max-width:1440px;height:clamp(500px,calc(100svh - 68px),min(860px,max(620px,59.7vw)));margin:0 auto;overflow:hidden;container:stage / size}
 .poster{position:absolute;inset:0}
-.circle{position:absolute;top:4%;left:3%;width:min(54cqw,125cqh);aspect-ratio:1;overflow:hidden;isolation:isolate;background:var(--red);border-radius:50%}
-.circle img{width:100%;height:100%;object-fit:cover;background:#606060; /* shows through the cut-out; becomes dark maroon once multiplied with the red */ filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply}
-/* cut along the people's outlines: the image file has a solid dark background */
-.collage{filter:grayscale(1) contrast(1.15) url(#yellow-duotone);position:absolute;right:0;bottom:0;width:auto;max-width:none;height:min(96cqh,62cqw);aspect-ratio:4 / 5;clip-path:polygon(0.0% 100.0%,3.1% 87.4%,0.0% 79.6%,0.0% 63.0%,6.7% 57.4%,3.7% 58.5%,0.0% 57.0%,0.0% 40.4%,2.8% 36.4%,7.2% 34.2%,2.2% 32.6%,4.1% 20.1%,14.1% 15.7%,9.7% 5.2%,12.0% 0.0%,26.4% 0.0%,28.2% 11.9%,37.0% 12.7%,44.6% 14.1%,44.6% 11.1%,50.0% 8.3%,47.6% 2.5%,55.9% 0.0%,58.0% 6.8%,64.8% 7.7%,72.8% 5.3%,76.1% 0.0%,100.0% 0.0%,100.0% 100.0%)}
+/* DEBSOC on top, then the welcome window beside a group of round prints.
+   --x, --y and --d are each circle's left, top and size, in hundredths of the group's width. There is one
+   arrangement per shape of space: phone (here), then tall, wide and very short further down.
+   assets/js/hero-pics.js adds the mouse, throwing and bumping, and keeps them from covering each other. */
+.pics{position:relative;aspect-ratio:.9;container-type:inline-size}
+.pic{position:absolute;left:calc(var(--x) * 1cqw);top:calc(var(--y) * 1cqw);width:calc(var(--d) * 1cqw);aspect-ratio:1;overflow:hidden;isolation:isolate;background:var(--ink);border-radius:50%}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);transform:scale(var(--zoom,1.12));transform-origin:var(--at,50% 50%)}
+/* Duotone: the grey photo multiplied onto the colour behind it, so white turns into that colour and black stays black. */
+.tone{position:relative;display:block;overflow:hidden;mix-blend-mode:multiply}
+.tone img{display:block;filter:grayscale(1) brightness(1.3) contrast(1.15)}
+.pic .tone{position:absolute;inset:0}
+.pic{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:scale .25s cubic-bezier(.23,1,.32,1)}
+.pic img{-webkit-user-drag:none}
+/* Under the mouse or finger: a little bigger, and in its real colours */
+.pic.is-up{z-index:1;scale:1.07}
+:is(.pic.is-up,.pic:hover,.becon-photo:hover) .tone{mix-blend-mode:normal}
+:is(.pic.is-up,.pic:hover,.becon-photo:hover) .tone img{filter:none}
+.pic.is-held{cursor:grabbing}
+.pic.cutout img{object-fit:contain;object-position:50% 100%;transform:none}
+.pic:nth-child(1){--x:0;--y:0;--d:60}
+.pic:nth-child(2){--x:61.5;--y:1;--d:38}
+.pic:nth-child(3){--x:49.5;--y:42;--d:50}
+.pic:nth-child(4){--x:1.5;--y:62.5;--d:39}
+.pic:nth-child(5){--x:40;--y:88;--d:22}
+.pic.red{--ink:#f0412f}
+.pic.yellow{--ink:var(--yellow)}
+.pic.pink{--ink:#ff7eb6}
+.pic.white{--ink:#fafafa}
+@media (prefers-reduced-motion:no-preference){
+  .pic{animation:pic-in .5s cubic-bezier(.23,1,.32,1) var(--wait) backwards,pic-float var(--time) ease-in-out var(--wait) infinite alternate}
+}
+@keyframes pic-in{from{opacity:0;scale:.9}}
+@keyframes pic-float{from{transform:translateY(-.6cqw)}to{transform:translateY(.6cqw)}}
+
 .wordmark{position:absolute;bottom:calc(30px + 3.2cqw + 1.5cqh);left:3%;color:var(--cream);font:min(12cqw,25cqh)/1 var(--pixel);text-shadow:min(10px,.8cqw) min(10px,.8cqw) 0 var(--red);white-space:nowrap}
-.stage-label{position:absolute;bottom:14px;left:3%;padding:7px 12px;color:var(--yellow);background:#000;font:clamp(10px,1.1cqw,15px)/1.5 var(--pixel);text-transform:uppercase}
+.stage-label{position:absolute;bottom:14px;left:3%;color:var(--cream);font:600 clamp(18px,1.5cqw,24px)/1.4 var(--serif)}
 .poster-line,.join-mobile{display:none}
 
-/* Clear glass: the photo behind is already dark red, so a light tint is enough for white text */
-.win-welcome{position:absolute;top:24px;left:5%;width:clamp(312px,24cqw,340px);color:var(--cream);background:rgba(12,12,12,.3);border-color:rgba(255,255,255,.7);box-shadow:none;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-.win-welcome .win-bar{min-height:26px;background:rgba(196,35,26,.9);font-size:10px}
-.win-welcome .win-controls i{width:12px;height:12px}
-.win-welcome .win-body{padding:10px 14px 12px}
-.win-welcome h1{font:700 18px/1.2 var(--serif)}
-.win-welcome p{font-size:16px;line-height:1.35}
+/* Small on desktop, so the photos get the room. Solid, so none of them shows through the words. */
+.win-welcome{position:absolute;top:24px;left:5%;width:236px;color:var(--cream);box-shadow:none}
+.win-welcome .win-bar{min-height:26px;padding:0 10px;font-size:13px}
+.win-welcome .win-controls i{width:11px;height:11px}
+.win-welcome .win-body{padding:11px 12px 14px}
+.win-welcome h1{--cutout-h:27px;display:flex;flex-direction:column;gap:3px;font:700 17px/1.2 var(--serif)}
+.cut-line{display:block}
+.cut-line .cutout-word{flex-wrap:nowrap;gap:1px}
+.win-welcome p{font-size:15px;line-height:1.35}
 .win-welcome .welcome-text{display:none} /* shown on mobile, where there is room */
-.win-welcome .register{gap:5px;min-height:66px;margin-top:9px;padding:6px;box-shadow:4px 4px 0 var(--red)}
-.win-welcome .register-title{font-size:20px}
+.win-welcome .register{gap:5px;min-height:52px;margin-top:9px;padding:6px;box-shadow:4px 4px 0 var(--red)}
+.win-welcome .register-title{font-size:14px}
+.win-welcome .register-sub{font-size:15px}
+.win-welcome .register-row{gap:8px}
 .win-welcome .register:hover{box-shadow:1px 1px 0 var(--red)}
-.win-welcome .next-session{margin-top:13px}
-.win-welcome :is(h1,.next-session,.welcome-text){text-shadow:0 1px 3px #000}
+.win-welcome .next-session{display:none;margin-top:12px}
 
-/* BECON: same treatment as the DISEC section on becon.html, at every size */
-.win-becon{color:var(--cream);background:#971a15 radial-gradient(rgba(0,0,0,.22) .55px,transparent .75px) 0 0/4px 4px;box-shadow:none}
+/* BECON: dark, like becon.html */
+.win-becon{color:var(--cream);background:#1f1e1b;box-shadow:none}
 .win-becon .win-body{position:relative;isolation:isolate;display:flex;flex-direction:column}
-.win-becon .win-body::before{position:absolute;z-index:-1;top:6px;right:8px;width:clamp(80px,8vw,150px);aspect-ratio:1;content:"";background:#111;clip-path:polygon(100% 50%,63.9% 55.7%,85.4% 85.4%,55.7% 63.9%,50% 100%,44.3% 63.9%,14.6% 85.4%,36.1% 55.7%,0 50%,36.1% 44.3%,14.6% 14.6%,44.3% 36.1%,50% 0,55.7% 36.1%,85.4% 14.6%,63.9% 44.3%)}
-.win-becon h2{font:14px/1.4 var(--pixel);text-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.win-becon h2{font:700 28px/1.2 var(--serif);text-wrap:balance}
 /* The photo is never cropped: the white print border wraps the image at its own shape,
    inside whatever space the window gives it. */
 .becon-photo{position:relative;display:flex;align-items:center;justify-content:center;padding:0;background:none;border:0;border-radius:0;transform:rotate(-3deg);cursor:zoom-in;transition:transform .18s}
-.becon-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff5ea;border:7px solid #fff5ea;border-bottom-width:18px;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+/* A black and white photo on cream paper, with a flat red circle behind it */
+.print{--rim:7px;--foot:18px;display:block;flex:none;width:min(100%,calc((80svh - var(--rim) - var(--foot)) * var(--shape,1.314) + var(--rim) * 2));padding:var(--rim) var(--rim) var(--foot);background:#d3cab6;box-shadow:8px 8px 0 rgba(0,0,0,.35);isolation:isolate}
+.print .tone{aspect-ratio:var(--shape,1.314)}
+.print{background-image:radial-gradient(circle at 66% 46%,#f0412f 31.8%,transparent 32%)}
+.print .tone img{width:100%;height:100%;object-fit:contain}
 .becon-photo:hover{transform:rotate(0) scale(1.02)}
-.big-number{display:block;color:var(--yellow);font:56px/1 var(--pixel);text-shadow:5px 5px 0 #111}
-.big-award{display:block;margin:0 0 10px;color:var(--yellow);font:clamp(16px,1.5cqw,28px)/1.25 var(--pixel);text-shadow:3px 3px 0 #111;overflow-wrap:anywhere}
-.event-desc{display:-webkit-box;margin-top:8px;overflow:hidden;font-size:.88em;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3}
-.win-becon .link{align-self:flex-start;margin-top:14px;padding:0 20px;min-height:48px;color:var(--cream);background:#111;font-weight:600;text-decoration:none;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.win-becon .link:hover{color:#111;background:var(--cream)}
+.big-number{display:block;color:var(--yellow);font:56px/1 var(--pixel)}
+.big-award{display:block;margin:0 0 10px;color:var(--yellow);font:700 clamp(20px,1.8cqw,32px)/1.25 var(--serif);overflow-wrap:anywhere}
+.event-desc{display:-webkit-box;margin-top:8px;overflow:hidden;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3}
+.win-becon .link{align-self:flex-start;margin-top:14px;padding:0 20px;min-height:48px;color:var(--black);background:var(--cream);font-weight:600;text-decoration:none}
+.win-becon .link:hover{color:var(--black);background:var(--yellow)}
 
-.cd{position:absolute;right:3%;bottom:3.5%;width:min(20cqw,44cqh);padding:0;background:none;border:2px solid var(--cream);box-shadow:8px 8px 0 #000;transform:rotate(-3deg);cursor:zoom-in}
-.cd img{width:100%;height:auto}
 
 /* ---------- Desktop (900px up, including zoomed or scaled laptops): scene on the left, BECON page on the right ---------- */
 @media (min-width:900px){
@@ -114,65 +158,82 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
   .page-home .site-nav .site-nav-inner{max-width:none;padding-inline:24px}
 
   .poster{right:var(--panel);overflow:hidden}
-  .circle{top:3cqh;left:20%;width:min(82cqh,max(50cqh,calc(var(--scene) * .47)))}
-  .collage{height:min(82cqh,calc(var(--scene) * .66))}
-  .wordmark{left:2.5%;bottom:66px;font-size:min(calc(var(--scene) * .157),26cqh)}
-  .stage-label{left:2.5%;bottom:16px;font-size:clamp(11px,calc(var(--scene) * .0135),18px)}
-  .win-welcome{left:calc(var(--scene) * .03);width:340px}
-  .cd{display:none}
+  /* --mark: height of DEBSOC. --box: width of the welcome window; the photo takes the rest. --row: where both start. */
+  .stage{--ratio:1.2;--mark:min(calc(var(--scene) * .13),15cqh);--box:236px;--edge:calc(var(--scene) * .04);--row:calc(5cqh + var(--mark) + max(10cqh,56px))}
+  .wordmark{top:5cqh;bottom:auto;left:var(--edge);font-size:var(--mark)}
+  .stage-label{top:calc(5cqh + var(--mark) + 2.6cqh);bottom:auto;left:var(--edge)}
+  .pics{position:absolute;top:var(--row);right:calc(var(--edge) * .6);aspect-ratio:var(--ratio);width:min(calc(var(--scene) - var(--box) - var(--edge) * 2.3),calc((97cqh - var(--row)) * var(--ratio)))}
+  /* tall: the fourth circle sits under the welcome window */
+  .pic:nth-child(1){--x:0;--y:0;--d:56}
+  .pic:nth-child(2){--x:58.5;--y:0;--d:41}
+  .pic:nth-child(3){--x:62;--y:45;--d:38}
+  .pic:nth-child(4){--x:-32;--y:47;--d:36}
+  .pic:nth-child(5){--x:31;--y:55.2;--d:28}
+  .win-welcome{top:var(--row);left:var(--edge);width:var(--box)}
 
-  /* same treatment as the DISEC section on becon.html */
   .win-becon{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:var(--panel);border-width:0 0 0 4px}
-  .win-becon .win-bar{flex:none;min-height:40px;padding:0 20px;font-size:12px}
+  .win-becon .win-bar{flex:none;min-height:40px;padding:0 20px}
   .win-becon .win-controls i{width:16px;height:16px}
-  .win-becon .win-body::before{width:clamp(80px,8cqw,150px)}
   .win-becon .win-body{flex:1;min-height:0;padding:clamp(12px,3.6cqh,44px) clamp(20px,2.8cqw,56px)}
-  .win-becon h2{font-size:clamp(12px,1.15cqw,22px)}
-  .becon-photo{flex:1;min-height:0;width:112%;margin:clamp(12px,2.6cqh,30px) 0 clamp(14px,3cqh,36px) -14%}
-  .win-becon p{margin:0;font-size:clamp(16px,1.15cqw,22px);line-height:1.4}
-  .big-number{margin:0 0 12px;font-size:min(6.2cqw,13cqh)}
+  .win-becon h2{font-size:clamp(24px,2.1cqw,40px)}
+  .becon-photo{flex:1;min-height:0;width:112%;margin:clamp(12px,2.6cqh,30px) 0 clamp(14px,3cqh,36px) -14%;container-type:size}
+  .print{width:min(100cqw,calc((100cqh - var(--rim) - var(--foot)) * var(--shape,1.314) + var(--rim) * 2))}
+  .win-becon p{margin:0;font-size:clamp(18px,1.35cqw,24px);line-height:1.4}
+  /* small and in line with its sentence: the photo is the main thing here */
+  .big-number{display:inline;margin-right:.15em;font-size:clamp(24px,min(2.6cqw,6cqh),44px)}
 }
-/* room for the full text section, and the CD player above the wordmark */
+@media (min-width:900px){
+/* small laptops, where the space is narrower than it is tall */
+@container stage (max-aspect-ratio:1.68){
+  .pics{--ratio:1.05}
+  .pic:nth-child(1){--x:0;--y:0;--d:56}
+  .pic:nth-child(2){--x:58.5;--y:0;--d:41}
+  .pic:nth-child(3){--x:58;--y:46;--d:42}
+  .pic:nth-child(4){--x:-37;--y:61;--d:34}
+  .pic:nth-child(5){--x:24;--y:59.5;--d:32}
+}
+/* wide */
+@container stage (min-aspect-ratio:2.08){
+  .pics{--ratio:1.65}
+  .pic:nth-child(1){--x:0;--y:0;--d:43}
+  .pic:nth-child(2){--x:46;--y:0;--d:34}
+  .pic:nth-child(3){--x:69;--y:29.5;--d:31}
+  .pic:nth-child(4){--x:35;--y:34.5;--d:26}
+  .pic:nth-child(5){--x:0.5;--y:43.3;--d:17}
+}
+/* very short */
+@container stage (min-aspect-ratio:2.7){
+  .pics{--ratio:2.38}
+  .pic:nth-child(1){--x:0;--y:0.5;--d:41}
+  .pic:nth-child(2){--x:42.5;--y:0;--d:27}
+  .pic:nth-child(3){--x:71;--y:5.5;--d:29}
+  .pic:nth-child(4){--x:40;--y:28;--d:14}
+  .pic:nth-child(5){--x:59;--y:27.5;--d:14}
+}
+}
+/* room for the next session */
 @media (min-width:1200px) and (min-height:780px){
-  .win-welcome{top:32px;width:clamp(350px,calc(var(--scene) * .33),430px)}
-  .win-welcome .win-bar{min-height:34px;font-size:12px}
-  .win-welcome .win-body{padding:18px 22px}
-  .win-welcome h1{font-size:clamp(22px,1.4cqw,26px)}
-  .win-welcome .welcome-text{display:block;margin-top:8px;font-size:17px}
-  .win-welcome .register{min-height:84px;margin-top:14px}
-  .win-welcome .register-title{font-size:26px}
-  .cd{display:block;right:calc(var(--panel) + var(--scene) * .03);bottom:calc(90px + min(var(--scene) * .157,26cqh));width:min(20cqh,calc(var(--scene) * .15))}
+  .stage{--box:248px}
+  .win-welcome .next-session{display:block}
 }
 /* short windows: zoomed laptops, half-height browsers */
 @media (min-width:900px) and (max-height:660px){
-  .wordmark{bottom:54px}
-  .stage-label{bottom:10px;padding:5px 10px}
-  .win-welcome{top:12px;width:312px}
-  .win-welcome .win-body{padding:8px 14px 10px}
-  .win-welcome h1{font-size:17px}
-  .win-welcome .register{min-height:58px;margin-top:7px}
-  .win-welcome .next-session{margin-top:10px}
+  .stage-label{font-size:18px}
+  .stage{--box:220px}
+  .win-welcome .win-body{padding:8px 10px 11px}
+  .win-welcome h1{--cutout-h:24px;font-size:16px}
   .win-becon .win-bar{min-height:32px}
-  .becon-photo img{border-width:5px;border-bottom-width:13px}
-  .big-number{margin-bottom:6px}
+  .print{--rim:5px;--foot:13px}
   .win-becon .link{min-height:44px;margin-top:8px}
+  .win-becon .win-body{padding-block:10px}
+  .win-becon h2{font-size:22px}
+  .win-becon p{font-size:17px;line-height:1.3}
+  .becon-photo{margin-block:14px 18px}
 }
 /* short: smaller awards and a two-line description, so the photo keeps its room */
 @media (min-width:900px) and (max-height:700px){
-  .big-award{margin-bottom:4px;font-size:clamp(12px,1.1cqw,18px)}
+  .big-award{margin-bottom:4px;font-size:clamp(18px,1.5cqw,22px)}
   .event-desc{margin-top:4px;-webkit-line-clamp:2;line-clamp:2}
-}
-/* very short: keep the photo in view, the title and REGISTER are enough */
-@media (min-width:900px) and (max-height:580px){
-  .win-welcome .next-session{display:none}
-}
-/* Laptops with high display scaling report a small page but have plenty of real pixels:
-   draw the scene and taskbar at 3/4 size so the windows don't crowd the photos. */
-@media (min-width:900px) and (max-width:1300px) and (min-resolution:1.4dppx){
-  .stage,.page-home > .site-nav{zoom:.75}
-  .stage{height:clamp(400px,calc(100svh / .75 - 68px),1200px)}
-  .page-home:not(:has(> .site-nav))::before{height:51px}
-  .win-welcome .next-session{display:block}
 }
 @media (prefers-reduced-motion:reduce){
   .file{transition:none}
@@ -180,14 +241,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 }
 
 /* ---------- Ticker ---------- */
-.ticker{color:var(--cream);background:var(--red)}
-.ticker ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;max-width:1440px;margin:0 auto;padding:22px 24px;list-style:none;font:13px/1.5 var(--pixel);text-transform:uppercase}
+.ticker{color:var(--cream);background:#1f1e1b;border-bottom:2px solid #3d3a34}
+.ticker ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;max-width:1440px;margin:0 auto;padding:22px 24px;list-style:none;font:600 20px/1.4 var(--serif)}
 .ticker li{display:flex;align-items:center;gap:26px}
 .ticker li + li::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
 
 /* ---------- Files, FAQ, archive ---------- */
 .desk{width:min(1312px,calc(100% - 64px));margin:0 auto;padding:56px 0 72px}
-.path{color:var(--yellow);font:14px/1.5 var(--pixel)}
+.path{color:var(--yellow);font:600 20px/1.4 var(--mono)}
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.8vw,40px);margin-top:26px}
 .file{position:relative;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
 .file:hover{transform:translate(3px,3px);box-shadow:5px 5px 0 var(--red)}
@@ -199,18 +260,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .file-img{width:100%;height:clamp(230px,54svh,360px);padding:14px;object-fit:contain;background:#000;border-bottom:2px solid var(--cream)}
 .file-img-whole{background:#171717} /* matches the photo's own background */
 .file h3,.archive h2{font:700 26px/1.25 var(--serif)}
-.file p,.archive p:not(.path){margin:8px 0}
+.file p,.archive p{margin:8px 0}
 
 .lower{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:64px}
 .faq-def{margin-bottom:20px}
 .faq-list{border-top:2px solid var(--cream)}
 .faq-item{border-bottom:2px solid var(--cream)}
 .faq-btn{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:56px;padding:12px;color:inherit;background:none;border:0;font-weight:600;font-size:18px;line-height:1.35;text-align:left;cursor:pointer}
-.faq-btn span{flex:none;color:var(--yellow);font:14px/1 var(--pixel)}
-.faq-item.open .faq-btn{color:var(--cream);background:var(--red)}
-.faq-body{max-height:0;padding:0 12px;overflow:hidden;visibility:hidden;font-size:17px;line-height:1.6;transition:max-height .28s ease,padding .28s ease,visibility .28s}
+.faq-btn span{flex:none;color:var(--yellow);font:600 26px/1 var(--mono)}
+.faq-item.open .faq-btn{color:var(--yellow)}
+.faq-body{max-height:0;padding:0 12px;overflow:hidden;visibility:hidden;font-size:18px;line-height:1.55;transition:max-height .28s ease,padding .28s ease,visibility .28s}
 .faq-item.open .faq-body{max-height:420px;padding:12px 12px 18px;visibility:visible}
-.archive h2{margin-top:10px}
 .archive .link{margin-right:20px}
 
 /* ---------- Lightbox ---------- */
@@ -220,20 +280,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .lightbox-close{position:absolute;top:12px;right:16px;z-index:1;width:48px;height:48px;color:var(--cream);background:none;border:0;font-size:32px;line-height:1;cursor:pointer}
 
 /* ---------- Taskbar: the shared nav, restyled on this page only ---------- */
-.page-home .site-nav{--nav-bg:var(--cream);--nav-panel:var(--cream);--nav-cream:var(--black);--nav-coral:var(--red);--nav-font:var(--pixel);border-top:4px solid #000;border-bottom:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.page-home .site-nav{--nav-bg:#000;--nav-panel:#000;--nav-cream:var(--cream);--nav-coral:var(--red);--nav-font:var(--pixel);border-top:2px solid #3d3a34;border-bottom:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .page-home .site-nav-inner{justify-content:flex-start;gap:8px;max-width:1440px;min-height:64px;padding:6px 16px}
 .page-home .site-nav-links{justify-content:flex-start;gap:8px;margin-left:0}
-html body.page-home .site-nav :is(.site-nav-link,.site-nav-trigger){justify-content:center;min-height:48px;padding:0 clamp(7px,.95vw,15px);color:var(--black);border:2px solid var(--black);font-family:var(--pixel)!important;font-size:clamp(10px,.83vw,12px)!important;letter-spacing:0!important;text-transform:uppercase!important}
-html body.page-home .site-nav :is(.site-nav-link,.site-nav-trigger):is(:hover,:focus-visible){color:var(--black);background:var(--yellow);border-color:var(--black);transform:none}
-.page-home .site-nav :is(a,button):focus-visible{outline:3px solid var(--red);outline-offset:2px}
-html body.page-home .site-nav .site-nav-links > a[href="index.html"]{color:var(--cream);background:var(--red);border-color:var(--red);box-shadow:4px 4px 0 #000}
+html body.page-home .site-nav :is(.site-nav-link,.site-nav-trigger){justify-content:center;min-height:48px;padding:0 clamp(7px,.95vw,15px);color:var(--cream);border:2px solid #57524a;font-family:var(--pixel)!important;font-size:clamp(12px,.95vw,14px)!important;letter-spacing:0!important;text-transform:uppercase!important}
+html body.page-home .site-nav :is(.site-nav-link,.site-nav-trigger):is(:hover,:focus-visible){color:var(--black);background:var(--yellow);border-color:var(--yellow);transform:none}
+.page-home .site-nav :is(a,button):focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+html body.page-home .site-nav .site-nav-links > a[href="index.html"]{color:var(--cream);background:var(--red);border-color:var(--red)}
 html body.page-home .site-nav .site-nav-links > a[href="index.html"]:hover{color:var(--cream);background:#a51c14}
 .page-home .site-nav-events{display:none}
 .page-home .site-nav-auth-container{margin-left:auto;padding-left:0;border-left:0}
 .page-home .site-nav-auth a{display:block;max-width:170px;overflow:hidden;line-height:44px;text-overflow:ellipsis}
 /* nav.js re-renders this link, so the shorter label is set here */
 html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]{font-size:0!important}
-.page-home .site-nav-auth-container > a[href="register.html"]::after{content:"SIGN IN";font-size:clamp(10px,.83vw,12px);line-height:1}
+.page-home .site-nav-auth-container > a[href="register.html"]::after{content:"SIGN IN";font-size:clamp(12px,.95vw,14px);line-height:1}
 
 .bottom-bar{display:none}
 
@@ -241,8 +301,8 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
   .page-home :is(.site-nav-inner,.site-nav-links,.site-nav-auth){gap:4px}
   html body.page-home .site-nav .site-nav-inner :is(.site-nav-link,.site-nav-trigger){padding:0 6px}
   .page-home .site-nav-auth a{max-width:72px}
-  .ticker ul{gap:10px;font-size:12px}
-  .ticker li{gap:10px}
+  .ticker ul{gap:10px 16px}
+  .ticker li{gap:16px}
 }
 
 /* ---------- Mobile ---------- */
@@ -261,12 +321,11 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
   .page-home > footer{order:7}
 
   /* Everything scales with the poster's width; captions are in flow under the photos, so nothing collides */
-  .poster{position:relative;inset:auto;padding:0 4cqw 20px;overflow:hidden;container-type:inline-size}
-  .circle{top:2cqw;left:4cqw;width:60cqw}
-  .collage{top:2cqw;right:0;bottom:auto;width:54cqw;height:67.5cqw}
-  .wordmark{position:relative;top:auto;left:auto;bottom:auto;margin:55cqw 0 0;font-size:16.6cqw;text-shadow:1.2cqw 1.2cqw 0 var(--red),-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
-  .stage-label{position:relative;bottom:auto;left:auto;margin-top:18px;padding:0;background:none;font-size:12px}
-  .poster-line{display:block;width:fit-content;margin-top:12px;padding:6px 10px;color:var(--cream);background:var(--red);font:12px/1.5 var(--pixel);text-transform:uppercase}
+  .poster{position:relative;inset:auto;display:flex;flex-direction:column;align-items:flex-start;padding:28px 20px 0;overflow:hidden;container-type:inline-size}
+  .wordmark{position:static;font-size:15cqw;text-shadow:1.1cqw 1.1cqw 0 var(--red)}
+  .stage-label{position:static;margin-top:20px;font-size:19px}
+  .pics{order:1;align-self:center;width:min(100%,520px);margin:28px 0 4px}
+  .poster-line{display:block;width:fit-content;margin-top:12px;padding:6px 10px;color:var(--cream);background:var(--red);font:600 17px/1.4 var(--serif)}
 
   .join-mobile{display:block;padding:22px 28px 26px 20px}
   .join-mobile .register{min-height:104px}
@@ -279,18 +338,17 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
 
   .win-welcome,.win-becon{position:static;width:auto;margin:32px 28px 0 20px}
   .win-welcome .register{display:none}
+  .win-welcome .next-session{display:block}
   .win-welcome .welcome-text{display:block;margin-top:8px}
-  .win-welcome .win-bar,.win-becon .win-bar{min-height:36px;font-size:12px}
+  .win-welcome .win-bar,.win-becon .win-bar{min-height:36px;font-size:15px}
   .win-welcome .win-body,.win-becon .win-body{padding:20px}
-  .win-welcome h1{font-size:24px}
+  .win-welcome h1{--cutout-h:36px;font-size:21px}
   .win-welcome p,.win-becon p{font-size:18px}
-  .win-welcome .next-session{margin-top:16px;font-size:17px}
-  .win-becon h2{font-size:clamp(14px,4vw,20px)}
+  .win-welcome .next-session{display:none} /* already under the REGISTER button */
+  .win-becon h2{font-size:27px}
   .win-becon .win-body{padding:26px 24px 28px}
   .becon-photo{width:calc(100% + 18px);max-width:640px;margin:20px 0 34px -18px}
-  .becon-photo img{max-height:80svh}
-  .big-number{margin:0 0 16px;font-size:clamp(64px,20vw,110px)}
-  .cd{display:none}
+  .big-number{margin:0 0 16px;font-size:clamp(52px,15vw,84px)}
 
   .desk{width:auto;margin:0;padding:48px 28px 48px 20px}
   .files,.lower{grid-template-columns:minmax(0,1fr);gap:34px}
@@ -298,54 +356,44 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
   .lower{margin-top:40px}
 
   /* top bar */
-  .page-home .site-nav{border-top:0;border-bottom:4px solid #000}
+  .page-home .site-nav{border-top:0;border-bottom:2px solid #3d3a34}
   .page-home .site-nav-inner{justify-content:space-between;min-height:60px}
   .page-home .site-nav-links{display:flex}
   .page-home .site-nav-links > :not([href="index.html"]),
   .page-home .site-nav-auth-container{display:none}
-  .page-home .site-nav-menu-button{display:flex;align-items:center;justify-content:center;width:auto;height:48px;padding:0 14px;color:#000;border:2px solid #000;font:12px/1 var(--pixel)}
+  .page-home .site-nav-menu-button{display:flex;align-items:center;justify-content:center;width:auto;height:48px;padding:0 14px;color:var(--cream);border:2px solid #57524a;font:12px/1 var(--pixel)}
   .page-home .site-nav-menu-button span,
   .page-home .site-nav-menu-button::before{display:none}
   .page-home .site-nav-menu-button::after,
   .page-home .site-nav-menu-button.is-open::after{content:"MENU";width:auto;height:auto;margin:0;background:none;transform:none}
   .page-home .site-nav-menu-button.is-open::after{content:"CLOSE"}
   /* The menu opened by MENU (top) and MORE (bottom bar) is black, with off-white links */
-  .page-home .site-nav-mobile{max-height:calc(100dvh - 130px);overflow-y:auto;background:var(--black);border-top:2px solid #000;border-bottom:4px solid #000}
-  html body.page-home .site-nav .site-nav-mobile :is(a,button){display:flex;align-items:center;justify-content:flex-start;min-height:48px;padding:0 13px;color:var(--cream);background:transparent;border-color:transparent;font-size:12px!important}
+  .page-home .site-nav-mobile{max-height:calc(100dvh - 130px);overflow-y:auto;background:var(--black);border-top:2px solid #3d3a34;border-bottom:2px solid #3d3a34}
+  html body.page-home .site-nav .site-nav-mobile :is(a,button){display:flex;align-items:center;justify-content:flex-start;min-height:48px;padding:0 13px;color:var(--cream);background:transparent;border-color:transparent;font-size:14px!important}
   html body.page-home .site-nav .site-nav-mobile :is(a,button):is(:hover,:focus-visible),
   .page-home .site-nav-mobile a[aria-current="page"]{color:#000!important;background:var(--yellow)!important;border-left-color:var(--red)}
   .page-home .site-nav-mobile-section{color:var(--yellow);border-top-color:rgba(235,229,214,.2)}
   .page-home .site-nav-mobile-auth-container{border-top-color:rgba(235,229,214,.2)}
 
-  .bottom-bar{position:fixed;right:0;bottom:0;left:0;z-index:999;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--cream);border-top:4px solid #000}
-  .bottom-bar > *{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0;color:#000;background:none;border:0;border-left:2px solid #000;border-radius:0;font:11px/1 var(--pixel);text-decoration:none;cursor:pointer}
+  .bottom-bar{position:fixed;right:0;bottom:0;left:0;z-index:999;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);background:#000;border-top:2px solid #3d3a34}
+  .bottom-bar > *{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0;color:var(--cream);background:none;border:0;border-left:2px solid #3d3a34;border-radius:0;font:12px/1 var(--pixel);text-decoration:none;cursor:pointer}
   .bottom-bar > :first-child{color:var(--cream);background:var(--red);border-left:0}
-  .bottom-bar > :focus-visible{outline-color:#000;outline-offset:-6px}
+  .bottom-bar > :focus-visible{outline-color:var(--yellow);outline-offset:-6px}
   .page-home #debsoc-wake-notice{bottom:76px!important}
 }
 
 @media (max-width:559.98px){
-  .circle{top:3cqw;width:90cqw}
-  .collage{top:19cqw;right:0;width:66cqw;height:82.5cqw}
-  .wordmark{margin-top:87cqw}
-  .stage-label{margin-top:16px;font-size:10px}
   .stage-label span{display:block}
-  .poster-line{font-size:10px}
 }
 @media (max-width:700px){
-  .stage-label{font-size:10px}
   .ticker ul{flex-direction:column}
   .ticker li + li::before{display:none}
 }
 
 @media (max-width:359.98px){
-  .win-becon .win-body::before{top:auto;bottom:18px;right:10px;width:64px}
   .join-mobile .register-title{font-size:20px}
   .register-row{gap:8px}
   .bottom-bar > *{font-size:10px}
-}
-@media (min-width:900px) and (max-width:1000px){
-  .ticker ul,.ticker li{gap:7px}
 }
 
 @media (prefers-reduced-motion:reduce){

@@ -1,0 +1,39 @@
+/* Dark poster look shared by committees, team, members, gallery and contact.
+   One background, cream text, and yellow as the only accent. Nav and footer keep their own files. */
+body.board{--ink:#151515;--raise:#1f1e1b;--cream:#f4f0e6;--soft:#bdb7aa;--line:#3d3a34;--yellow:#ffdf5e;--pad:clamp(18px,4.5vw,64px);margin:0;background:var(--ink)}
+body.board .df-footer.df-footer{margin-top:0}
+.bd{background:var(--ink);color:var(--cream);font:18px/1.55 'Source Serif 4',Georgia,serif;overflow-x:clip}
+.bd *{box-sizing:border-box}
+.bd :where(h1,h2,h3,p,figure,ul,ol){margin:0}
+.bd :where(ul,ol){padding:0;list-style:none}
+.bd :where(img){display:block;max-width:100%}
+.bd ::selection{background:var(--yellow);color:var(--ink)}
+.bd :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.bd a{color:inherit;text-underline-offset:4px}
+.bd a:hover{color:var(--yellow)}
+.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08}
+.sec{max-width:1320px;margin:0 auto;padding:48px var(--pad)}
+.rule{border-top:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px}
+.top h1{font-size:clamp(44px,6.4vw,88px)}
+.top p{max-width:34ch;color:var(--soft);font-size:19px}
+h2.big{font-size:clamp(28px,3vw,42px)}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;background:var(--yellow);font-size:18px;text-decoration:none;cursor:pointer;transition:transform .14s ease-out}
+.bd .btn,.bd .btn:hover{color:var(--ink)}
+.btn:hover{background:#fff0a8}
+.btn:active{transform:scale(.97)}
+.strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}
+.strip p{max-width:56ch;margin-top:8px;color:var(--soft)}
+.qa h2{margin-bottom:20px}
+.qa details{max-width:860px;border-top:1px solid var(--line)}
+.qa details:last-of-type{border-bottom:1px solid var(--line)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:56px;padding:10px 0;font-weight:600;line-height:1.35;list-style:none;cursor:pointer}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover{color:var(--yellow)}
+.qa summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease-out}
+.qa details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.qa details p{max-width:66ch;padding-bottom:16px;color:var(--soft);font-size:17px}
+.qa .after{margin-top:18px}
+@media(max-width:700px){.sec{padding-top:36px;padding-bottom:36px}}
+@media(prefers-reduced-motion:reduce){.bd *{animation:none!important;transition:none!important}}

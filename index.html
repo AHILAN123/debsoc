@@ -9,7 +9,6 @@
   <meta name="description" content="The Debating Club of IIEST Shibpur (DebSoc IIEST): debate, public speaking and Model UN in Howrah, West Bengal, and the host of BECON MUN.">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-v15-latin-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/press-start-2p-v16-latin-regular.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/images/home/hero-main.webp" fetchpriority="high">
   <link rel="canonical" href="https://debsociiests.in/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DebSoc IIEST Shibpur">
@@ -80,7 +79,8 @@
   }
   </script>
   -->
-  <link rel="stylesheet" href="assets/css/pages/index.css?v=18">
+  <link rel="stylesheet" href="assets/css/components/cutout-letters.css">
+  <link rel="stylesheet" href="assets/css/pages/index.css?v=37">
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
@@ -92,13 +92,16 @@
   <header class="stage-wrap" id="home">
     <div class="stage">
       <div class="poster">
-        <div class="circle" aria-hidden="true"><img src="assets/images/events/becon/disec-delegates.webp" alt="" width="813" height="720" loading="lazy" decoding="async"></div>
-        <!-- black-to-yellow duotone for the collage -->
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="yellow-duotone" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues=".05 .48 1"/><feFuncG type="table" tableValues=".05 .40 .875"/><feFuncB type="table" tableValues=".05 .14 .37"/></feComponentTransfer></filter></svg>
-        <img class="collage" src="assets/images/home/hero-main.webp" alt="DebSoc members speaking and listening at debates" width="1080" height="1350" fetchpriority="high">
+        <div class="pics">
+          <div class="pic red cutout" data-depth="1.0" style="--time:7s;--wait:0.0s"><span class="tone"><img src="assets/images/events/becon/disec-delegates.webp" alt="DISEC delegates deep in thought at BECON" width="813" height="720"></span></div>
+          <div class="pic yellow" data-depth="1.7" style="--time:6s;--wait:0.08s"><span class="tone"><img src="assets/images/events/becon/highlights-10.webp" alt="A delegate speaking into a microphone at BECON" width="1462" height="975" style="--at:50% 35%"></span></div>
+          <div class="pic pink" data-depth="1.3" style="--time:8s;--wait:0.14s"><span class="tone"><img src="assets/images/events/becon/highlights-01.webp" alt="Delegates raising their placards to vote" width="1462" height="975" style="--at:56% 25%;--zoom:1.3"></span></div>
+          <div class="pic white" data-depth="2.1" style="--time:5.5s;--wait:0.2s"><span class="tone"><img src="assets/images/history/2025-2-900.webp" alt="A member reading out a speech at a weekly session" width="900" height="675" style="--at:12% 8%;--zoom:1.9"></span></div>
+          <div class="pic yellow" data-depth="2.2" style="--time:6.5s;--wait:0.25s"><span class="tone"><img src="assets/images/events/becon/highlights-12.webp" alt="A delegate taking notes with a microphone in hand" width="1280" height="720" style="--at:72% 8%;--zoom:1.55"></span></div>
+        </div>
         <p class="wordmark">DEBSOC</p>
-        <p class="stage-label"><span>The Debating Society</span> <span>of IIEST Shibpur · Since 2009</span></p>
-        <p class="poster-line">Debate · Model UN</p>
+        <p class="stage-label"><span>The Debating Society</span> <span>of IIEST Shibpur, since 2009</span></p>
+        <p class="poster-line">Debate and Model UN</p>
       </div>
 
       <div class="join-mobile">
@@ -109,9 +112,13 @@
       <section class="win win-welcome" aria-labelledby="welcome-title">
         <div class="win-bar win-bar-red"><span>welcome.txt</span><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
         <div class="win-body">
-          <h1 id="welcome-title">Debating and Model UN at IIEST Shibpur.</h1>
-          <p class="welcome-text">Weekly sessions on rhetoric, argumentation and case-building. No experience needed. First years are welcome.</p>
-          <a class="register" href="register.html"><span class="register-row"><span class="register-title">REGISTER</span><img class="register-cat" src="assets/images/share/cat.png" alt="" width="31" height="18"></span> <span class="register-sub">Join DebSoc. First years welcome.</span></a>
+          <!-- Cut-out letters, as made by assets/js/cutout-letters.js; written out here so the window does not jump while loading -->
+          <h1 id="welcome-title"><span class="sr">Debating and Model UN at IIEST Shibpur.</span>
+            <span class="cut-line" aria-hidden="true"><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><img class="cutout-letter" src="assets/fonts/letters/let_UD.png" alt="" width="89" height="114" style="--r:6deg;--y:-0.03em;--s:0.978"><img class="cutout-letter" src="assets/fonts/letters/let_le.png" alt="" width="75" height="82" style="--r:6deg;--y:0.06em;--s:0.858"><img class="cutout-letter" src="assets/fonts/letters/let_lb.png" alt="" width="84" height="83" style="--r:-3deg;--y:-0.06em;--s:0.861"><img class="cutout-letter" src="assets/fonts/letters/let_la.png" alt="" width="70" height="72" style="--r:3deg;--y:-0.03em;--s:0.820"><img class="cutout-letter" src="assets/fonts/letters/let_lt.png" alt="" width="74" height="106" style="--r:-1.5deg;--y:-0.06em;--s:0.948"><img class="cutout-letter" src="assets/fonts/letters/let_li.png" alt="" width="56" height="101" style="--r:3deg;--y:0em;--s:0.929"><img class="cutout-letter" src="assets/fonts/letters/let_ln.png" alt="" width="60" height="67" style="--r:-3deg;--y:-0.06em;--s:0.801"><img class="cutout-letter" src="assets/fonts/letters/let_lg.png" alt="" width="66" height="99" style="--r:1.5deg;--y:0.06em;--s:0.921"></span></span> and</span>
+            <span class="cut-line" aria-hidden="true"><span class="cutout-letters" aria-hidden="true"><span class="cutout-word"><img class="cutout-letter" src="assets/fonts/letters/let_UM.png" alt="" width="103" height="89" style="--r:1.5deg;--y:0.06em;--s:0.884"><img class="cutout-letter" src="assets/fonts/letters/let_lo.png" alt="" width="79" height="84" style="--r:-6deg;--y:0.03em;--s:0.865"><img class="cutout-letter" src="assets/fonts/letters/let_ld.png" alt="" width="57" height="94" style="--r:-1.5deg;--y:-0.06em;--s:0.903"><img class="cutout-letter" src="assets/fonts/letters/let_le.png" alt="" width="75" height="82" style="--r:3deg;--y:0.03em;--s:0.858"><img class="cutout-letter" src="assets/fonts/letters/let_ll.png" alt="" width="60" height="105" style="--r:-1.5deg;--y:-0.03em;--s:0.944"></span> <span class="cutout-word"><img class="cutout-letter" src="assets/fonts/letters/let_UU.png" alt="" width="118" height="125" style="--r:0deg;--y:0.06em;--s:1.019"><img class="cutout-letter" src="assets/fonts/letters/let_UN.png" alt="" width="114" height="114" style="--r:1.5deg;--y:-0.06em;--s:0.978"></span></span></span>
+            <span class="cut-line" aria-hidden="true">at IIEST Shibpur.</span></h1>
+          <p class="welcome-text">We meet every week to practise speaking, arguing and building a case. You don’t need any experience.</p>
+          <a class="register" href="register.html"><span class="register-row"><span class="register-title">REGISTER</span><img class="register-cat" src="assets/images/share/cat.png" alt="" width="31" height="18"></span> <span class="register-sub">First years welcome.</span></a>
           <p class="next-session"><strong>Next session:</strong> <span data-session>Weekly during the academic term</span><br>2nd floor, Students' Amenity Centre</p>
         </div>
       </section>
@@ -120,20 +127,18 @@
         <div class="win-bar"><span>becon.exe</span><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
         <div class="win-body">
           <h2 id="becon-title">BECON MUN 2026</h2>
-          <button class="becon-photo gal-thumb" type="button" aria-label="View the BECON DISEC committee photo full size"><img src="assets/images/events/becon/disec-cover.webp" alt="The DISEC committee in session at BECON 2026" width="946" height="720" loading="lazy" decoding="async"></button>
-          <p><span class="big-number">122</span> delegates from 34 institutes, 28–29 March 2026. Our own conference.</p>
+          <button class="becon-photo gal-thumb" type="button" aria-label="View the BECON DISEC committee photo full size"><span class="print"><span class="tone"><img src="assets/images/events/becon/disec-cover.webp" alt="The DISEC committee in session at BECON 2026" width="946" height="720"></span></span></button>
+          <p><span class="big-number">122</span> delegates from 34 institutes, <span style="white-space:nowrap">28–29 March</span> 2026. Our own conference.</p>
           <a class="link" href="becon.html">Open BECON</a>
         </div>
       </section>
-
-      <button class="cd gal-thumb" type="button" aria-label="View the DebSoc session photo full size"><img src="assets/images/home/hero-left.webp" alt="DebSoc members putting up a board, framed as a retro CD player window" width="1080" height="1002" loading="lazy" decoding="async"></button>
     </div>
   </header>
 
   <section class="ticker" aria-label="DebSoc in numbers">
     <ul>
-      <li>9 Best Speaker</li>
-      <li>4 Best Delegations</li>
+      <li>9 Best Speaker awards</li>
+      <li>4 Best Delegation awards</li>
       <li>122 delegates at BECON</li>
       <li>34 institutes</li>
     </ul>
@@ -157,7 +162,7 @@
           <img class="file-img file-img-whole" src="assets/images/home/awards-feature.webp" alt="DebSoc members with their awards and certificates" width="1080" height="1350" loading="lazy" decoding="async">
           <div class="win-body">
             <h3>Awards</h3>
-            <p>9 Best Speaker and 4 Best Delegations, away from home.</p>
+            <p>9 Best Speaker and 4 Best Delegation awards, all won away from home.</p>
             <a class="link" href="timeline.html">See the record<span class="sr"> of awards</span></a>
           </div>
         </article>
@@ -177,7 +182,7 @@
       <section class="win faq" id="faq" aria-labelledby="faq-title">
         <div class="win-bar"><h2 id="faq-title">FAQ.TXT</h2><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
         <div class="win-body">
-          <p class="faq-def"><strong>What is DebSoc?</strong> DebSoc is short for Debating Society. It is Club at IIEST and DebSoc IIEST is the debating and Model United Nations club of IIEST Shibpur in Howrah, West Bengal. The university is 10 minute distance from Kolkata, and many colleges from Kolkata attend our BECON MUN.</p>
+          <p class="faq-def"><strong>What is DebSoc?</strong> DebSoc is short for Debating Society. DebSoc IIEST is the debating and Model United Nations club of IIEST Shibpur in Howrah, West Bengal. The campus is 10 minutes from Kolkata, and many Kolkata colleges come to our BECON MUN.</p>
           <div class="faq-list">
             <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Do I need debating experience to join?<span>+</span></button><div class="faq-body">No. Most members join with no formal debate experience. Weekly sessions are structured to bring newcomers up to speed, and the Freshers' Debate is designed for first-timers.</div></div>
             <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Can first-year students join?<span>+</span></button><div class="faq-body">Yes. First years are actively encouraged to join early and build experience before representing IIEST externally.</div></div>
@@ -192,9 +197,8 @@
       <section class="win archive" aria-labelledby="archive-title">
         <div class="win-bar"><span>archive.txt</span><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
         <div class="win-body">
-          <p class="path">From the archive</p>
           <h2 id="archive-title">Next: the full story.</h2>
-          <p>There's a lot more behind everything you see here. The events, the things, the milestones, and all that we are still working towards, it's all part of this. So this is your chance to go through it all. Start at the very very beginning, this is us, this is YOU! <br> [eta Amader Club, Nijer Club!]</p>
+          <p>There's a lot more behind everything you see here. Years of events, and plenty we are still working on. Start at the very, very beginning. This is us, this is YOU! <br> [eta Amader Club, Nijer Club!]</p>
           <a class="link" href="history.html">Read the full story</a>
           <a class="link" href="timeline.html">See the timeline</a>
         </div>
@@ -215,7 +219,7 @@
   <!-- Image lightbox for the film reels -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
-    <img id="lightbox-img" src="" alt="" width="1080" height="1002">
+    <img id="lightbox-img" alt="" width="1080" height="1002">
   </div>
 
   <script>
@@ -258,7 +262,7 @@
 
       function closeLightbox() {
         lightbox.classList.remove('is-open');
-        lightboxImg.src = '';
+        lightboxImg.removeAttribute('src');
         if (lastFocus) lastFocus.focus();
       }
 
@@ -366,6 +370,10 @@
         href: parts.link.getAttribute('href')
       };
       let shown = 'null';
+      // The print frame takes the photo's own shape, so nothing is cropped.
+      const shape = () => { if (parts.img.naturalWidth) parts.photo.style.setProperty('--shape', parts.img.naturalWidth / parts.img.naturalHeight); };
+      parts.img.addEventListener('load', shape);
+      shape();
 
       const setPhoto = (sources, alt) => {
         const queue = [...sources];
@@ -384,7 +392,7 @@
         const key = JSON.stringify(event);
         if (key === shown) return;
         shown = key;
-        if (!event) {
+        if (!event || !event.title) {
           parts.bar.textContent = fallback.bar;
           parts.title.textContent = fallback.title;
           setPhoto([fallback.src], fallback.alt);
@@ -436,17 +444,99 @@
           : 'history.html#event-' + encodeURIComponent(event.id);
       };
 
+      /* The round pictures show the newest covers from the history page, leaving out the event in this
+         window. Photos picked in the admin dashboard (Homepage tab) go first, in the order of the circles.
+         The pictures in the markup stay wherever there is no photo, or it fails to load. */
+      // The dashboard's Render button opens this page with ?render and leaves its unsaved picks in sessionStorage.
+      const rendering = new URLSearchParams(location.search).has('render');
+      const COVERS_KEY = 'debsoc_home_covers';
+      const circles = [...document.querySelectorAll('.pic')].map((el) => {
+        const img = el.querySelector('img');
+        return { el, img, className: el.className, src: img.getAttribute('src'), alt: img.alt, style: img.style.cssText };
+      });
+      const photosOf = (event) => [event.coverImage, ...(Array.isArray(event.images) ? event.images : [])]
+        .filter((src) => typeof src === 'string' && src.trim() && !src.includes('via.placeholder.com'));
+      const plain = (text) => String(text || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+      const pickCovers = (events, featured) => {
+        const used = new Set(featured ? photosOf(featured) : []);
+        const inWindow = (event) => featured
+          ? event.id === featured.id || plain(event.title) === plain(featured.title)
+          : /becon/i.test(event.title) && new Date(event.eventDate).getFullYear() === 2026; // the default window
+        return events
+          .filter((event) => event && !inWindow(event))
+          .sort((a, b) => new Date(b.eventDate) - new Date(a.eventDate))
+          .map((event) => ({ src: photosOf(event)[0], title: event.title || 'A DebSoc event' }))
+          .filter(({ src }) => src && !used.has(src) && used.add(src));
+      };
+
+      const load = (src) => new Promise((resolve) => {
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = src;
+      });
+
+      let round = 0;
+      const fillCircles = async (covers) => {
+        const mine = ++round;
+        const queue = [...covers];
+        // Each circle asks for a square sharp enough for its size on this screen, in steps of 200px.
+        const next = (circle) => {
+          const cover = queue.shift();
+          if (!cover) return null;
+          const side = Math.min(1000, Math.max(200, Math.ceil(circle.el.offsetWidth * Math.min(devicePixelRatio || 1, 2) / 200) * 200));
+          return { title: cover.title, src: cover.src.startsWith('https://res.cloudinary.com/') ? cover.src.replace('/image/upload/', `/image/upload/c_fill,g_auto,w_${side},h_${side},q_auto,f_auto/`) : cover.src };
+        };
+        await Promise.all(circles.map(async (circle) => {
+          let cover = next(circle);
+          while (cover && !(await load(cover.src))) cover = next(circle);
+          if (mine !== round) return;
+          const src = cover ? cover.src : circle.src;
+          if (circle.img.getAttribute('src') === src) return;
+          circle.el.className = circle.className;
+          if (cover) circle.el.classList.remove('cutout');
+          circle.img.style.cssText = cover ? '' : circle.style;
+          circle.img.alt = cover ? cover.title : circle.alt;
+          circle.img.referrerPolicy = 'no-referrer';
+          circle.img.src = src;
+        }));
+      };
+
+      const getJSON = (url) => fetch(url).then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
+
       // Last known choice first: the API can take a while to wake up.
       try { show(JSON.parse(localStorage.getItem(KEY))); } catch { /* storage unavailable */ }
-      fetch('/api/history/featured')
-        .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      try { if (!rendering) fillCircles(JSON.parse(localStorage.getItem(COVERS_KEY)) || []); } catch { /* storage unavailable */ }
+      const featuredReady = getJSON('/api/history/featured')
         .then((event) => {
           show(event);
           try { localStorage.setItem(KEY, JSON.stringify(event)); } catch { /* storage unavailable */ }
         })
         .catch((error) => console.error('Featured event failed to load:', error));
+      const pickedReady = rendering
+        ? Promise.resolve().then(() => JSON.parse(sessionStorage.getItem('debsoc_home_draft')) || [])
+        : getJSON('/api/history/home-photos').then(({ photos }) => photos);
+      const picked = pickedReady
+        .then((photos) => photos.map(({ src, title }) => ({ src, title: title || 'A DebSoc event' })))
+        .catch((error) => { console.error('Picked photos failed to load:', error); return []; });
+      // The covers wait for the window, so its own event never appears in a circle first.
+      Promise.all([getJSON('/api/history'), picked, featuredReady])
+        .then(([events, chosen]) => {
+          if (!Array.isArray(events)) throw new Error('unexpected response');
+          const featured = JSON.parse(shown);
+          const automatic = pickCovers(events, featured && featured.title ? featured : null);
+          const covers = [...chosen, ...automatic.filter(({ src }) => !chosen.some((photo) => photo.src === src))].slice(0, 10);
+          fillCircles(covers);
+          if (rendering) return;
+          try { localStorage.setItem(COVERS_KEY, JSON.stringify(covers)); } catch { /* storage unavailable */ }
+        })
+        .catch((error) => console.error('History covers failed to load:', error));
     })();
   </script>
+  <script src="assets/js/vendor/matter-0.20.0.min.js" defer></script>
+  <script src="assets/js/hero-pics.js" defer></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/footer.js"></script>
   <script src="assets/js/nav.js"></script>

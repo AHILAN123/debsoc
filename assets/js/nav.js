@@ -9,7 +9,8 @@ const links = [
 
 const eventLinks = [
   { label: 'Main Events', href: 'events.html' },
-  { label: 'BECON', href: 'becon.html' }
+  { label: 'BECON', href: 'becon.html' },
+  { label: 'Committees', href: 'committees.html' }
 ];
 
   // Vercel cleanUrls serves /about for about.html, so normalise back to the filename.

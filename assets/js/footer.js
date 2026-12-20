@@ -34,6 +34,7 @@
             <div class="df-body df-links">
               <a href="events.html">Main Events</a>
               <a href="becon.html">BECON</a>
+              <a href="committees.html">Committees</a>
               <a href="history.html">History</a>
               <a href="tribunal.html">Tribunal</a>
             </div>

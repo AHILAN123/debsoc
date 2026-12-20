@@ -78,7 +78,7 @@ const state = {
   ready: { events: false, history: false, codes: false },
   sessionCodes: []
 };
-let evCover, evGallery, evRte, histCover, histGallery, histRte;
+let evCover, evGallery, evRte, histCover, histGallery, histRte, homePhotos;
 
 /* ==========================================================================
    Rich text: stored as light Markdown in the existing `description` string.
@@ -487,6 +487,7 @@ async function loadAllEvents() {
   state.ready.events = true;
   renderEvents();
   renderHomeFeature();
+  renderHomePool();
   refreshCodeTargetOptions();
   refreshLinkSelect();
   renderOverview();
@@ -629,6 +630,7 @@ async function loadAllHistory() {
   state.ready.history = true;
   renderHistory();
   renderHomeFeature();
+  renderHomePool();
   refreshCodeTargetOptions();
   renderOverview();
 }
@@ -693,6 +695,111 @@ async function saveHomeFeature() {
   } finally {
     renderHomeFeature();
     sel.disabled = false;
+  }
+}
+
+/* ==========================================================================
+   Homepage photos: the five circles. Render loads the real homepage with the
+   unsaved picks (index.html?render reads them from sessionStorage).
+   ========================================================================== */
+const HOME_MAX = 5;
+const home = { saved: [], loaded: false, rendered: null, view: "desktop" };
+const HOME_VIEWS = { desktop: [1440, 900], phone: [390, 844] };
+
+// Every cover and gallery photo, newest event first, each once.
+function homePool() {
+  const seen = new Set();
+  return [...state.history, ...state.events]
+    .sort((a, b) => new Date(b.eventDate) - new Date(a.eventDate))
+    .flatMap((x) => [x.coverImage, ...(x.images || [])].map((src) => ({ src, title: x.title })))
+    .filter(({ src }) => src && !src.includes("via.placeholder.com") && !seen.has(src) && seen.add(src));
+}
+
+function homeDraft() {
+  const pool = homePool();
+  return homePhotos.get().map((src) => ({
+    src,
+    title: (pool.find((p) => p.src === src) || home.saved.find((p) => p.src === src))?.title || ""
+  }));
+}
+
+function renderHomePool() {
+  if (!homePhotos) return;
+  const pool = homePool();
+  const chosen = homePhotos.get();
+  $("#home-pool").innerHTML = pool.length ? pool.map((p) => {
+    const on = chosen.includes(p.src);
+    return `<button type="button" class="mi pick ${on ? "sel" : ""}" data-src="${esc(p.src)}" aria-pressed="${on}">
+      <img src="${esc(thumb(p.src))}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer"><div class="info">${esc(p.title)}</div></button>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1">${state.ready.history ? "No event photos yet." : "Loading…"}</div>`;
+}
+
+function updateHomeStatus() {
+  const now = JSON.stringify(homePhotos.get());
+  const changed = now !== JSON.stringify(home.saved.map((p) => p.src));
+  $("#home-save").disabled = !home.loaded || !changed;
+  $("#home-status").textContent = !home.loaded ? "Saved photos not loaded."
+    : (changed ? "Not saved yet." : home.saved.length ? "Live on the homepage." : "Automatic: newest event covers.")
+      + (home.rendered !== null && home.rendered !== now ? " Press Render to update the preview." : "");
+}
+
+function onHomePhotosChange() {
+  if (!homePhotos) return; // still being created
+  // Keep the pool in place and only move its ticks, so it does not jump or lose focus.
+  const chosen = homePhotos.get();
+  $$("#home-pool [data-src]").forEach((b) => {
+    const on = chosen.includes(b.dataset.src);
+    b.classList.toggle("sel", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  updateHomeStatus();
+}
+
+async function loadHomePhotos() {
+  const { photos } = await api("/history/home-photos");
+  home.saved = photos;
+  home.loaded = true;
+  homePhotos.set(photos.map((p) => p.src));
+}
+
+function toggleHomePhoto(src) {
+  const chosen = homePhotos.get();
+  if (chosen.includes(src)) homePhotos.set(chosen.filter((u) => u !== src));
+  else if (chosen.length >= HOME_MAX) toast(`All ${HOME_MAX} circles are taken. Remove one first.`, "error");
+  else homePhotos.set([...chosen, src]);
+}
+
+function fitHomeFrame() {
+  const box = $("#home-frame-box");
+  const room = box.parentElement.clientWidth;
+  if (!room) return; // hidden
+  const [w, h] = HOME_VIEWS[home.view];
+  box.style.setProperty("--w", w);
+  box.style.setProperty("--h", h);
+  box.style.setProperty("--k", Math.min(1, room / w));
+}
+
+function renderHomepage() {
+  sessionStorage.setItem("debsoc_home_draft", JSON.stringify(homeDraft()));
+  home.rendered = JSON.stringify(homePhotos.get());
+  $("#home-render-box").classList.remove("hidden");
+  fitHomeFrame();
+  $("#home-frame").src = `../index.html?render=${Date.now()}`;
+  updateHomeStatus();
+  $("#home-render-box").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+async function saveHomePhotos() {
+  const btn = $("#home-save");
+  btn.disabled = true;
+  try {
+    const { photos } = await api("/admin/home-photos", { method: "PUT", json: { photos: homeDraft() } });
+    home.saved = photos;
+    toast(photos.length ? "Homepage photos saved." : "Homepage is back to automatic photos.");
+  } catch (err) {
+    toast(err.message, "error");
+  } finally {
+    updateHomeStatus();
   }
 }
 
@@ -988,11 +1095,12 @@ async function handleRoleDelegation(e) {
 /* ==========================================================================
    Tabs, auth guard, init
    ========================================================================== */
-const TABS = ["overview", "events", "archives", "awards", "media"];
+const TABS = ["overview", "events", "archives", "homepage", "awards", "media"];
 function showTab(name) {
   if (!TABS.includes(name)) name = "overview";
   $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== name));
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
+  if (name === "homepage") fitHomeFrame();
   if (location.hash !== `#${name}`) window.history.replaceState(null, "", `#${name}`);
 }
 
@@ -1033,6 +1141,22 @@ function initDashboard() {
   histCover = createImageField($("#hist-cover"), { onChange: updateHistoryPreview });
   histGallery = createImageField($("#hist-gallery"), { multiple: true, max: 12, onChange: updateHistoryPreview });
   histRte = createRichEditor($("#hist-rte"), { onChange: updateHistoryPreview, placeholder: "Flagship MUN, 3-day tournament concluded with over 200 delegates…" });
+
+  homePhotos = createImageField($("#home-photos"), { multiple: true, max: HOME_MAX, onChange: onHomePhotosChange });
+  renderHomePool();
+  $("#home-pool").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-src]");
+    if (b) toggleHomePhoto(b.dataset.src);
+  });
+  $("#home-render").addEventListener("click", renderHomepage);
+  $("#home-save").addEventListener("click", saveHomePhotos);
+  $("#home-auto").addEventListener("click", () => homePhotos.set([]));
+  $$("[data-view]").forEach((b) => b.addEventListener("click", () => {
+    home.view = b.dataset.view;
+    $$("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    fitHomeFrame();
+  }));
+  window.addEventListener("resize", fitHomeFrame);
 
   const evForm = $("#event-editor-form"), hForm = $("#history-editor-form");
   $("#toggle-event-form-btn").addEventListener("click", () => openEventForm());
@@ -1153,7 +1277,7 @@ function initDashboard() {
   renderChips();
 
   // Initial data loads (existing endpoints + the new codes/media listings)
-  const loaders = [["events", loadAllEvents], ["archives", loadAllHistory], ["award codes", loadCodes], ["media", () => loadMedia(true)]];
+  const loaders = [["events", loadAllEvents], ["archives", loadAllHistory], ["homepage photos", loadHomePhotos], ["award codes", loadCodes], ["media", () => loadMedia(true)]];
   Promise.allSettled(loaders.map(([, fn]) => fn())).then((results) => {
     results.forEach((r, i) => { if (r.status === "rejected") toast(`Could not load ${loaders[i][0]}: ${r.reason.message}`, "error"); });
   });

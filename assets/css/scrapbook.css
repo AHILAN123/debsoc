@@ -1,0 +1,59 @@
+/* Scrapbook look: register.html, and the cut-out letters, photos and pass on committees.html and winners.html.
+   Nav and footer keep their own files (components/nav.css, components/footer.css). */
+body.scrap-page{margin:0;background:#1d1b19}
+body.scrap-page .df-footer.df-footer{margin-top:0}
+.desk{background:#1d1b19;color:#efe9dc;font:18px/1.5 'Source Serif 4',Georgia,serif;overflow:hidden}
+.desk *{box-sizing:border-box}
+.desk p,.desk h1,.desk h2,.desk figure{margin:0}
+.lead{margin:16px 0 30px!important;color:#cfc8b9}
+.first{display:block;width:auto;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45));animation:drop .55s cubic-bezier(.2,.8,.25,1) backwards}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sheet{position:relative;background:#e6decb;color:#24211c;padding:30px 28px 26px;box-shadow:0 12px 28px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:16px;transform:rotate(-.6deg)}
+.sheet h2{font-size:27px;line-height:1.2;font-weight:600}
+.tape{position:absolute;width:88px;height:26px;background:rgba(214,196,150,.82);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:2}
+.desk :focus-visible{outline:3px solid #3b6ea8;outline-offset:3px}
+.pic{position:absolute;transform:rotate(var(--r));box-shadow:0 10px 22px rgba(0,0,0,.45);background:#ddd5c3;padding:8px;animation:stick .5s cubic-bezier(.2,.8,.25,1) var(--d) backwards}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes drop{from{transform:translateY(-34px) rotate(16deg);opacity:0}}
+@keyframes stick{from{transform:rotate(0) translateY(-16px) scale(1.05);opacity:0}}
+@media(prefers-reduced-motion:reduce){.desk *{animation:none!important;transition:none!important}}
+.cut{display:inline-flex;align-items:flex-end;gap:3px}
+.desk{overflow:clip}
+.ttl{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:flex-end;line-height:1.1;font-weight:600}
+.sheet a{color:#24211c}
+
+/* One sheet on the left, one hanging pass on the right */
+.wrap{max-width:1180px;margin:0 auto;padding:52px 28px 56px;display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-start}
+.left{flex:1 1 360px;min-width:0;max-width:470px}
+.right{flex:1.35 1 340px;min-width:0;position:relative;height:640px}
+.join{font-size:46px}
+.scrap{position:absolute;left:3%;top:548px;width:232px;padding:14px 16px 14px;background:#c9d3c4;color:#24211c;font-size:16px;line-height:1.4;box-shadow:0 8px 18px rgba(0,0,0,.4);transform:rotate(-3deg);display:flex;gap:8px;align-items:flex-start}
+.scrap b{overflow-wrap:anywhere}
+.pass{position:absolute;left:50%;top:0;width:300px;margin-left:-150px;z-index:3;transform-origin:50% -60px;animation:swing 1.5s ease-out}
+.pass.torn{animation-name:swing2}
+.strap{display:block;width:20px;height:92px;margin:0 auto;background:#2b4a6b;box-shadow:inset 5px 0 0 rgba(0,0,0,.2)}
+.clip{display:block;width:34px;height:16px;margin:-4px auto -8px;background:#b9b6ae;border-radius:3px;position:relative;z-index:1}
+.card{position:relative;background:#f0e9d9;color:#24211c;padding:24px 20px 18px;box-shadow:0 18px 36px rgba(0,0,0,.55);min-height:392px;display:flex;flex-direction:column}
+.head{display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.head img{border-radius:50%}
+.kind{margin-top:14px!important;padding-top:12px;border-top:1px solid #a99f89;font-size:17px;font-weight:600}
+.name{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 0;min-height:150px}
+.w{display:flex;align-items:flex-end;gap:2px}
+.l{display:block;width:auto;flex:0 1 auto;min-width:0;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.35));animation:drop .34s cubic-bezier(.2,.8,.25,1)}
+.at{font-size:17px;overflow-wrap:anywhere}
+.stamp{position:absolute;right:14px;bottom:26px;padding:4px 12px;border:3px solid #a8321f;color:#a8321f;font-weight:700;font-size:25px;transform:rotate(-11deg);display:none;animation:stamp .28s cubic-bezier(.2,.8,.25,1)}
+@keyframes swing{0%{transform:rotate(7deg)}30%{transform:rotate(-4.5deg)}58%{transform:rotate(2.4deg)}80%{transform:rotate(-1deg)}
+to{transform:rotate(0)}}
+@keyframes swing2{0%{transform:rotate(0)}25%{transform:rotate(4deg)}55%{transform:rotate(-2.4deg)}80%{transform:rotate(1deg)}
+to{transform:rotate(0)}}
+@keyframes stamp{from{transform:rotate(-11deg) scale(1.7);opacity:0}}
+@media(max-width:860px){.wrap{padding:36px 18px 44px}
+.left{max-width:none}
+.scrap{width:186px;top:560px}}
+.card{padding-bottom:22px;min-height:340px}
+.stub{position:relative;background:#f0e9d9;color:#24211c;padding:16px 20px 18px;font-size:16px;border-top:2px dashed #a99f89;transform-origin:0 0;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4))}
+@media(min-width:861px){.right{position:sticky;top:70px}}
+.name.plain{font-size:30px;font-weight:600;line-height:1.2}
+.rg-tabs{display:flex;gap:22px;border-bottom:1px solid #a99f89}
+.rg-tabs button{min-height:44px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font:inherit;color:#5a5346;cursor:pointer}
+.rg-tabs button[aria-selected=true]{color:#24211c;font-weight:600;border-color:#a8321f}

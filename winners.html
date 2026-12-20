@@ -18,10 +18,12 @@
   <meta name="twitter:title" content="BECON MUN 2026 Winners &amp; Awards | DebSoc IIEST Shibpur">
   <meta name="twitter:description" content="Results of BECON MUN 2026 at IIEST Shibpur: Best Delegate in DISEC, Best Parliamentarian in Lok Sabha, and every commendation and mention awarded.">
   <meta name="twitter:image" content="https://debsociiests.in/assets/images/events/becon/highlights-05.jpg">
-<link rel="stylesheet" href="assets/css/vendor/tailwind.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/scrapbook.css">
+<link rel="stylesheet" href="assets/css/window.css">
 <link rel="stylesheet" href="assets/css/pages/winners.css">
-<link rel="stylesheet" href="assets/css/editorial.css">
-  <link rel="stylesheet" href="assets/css/placard.css">
+<script src="assets/js/scrapbook.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,316 +75,89 @@
   <link rel="stylesheet" href="assets/css/components/nav.css">
   <link rel="stylesheet" href="assets/css/components/footer.css">
 </head>
-<body class="editorial-page">
-
-<!-- NAV -->
-
-
-<!-- COMMITTEE TABS -->
-<div class="tab-bar">
-  <button class="tab-btn active" onclick="switchTab('lok-sabha', this)">Lok Sabha</button>
-  <button class="tab-btn" onclick="switchTab('disec', this)">DISEC</button>
-</div>
-
-<!-- LOK SABHA -->
-<div id="lok-sabha" class="committee-section active">
-  <div class="committee-header">
-    <div>
-      <div class="committee-name">LOK<br><span>SABHA</span></div>
-    </div>
-    <div class="committee-desc">Indian Parliament </div>
-  </div>
-
-  <div class="photo-strip-wrap">
-    <div class="photo-strip">
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-01.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-02.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-03.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-04.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-05.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-06.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-07.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-08.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-09.webp" alt="Lok Sabha" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/lok-sabha-10.webp" alt="Lok Sabha" loading="lazy"></div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill gold">Best Parliamentarian</span></div>
-    <div class="award-card gold-card">
-      <div class="award-icon">🥇</div>
-      <div class="award-body">
-        <div class="award-rank">Best Parliamentarian</div>
-        <div class="award-name">Arnab Ghosh &amp; Annesha Mukherjee</div>
-        <div class="award-role">as Sarabjeet Singh Khalsa</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill silver">High Commendation</span></div>
-    <div class="award-card silver-card">
-      <div class="award-icon">🥈</div>
-      <div class="award-body">
-        <div class="award-rank">High Commendation 1</div>
-        <div class="award-name">Akshat Nishania</div>
-        <div class="award-role">as E. T. Mohammed Basheer</div>
-      </div>
-    </div>
-    <div class="award-card silver-card">
-      <div class="award-icon">🥈</div>
-      <div class="award-body">
-        <div class="award-rank">High Commendation 2</div>
-        <div class="award-name">Sara Ghosh</div>
-        <div class="award-role">as Mian Altaf Ahmad Larvi</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill bronze">Special Mention</span></div>
-    <div class="award-card bronze-card">
-      <div class="award-icon">⭐</div>
-      <div class="award-body">
-        <div class="award-rank">Special Mention</div>
-        <div class="award-name">Shivam Agarwal</div>
-        <div class="award-role">as Aga Syed Ruhullah Mehdi</div>
-      </div>
-    </div>
-    <div class="award-card bronze-card">
-      <div class="award-icon">⭐</div>
-      <div class="award-body">
-        <div class="award-rank">Special Mention</div>
-        <div class="award-name">Souparno Gupta</div>
-        <div class="award-role">as S. Jaishankar</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill crimson">Outstanding Parliamentarian</span></div>
-    <div class="award-card crimson-card">
-      <div class="award-icon">🏅</div>
-      <div class="award-body">
-        <div class="award-rank">Outstanding Parliamentarian 1</div>
-        <div class="award-name">Md. Shah Faisal Nasim</div>
-        <div class="award-role">as Priyanka Gandhi</div>
-      </div>
-    </div>
-    <div class="award-card crimson-card">
-      <div class="award-icon">🏅</div>
-      <div class="award-body">
-        <div class="award-rank">Outstanding Parliamentarian 2</div>
-        <div class="award-name">Rii Mukherjee</div>
-        <div class="award-role">as Raja Ram Singh Khushwaha</div>
-      </div>
-    </div>
-    <div class="award-card crimson-card">
-      <div class="award-icon">🏅</div>
-      <div class="award-body">
-        <div class="award-rank">Outstanding Parliamentarian 3</div>
-        <div class="award-name">Soubhagya Mukhopadhyay</div>
-        <div class="award-role">as Md. Haneefa</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill purple">Honorable Mention</span></div>
-    <div class="mention-group">
-      <div class="mention-grid">
-        <div class="mention-name">Sampriti Karmakar <span class="ml-1.5 opacity-50 text-xs">as Supriya Sule</span></div>
-        <div class="mention-name">Arindam Mukherjee <span class="ml-1.5 opacity-50 text-xs">as Shantanu Thakur</span></div>
-        <div class="mention-name">Pritysha Ghosh &amp; Argha Sar <span class="ml-1.5 opacity-50 text-xs">as Dipender Singh Hooda</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill blue">Verbal Mention</span></div>
-    <div class="mention-group">
-      <div class="mention-grid">
-        <div class="mention-name">Akshat Lohia <span class="ml-1.5 opacity-50 text-xs">as Asaduddin Owaisi</span></div>
-        <div class="mention-name">Aqsa Nadeem &amp; Aaman Ahmad <span class="ml-1.5 opacity-50 text-xs">as Rahul Gandhi</span></div>
-        <div class="mention-name">Sagnik Das <span class="ml-1.5 opacity-50 text-xs">as Abhisek Banerjee</span></div>
-        <div class="mention-name">Sreshtha Jhingon <span class="ml-1.5 opacity-50 text-xs">as Mahua Moitra</span></div>
-        <div class="mention-name">Sanchayita Poddar <span class="ml-1.5 opacity-50 text-xs">as Dr. Shashi Tharoor</span></div>
-        <div class="mention-name">Srijani Singha <span class="ml-1.5 opacity-50 text-xs">as Dr. Sukanta Majumdar</span></div>
-        <div class="mention-name">Shrijato Banerjee <span class="ml-1.5 opacity-50 text-xs">as Narendra Modi</span></div>
-        <div class="mention-name">Anjishnu Bhattacharya <span class="ml-1.5 opacity-50 text-xs">as Amra Ram</span></div>
-        <div class="mention-name">Tushar Agarwal <span class="ml-1.5 opacity-50 text-xs">as Gaurav Gogoi</span></div>
-        <div class="mention-name">Abhirup Chatterjee <span class="ml-1.5 opacity-50 text-xs">as Capt. Anurag Singh Thakur</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- DISEC -->
-<div id="disec" class="committee-section">
-  <div class="committee-header">
-    <div>
-      <div class="committee-name">DIS<span>EC</span></div>
-    </div>
-    <div class="committee-desc">Disarmament &amp; International Security Committee</div>
-  </div>
-
-  <div class="photo-strip-wrap">
-    <div class="photo-strip">
-      <div class="photo-slide"><img src="assets/images/events/becon/disec-01.webp" alt="DISEC" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/disec-02.webp" alt="DISEC" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/disec-03.webp" alt="DISEC" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/disec-04.webp" alt="DISEC" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/disec-05.webp" alt="DISEC" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/disec-06.webp" alt="DISEC" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/disec-07.webp" alt="DISEC" loading="lazy"></div>
-      <div class="photo-slide"><img src="assets/images/events/becon/disec-08.webp" alt="DISEC" loading="lazy"></div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill gold">Best Delegate</span></div>
-    <div class="award-card gold-card">
-      <div class="award-icon">🥇</div>
-      <div class="award-body">
-        <div class="award-rank">Best Delegate</div>
-        <div class="award-name">Kinshuk Trivedi &amp; Adrish Hossain</div>
-        <div class="award-role">Belarus</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill silver">High Commendation</span></div>
-    <div class="award-card silver-card">
-      <div class="award-icon">🥈</div>
-      <div class="award-body">
-        <div class="award-rank">High Commendation 1</div>
-        <div class="award-name">Karan Tripathi</div>
-        <div class="award-role">Germany</div>
-      </div>
-    </div>
-    <div class="award-card silver-card">
-      <div class="award-icon">🥈</div>
-      <div class="award-body">
-        <div class="award-rank">High Commendation 2</div>
-        <div class="award-name">Sattwik Dhar Roy</div>
-        <div class="award-role">Ukraine</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill bronze">Special Mention</span></div>
-    <div class="award-card bronze-card">
-      <div class="award-icon">⭐</div>
-      <div class="award-body">
-        <div class="award-rank">Special Mention 1</div>
-        <div class="award-name">Kahini Thakur</div>
-        <div class="award-role">Ireland</div>
-      </div>
-    </div>
-    <div class="award-card bronze-card">
-      <div class="award-icon">⭐</div>
-      <div class="award-body">
-        <div class="award-rank">Special Mention 2</div>
-        <div class="award-name">Adrita Dutta</div>
-        <div class="award-role">Liechtenstein</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="award-tier">
-    <div class="tier-label"><span class="tier-label-pill crimson">Honourable Mention</span></div>
-    <div class="award-card crimson-card">
-      <div class="award-icon">🏅</div>
-      <div class="award-body">
-        <div class="award-rank">Honourable Mention 1</div>
-        <div class="award-name">Md Nabeel Nishat</div>
-        <div class="award-role">USA</div>
-      </div>
-    </div>
-    <div class="award-card crimson-card">
-      <div class="award-icon">🏅</div>
-      <div class="award-body">
-        <div class="award-rank">Honourable Mention 2</div>
-        <div class="award-name">Sattwik Singha Roy &amp; Rushati Modak</div>
-        <div class="award-role">Japan</div>
-      </div>
-    </div>
-    <div class="award-card crimson-card">
-      <div class="award-icon">🏅</div>
-      <div class="award-body">
-        <div class="award-rank">Honourable Mention 3</div>
-        <div class="award-name">Subhosmit Chatterjee &amp; Alankrita Banerjee</div>
-        <div class="award-role">Netherlands</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="pl-notes pl-tone-dark" id="pl-notes" aria-labelledby="pl-notes-title">
-  <div class="pl-wrap">
-    <header class="pl-head">
-      <p class="pl-kicker">Delegate’s notes</p>
-      <h2 class="pl-title" id="pl-notes-title">Reading the results</h2>
-    </header>
-    <div class="pl-stack">
-      <details class="pl-card">
-        <summary>Who won Best Delegate in DISEC at BECON 2026?</summary>
-        <div class="pl-a">
-          <p>Kinshuk Trivedi and Adrish Hossain, representing Belarus. High Commendations went to Karan Tripathi (Germany) and Sattwik Dhar Roy (Ukraine).</p>
-          <svg class="pl-pen" viewBox="0 0 84 22" aria-hidden="true" focusable="false"><path d="M2 14c8-12 14 6 22-4s10-6 16 2 12 4 18-6 12 4 24-2"/></svg>
-        </div>
-      </details>
-      <details class="pl-card">
-        <summary>Who won Best Parliamentarian in Lok Sabha?</summary>
-        <div class="pl-a">
-          <p>Arnab Ghosh and Annesha Mukherjee, who played Sarabjeet Singh Khalsa. Akshat Nishania and Sara Ghosh took the High Commendations.</p>
-        </div>
-      </details>
-      <details class="pl-card">
-        <summary>What awards does BECON give?</summary>
-        <div class="pl-a">
-          <p>In Lok Sabha: Best Parliamentarian, High Commendation, Special Mention, Outstanding Parliamentarian, Honorable Mention and Verbal Mention. In DISEC: Best Delegate, High Commendation, Special Mention and Honourable Mention.</p>
-        </div>
-      </details>
-      <details class="pl-card">
-        <summary>How are delegates judged?</summary>
-        <div class="pl-a">
-          <p>This page lists placings, not score sheets, so we will not invent a rubric for it. In most MUNs the chairs mark delegates on research, speaking, contribution to caucus and drafting, but criteria differ by conference.</p>
-          <p>The <a href="resources.html#adjudication">handbook</a> explains how judging works in general.</p>
-          <svg class="pl-pen" viewBox="0 0 84 22" aria-hidden="true" focusable="false"><path d="M3 8c10 8 14-6 24 2s14 8 22-2 16 6 30 0"/><path d="M30 18c14-3 28-2 46-6"/></svg>
-        </div>
-      </details>
-    </div>
-    <p class="pl-handbook"><a href="resources.html">New to debate or MUN? Start with the handbook &rarr;</a></p>
-  </div>
-</section>
-
-<script>
-  const hamburgerBtn = document.getElementById('hamburger-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  hamburgerBtn.addEventListener('click', () => {
-    hamburgerBtn.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
-  });
-  document.addEventListener('click', e => {
-    if (!mobileMenu.classList.contains('open')) return;
-    if (!mobileMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
-      hamburgerBtn.classList.remove('open');
-      mobileMenu.classList.remove('open');
-    }
-  });
-
-  function switchTab(id, btn) {
-    document.querySelectorAll('.committee-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-</script>
+<body class="scrap-page win-page">
+<main class="desk"><div class="shell">
+<header><h1 class="ttl"><span class="cut"><span class="sr">Winners</span><img class="first" src="assets/fonts/letters/let_UW.png" width="139" height="131" alt="" style="height: 60px; transform: rotate(-5deg)"><span aria-hidden="true">inners</span></span></h1>
+<p class="lead">BECON MUN 2026, the first edition. Two committees, every award, and who each delegate sat as.</p></header>
+<div class="win" data-rooms><div class="win-bar"><span>winners.txt</span><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
+<div class="bests">
+<div class="award best" data-best="disec" data-room="DISEC"><h3 data-award="Best Delegate">Best Delegate, DISEC</h3><ul>
+<li><b>Kinshuk Trivedi &amp; Adrish Hossain</b><span>Belarus</span></li></ul></div>
+<div class="award best" data-best="lok-sabha" data-room="Lok Sabha"><h3 data-award="Best Parliamentarian">Best Parliamentarian, Lok Sabha</h3><ul>
+<li><b>Arnab Ghosh &amp; Annesha Mukherjee</b><span>as Sarabjeet Singh Khalsa</span></li></ul></div></div>
+<div class="panes"><div class="list">
+<div class="tabs" role="tablist" aria-label="Committee"><button type="button" role="tab" id="tab-disec" aria-controls="disec" aria-selected="true">DISEC</button><button type="button" role="tab" id="tab-lok-sabha" aria-controls="lok-sabha" aria-selected="false" tabindex="-1">Lok Sabha</button></div>
+<section class="room" id="disec" role="tabpanel" aria-labelledby="tab-disec"><h2>DISEC</h2><p class="sub">Disarmament and International Security Committee. Delegates represented countries.</p>
+<div class="award"><h3>High Commendation</h3><ul>
+<li><b>Karan Tripathi</b><span>Germany</span></li>
+<li><b>Sattwik Dhar Roy</b><span>Ukraine</span></li></ul></div>
+<div class="award"><h3>Special Mention</h3><ul>
+<li><b>Kahini Thakur</b><span>Ireland</span></li>
+<li><b>Adrita Dutta</b><span>Liechtenstein</span></li></ul></div>
+<div class="award"><h3>Honourable Mention</h3><ul>
+<li><b>Md Nabeel Nishat</b><span>USA</span></li>
+<li><b>Sattwik Singha Roy &amp; Rushati Modak</b><span>Japan</span></li>
+<li><b>Subhosmit Chatterjee &amp; Alankrita Banerjee</b><span>Netherlands</span></li></ul></div></section>
+<section class="room" id="lok-sabha" role="tabpanel" aria-labelledby="tab-lok-sabha"><h2>Lok Sabha</h2><p class="sub">Indian Parliament. Each delegate sat as a member.</p>
+<div class="award"><h3>High Commendation</h3><ul>
+<li><b>Akshat Nishania</b><span>as E. T. Mohammed Basheer</span></li>
+<li><b>Sara Ghosh</b><span>as Mian Altaf Ahmad Larvi</span></li></ul></div>
+<div class="award"><h3>Special Mention</h3><ul>
+<li><b>Shivam Agarwal</b><span>as Aga Syed Ruhullah Mehdi</span></li>
+<li><b>Souparno Gupta</b><span>as S. Jaishankar</span></li></ul></div>
+<div class="award"><h3>Outstanding Parliamentarian</h3><ul>
+<li><b>Md. Shah Faisal Nasim</b><span>as Priyanka Gandhi</span></li>
+<li><b>Rii Mukherjee</b><span>as Raja Ram Singh Khushwaha</span></li>
+<li><b>Soubhagya Mukhopadhyay</b><span>as Md. Haneefa</span></li></ul></div>
+<div class="award two"><h3>Honorable Mention</h3><ul>
+<li><b>Sampriti Karmakar</b><span>as Supriya Sule</span></li>
+<li><b>Arindam Mukherjee</b><span>as Shantanu Thakur</span></li>
+<li><b>Pritysha Ghosh &amp; Argha Sar</b><span>as Dipender Singh Hooda</span></li></ul></div>
+<div class="award two"><h3>Verbal Mention</h3><ul>
+<li><b>Akshat Lohia</b><span>as Asaduddin Owaisi</span></li>
+<li><b>Aqsa Nadeem &amp; Aaman Ahmad</b><span>as Rahul Gandhi</span></li>
+<li><b>Sagnik Das</b><span>as Abhisek Banerjee</span></li>
+<li><b>Sreshtha Jhingon</b><span>as Mahua Moitra</span></li>
+<li><b>Sanchayita Poddar</b><span>as Dr. Shashi Tharoor</span></li>
+<li><b>Srijani Singha</b><span>as Dr. Sukanta Majumdar</span></li>
+<li><b>Shrijato Banerjee</b><span>as Narendra Modi</span></li>
+<li><b>Anjishnu Bhattacharya</b><span>as Amra Ram</span></li>
+<li><b>Tushar Agarwal</b><span>as Gaurav Gogoi</span></li>
+<li><b>Abhirup Chatterjee</b><span>as Capt. Anurag Singh Thakur</span></li></ul></div></section></div>
+<aside class="preview" aria-label="Winner’s pass"><div class="hang">
+<figure class="pic" style="left: 12px; top: 30px; width: 170px; height: 150px; --r: -6deg; --d: 0s"><img src="assets/images/events/becon/highlights-05.webp" width="1462" height="975" alt="Delegates raise their placards to vote" style="object-position: 30% 50%"><span class="tape" aria-hidden="true" style="left: 12%; top: -12px; transform: rotate(-5deg)"></span></figure>
+<figure class="pic" style="right: 12px; top: 430px; width: 190px; height: 170px; --r: 5deg; --d: 0.08s"><img src="assets/images/events/becon/highlights-10.webp" width="1462" height="975" alt="A delegate speaks into a microphone" style="object-position: 50% 40%"><span class="tape" aria-hidden="true" style="right: 8%; top: -13px; transform: rotate(5deg)"></span></figure>
+<div class="pass result" id="result"><span class="strap" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+<div class="card"><div class="head"><img src="assets/images/brand/debsoc-logo.webp" alt="" width="38" height="38"><span>The Debating Society<br>IIEST Shibpur</span></div>
+<p class="kind">BECON MUN 2026</p>
+<div class="name plain" id="result-name">Kinshuk Trivedi &amp; Adrish Hossain</div>
+<p class="at" id="result-as">Belarus</p></div>
+<div class="stub"><span id="result-room">DISEC</span><span class="stamp" id="result-award">Best Delegate</span></div></div></div></aside></div></div>
+<div class="lower">
+<section class="win" id="faq" aria-labelledby="faq-title"><div class="win-bar"><h2 id="faq-title">Reading the results</h2><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
+<div class="ask">
+<details>
+      <summary>Who won Best Delegate in DISEC at BECON 2026?</summary>
+      <p>Kinshuk Trivedi and Adrish Hossain, representing Belarus. High Commendations went to Karan Tripathi (Germany) and Sattwik Dhar Roy (Ukraine).</p>
+    </details>
+<details>
+      <summary>Who won Best Parliamentarian in Lok Sabha?</summary>
+      <p>Arnab Ghosh and Annesha Mukherjee, who played Sarabjeet Singh Khalsa. Akshat Nishania and Sara Ghosh took the High Commendations.</p>
+    </details>
+<details>
+      <summary>What awards does BECON give?</summary>
+      <p>In Lok Sabha: Best Parliamentarian, High Commendation, Special Mention, Outstanding Parliamentarian, Honorable Mention and Verbal Mention. In DISEC: Best Delegate, High Commendation, Special Mention and Honourable Mention.</p>
+    </details>
+<details>
+      <summary>How are delegates judged?</summary>
+      <p>This page lists placings, not score sheets, so we will not invent a rubric for it. In most MUNs the chairs mark delegates on research, speaking, contribution to caucus and drafting, but criteria differ by conference.</p>
+      <p>The <a href="resources.html#adjudication">handbook</a> explains how judging works in general.</p>
+    </details>
+<p class="after">New to debate or MUN? <a href="resources.html">Start with the handbook</a></p></div></section>
+<figure class="win photo"><div class="win-bar"><span>becon.jpg</span><span class="win-controls" aria-hidden="true"><i></i><i></i></span></div>
+<img class="shot" src="assets/images/events/becon/highlights-03.webp" width="1462" height="975" alt="Delegates hold up their placards at BECON 2026" style="object-position: 50% 80%" loading="lazy">
+<p><a class="link" href="gallery.html">See the photos</a></p></figure></div>
+</div></main>
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/nav.js"></script>
 </body>

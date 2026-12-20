@@ -31,3 +31,23 @@ export async function setHomeFeature(feature, actorId) {
   const targetId = !feature ? DEFAULT : feature.kind === 'event' ? EVENT_PREFIX + feature.id : feature.id;
   await prisma.auditLog.create({ data: { actorId, action: ACTION, targetId } });
 }
+
+// Photos picked for the homepage circles, in circle order: the newest HOME_PHOTOS audit row.
+const PHOTOS_ACTION = 'HOME_PHOTOS';
+export const HOME_PHOTOS_MAX = 5;
+
+// [{ src, title }]; empty means the homepage picks them itself.
+export async function getHomePhotos() {
+  const latest = await prisma.auditLog.findFirst({
+    where: { action: PHOTOS_ACTION },
+    orderBy: { createdAt: 'desc' },
+    select: { metadata: true }
+  });
+  return Array.isArray(latest?.metadata?.photos) ? latest.metadata.photos : [];
+}
+
+export async function setHomePhotos(photos, actorId) {
+  await prisma.auditLog.create({
+    data: { actorId, action: PHOTOS_ACTION, targetId: photos.length ? 'custom' : DEFAULT, metadata: { photos } }
+  });
+}
