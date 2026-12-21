@@ -169,8 +169,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .desk{width:min(1240px,calc(100% - 64px));margin:0 auto;padding:72px 0 120px}
 .chapters{display:flex;flex-direction:column;gap:clamp(72px,12vh,150px)}
 .chap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(40px,6vw,96px);min-height:min(72svh,700px)}
-.chap:nth-child(even){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
-.chap:nth-child(even) .chap-art{order:2}
+.chap.chap--awards{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.chap.chap--awards .chap-art{order:2}
 .chap-art{position:relative;display:grid;place-items:center}
 /* the frames are the same ones as the homepage photos (photo-shapes.css) */
 .chap-frame{position:relative;width:min(100%,calc(var(--ar) * 70svh));aspect-ratio:var(--ar);filter:drop-shadow(0 12px 16px rgba(0,0,0,.55));transition:rotate .3s cubic-bezier(.2,.8,.2,1)}
@@ -183,7 +183,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .chap--awards .chap-sticker{top:-4%;left:4%;rotate:12deg}
 .chap--story .chap-sticker{right:0;bottom:-8%;rotate:-6deg}
 .chap-text{width:100%;max-width:560px}
-.chap:nth-child(even) .chap-text{justify-self:end}
+.chap.chap--awards .chap-text{justify-self:end}
 /* headings: the capitals are paper letters from the letter set, the rest is the serif */
 .chap h3,.archive h2{margin-bottom:22px;font:700 clamp(40px,3.9vw,56px)/1.15 var(--serif);letter-spacing:-.01em}
 .cap-word{white-space:nowrap}
@@ -206,6 +206,25 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 }
 @keyframes chap-in{from{translate:0 90px;scale:.9;rotate:calc(var(--turn,0deg) - 7deg)}}
 @keyframes sticker-in{from{scale:.3;rotate:-40deg}}
+
+/* Why join: the scrapbook collage from the timeline, placed before the awards */
+.why{--tape-a:#ff7eb6;--tape-b:#ffdf5e;--tape-c:#f3e6a6;--card-a:#24211d;--soft:#d9d5cb;--edge:#f7f1e3;--shade:rgba(0,0,0,.6);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(40px,6vw,96px);scroll-margin-top:90px}
+.why-desk{position:relative}
+.why-photo{position:relative;margin:0}
+.why-photo img{display:block;width:100%;height:auto;object-fit:cover;box-shadow:0 10px 22px var(--shade)}
+.why-photo::after{position:absolute;top:-10px;left:50%;width:72px;height:20px;content:"";translate:-50% 0;rotate:-2deg;background:var(--tape-c);opacity:.85}
+.why-note{position:relative;z-index:2;box-shadow:0 14px 24px var(--shade)}
+.why-note{padding:52px 40px 32px;background:var(--card-a);rotate:-1deg}
+.why-note::before{position:absolute;width:104px;height:26px;content:"";opacity:.9}
+.why-note::before{bottom:-13px;left:36px;rotate:-5deg;background:repeating-linear-gradient(90deg,var(--tape-a) 0 8px,var(--tape-b) 0 16px)}
+.why h3{margin:0;font:700 clamp(40px,3.9vw,56px)/1.15 var(--serif);letter-spacing:-.01em}
+.why p{margin:14px 0 0;color:var(--soft);font-size:20px;line-height:1.5}
+.why mark{padding:0;background:none;color:var(--yellow);font-weight:700}
+.why .link{margin-top:8px;font-size:19px}
+.why-cut{position:absolute;height:auto;filter:drop-shadow(1.5px 0 0 var(--edge)) drop-shadow(-1.5px 0 0 var(--edge)) drop-shadow(0 1.5px 0 var(--edge)) drop-shadow(0 -1.5px 0 var(--edge)) drop-shadow(0 8px 10px var(--shade))}
+.why-cut--talk{bottom:0;left:-5%;width:46%}
+.why-cut--mug{z-index:3;bottom:-15%;left:38%;width:19%}
+.why-cut--notes{z-index:3;right:-5%;bottom:-24%;width:21%;rotate:6deg}
 
 /* FAQ and archive: one column, after the chapters */
 .lower{display:flex;flex-direction:column;gap:72px;max-width:880px;margin:clamp(96px,14vh,170px) auto 0}
@@ -343,13 +362,18 @@ html body.page-home .site-nav .site-nav-auth-container > a[href="register.html"]
 
   .desk{width:auto;margin:0;padding:48px 20px 64px}
   .chapters{gap:80px;margin-top:28px}
-  .chap,.chap:nth-child(even){grid-template-columns:minmax(0,1fr);gap:28px;min-height:0}
-  .chap:nth-child(even) .chap-art{order:0}
+  .chap,.chap.chap--awards{grid-template-columns:minmax(0,1fr);gap:28px;min-height:0}
+  .chap.chap--awards .chap-art{order:0}
   .chap-frame{width:min(100%,calc(var(--ar) * 62svh))}
   .chap-sticker{width:clamp(76px,22vw,110px)}
-  .chap-text,.chap:nth-child(even) .chap-text{justify-self:stretch;max-width:none}
+  .chap-text,.chap.chap--awards .chap-text{justify-self:stretch;max-width:none}
   .chap h3,.archive h2{font-size:clamp(34px,9.5vw,44px)}
   .chap p{font-size:18px}
+  .why{grid-template-columns:minmax(0,1fr);gap:0}
+  .why-note{margin-top:-6px;padding:44px 22px 26px}
+  .why h3{font-size:clamp(34px,9.5vw,44px)}
+  .why-cut--talk{left:-2%}
+  .why-cut--notes{right:-1%}
   .lower{gap:48px;margin-top:88px}
   .archive{width:auto}
   .archive p{font-size:18px}
