@@ -3,6 +3,11 @@
 <head>
 <script src="assets/js/session.js"></script>
   <meta charset="UTF-8">
+  <script>
+    // SWITCH: true sends everyone to the timeline. Set to false to bring the history page back.
+    const REDIRECT_TO_TIMELINE = true;
+    if (REDIRECT_TO_TIMELINE) location.replace("timeline.html");
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#151515">
   <title>History of DebSoc IIEST Shibpur | Since 2009</title>
@@ -251,15 +256,16 @@
       const feed = document.getElementById("feed");
       feed.innerHTML = `<div class="history-state">Loading the archive…</div>`;
       try {
-        const response = await fetch(`${API_BASE}/history`);
+        const response = await fetch(`${API_BASE}/history`, { signal: AbortSignal.timeout(10000) });
         if (!response.ok) throw new Error(`Archive request failed (${response.status}).`);
         const events = await response.json();
         if (!Array.isArray(events)) throw new Error("The archive returned an invalid response.");
         renderHistory(events);
       } catch (error) {
         console.error("History fetch failed:", error);
-        feed.innerHTML = `<div class="history-state">The archive could not be loaded.<small>${escapeHTML(error.message)}</small><button type="button">Try again</button></div>`;
-        feed.querySelector("button").addEventListener("click", loadHistory);
+        // No backend: send people to the timeline, which is a static page with the same record.
+        feed.innerHTML = `<div class="history-state">Taking you to the timeline…<small><a href="timeline.html">Open the timeline</a></small></div>`;
+        location.replace("timeline.html");
       }
     };
 

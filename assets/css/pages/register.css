@@ -73,3 +73,4 @@
 .rg-card-actions a:first-child{padding:0 22px;background:#24211c;color:#f2ecdf;font-weight:600;text-decoration:none}
 @media(max-width:420px){.sheet{padding-left:18px;padding-right:18px}
 .rg-code{gap:5px}}
+#rg .lead a{color:#fff;text-underline-offset:4px}

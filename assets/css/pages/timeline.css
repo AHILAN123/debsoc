@@ -155,6 +155,10 @@ body.editorial-page.chronicle-page .cr .sb-spread{position:relative;display:grid
 .chronicle-page .sb-spread:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .chronicle-page .sb-photo{position:relative;grid-area:1/1;justify-self:center;width:min(100%,58svh,520px);aspect-ratio:1;filter:drop-shadow(0 12px 16px var(--shade))}
 .chronicle-page .sb-spread:nth-child(even) .sb-photo{grid-area:1/2}
+/* the truck art frame made wide, for a whole 1160x739 photo: corners stay, the sides repeat */
+.chronicle-page .sb-photo.is-full{justify-self:start;width:min(88%,81svh,680px);aspect-ratio:1.39}
+.chronicle-page .sb-photo.is-full .chap-window{inset:15.8% 11.37%}
+.chronicle-page .sb-photo.is-full::after{border:1px solid transparent;background:none;border-image:var(--frame) 18.5% / 18.5% 13.31% round}
 .chronicle-page .sb-spread .sb-sticker{width:clamp(84px,10vw,132px)}
 .chronicle-page .sb-spread:nth-child(odd) .sb-sticker{top:-7%;left:-2%;rotate:-10deg}
 .chronicle-page .sb-spread:nth-child(even) .sb-sticker{top:-7%;right:-2%;rotate:12deg}
@@ -207,10 +211,11 @@ body.editorial-page.chronicle-page .cr p.cr-all-count{margin-bottom:28px;color:v
 .chronicle-page .cr-lines th{padding:0 16px 10px;color:var(--muted);font:600 15px/1.3 var(--serif);text-align:left}
 .chronicle-page .cr-lines td{padding:9px 16px;border-top:1px solid color-mix(in srgb,var(--text) 9%,transparent);vertical-align:baseline}
 .chronicle-page .cr-lines .cr-ln{width:56px;padding-right:12px;border-right:1px solid color-mix(in srgb,var(--red) 55%,transparent);color:var(--muted);font-size:15px;text-align:right}
-.chronicle-page .cr-lines td:nth-child(2){width:72px;color:var(--muted)}
-.chronicle-page .cr-lines td:nth-child(4){color:var(--text);font-weight:600}
-.chronicle-page .cr-lines tr.is-top td:nth-child(4){color:var(--yellow)}
-.chronicle-page .cr-lines td:nth-child(5){color:var(--muted);font-size:16px}
+.chronicle-page .cr-lines td:nth-child(2){white-space:nowrap}
+.chronicle-page .cr-lines .cr-yr{color:var(--muted);font-weight:400;white-space:nowrap}
+.chronicle-page .cr-lines td:nth-child(3){color:var(--text);font-weight:600;white-space:nowrap}
+.chronicle-page .cr-lines tr.is-top td:nth-child(3){color:var(--yellow)}
+.chronicle-page .cr-lines td:nth-child(4){color:var(--muted);font-size:16px}
 .chronicle-page .cr-lines tbody tr:hover td{background:color-mix(in srgb,var(--yellow) 6%,transparent)}
 body.editorial-page.chronicle-page .cr .cr-lines a{display:inline-block;color:var(--text) !important;font:700 18px/1.3 var(--serif);text-decoration:none}
 body.editorial-page.chronicle-page .cr .cr-lines a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:.2em}
@@ -287,6 +292,36 @@ body.editorial-page.chronicle-page .cr .cr-none p{color:var(--muted) !important;
 .chronicle-page .cr-past:nth-of-type(5n){--stk:url(../../images/stickers/dhol.svg?v=1)}
 
 /* ---------- Joining: the brochure page for IIEST students ---------- */
+/* what it does for you: two dark notes with small prints */
+.chronicle-page .cr-help{padding:72px 0 96px;border-top:1px dashed var(--line);scroll-margin-top:var(--nav-h)}
+.chronicle-page .cr-help-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:56px 72px}
+.chronicle-page :is(.cr-help-note,.cr-help-scrap){position:relative;box-shadow:0 14px 24px var(--shade)}
+.chronicle-page .cr-help-note{z-index:2;margin-top:-6px;padding:52px 40px 32px;background:var(--card-a);rotate:-1deg}
+.chronicle-page .cr-help-scrap{padding:32px 30px 20px;background:var(--card-b);rotate:1.2deg}
+.chronicle-page :is(.cr-help-note,.cr-help-scrap)::before{position:absolute;top:-13px;left:36px;width:104px;height:26px;content:"";rotate:-5deg;background:repeating-linear-gradient(90deg,var(--tape-a) 0 8px,var(--tape-b) 0 16px);opacity:.9}
+.chronicle-page .cr-help-note::before{top:auto;bottom:-13px}
+.chronicle-page .cr-help-scrap::before{right:30px;left:auto;rotate:5deg;background:var(--tape-c)}
+body.editorial-page.chronicle-page .cr .cr-help p{margin-top:14px;color:var(--soft) !important;font-size:20px;line-height:1.5}
+.chronicle-page .cr-help mark{padding:0;background:none;color:var(--yellow);font-weight:700}
+body.editorial-page.chronicle-page .cr .cr-help a.cr-link{margin-top:8px}
+.chronicle-page .cr-help-pics{position:relative;display:flex;align-items:flex-end;gap:14px;padding:0 10px}
+.chronicle-page .cr-help-pics .cr-polaroid{flex:1 1 0;min-width:0;rotate:-3deg}
+.chronicle-page .cr-help-pics .cr-polaroid:nth-child(2){rotate:2deg}
+.chronicle-page .cr-help-pics + .cr-help-scrap{z-index:2;margin-top:-14px}
+/* the desk photo with cut-outs laid over it, as at the top of join.html */
+.chronicle-page .cr-help-desk{position:relative}
+.chronicle-page .cr .cr-help-cut{position:absolute;height:auto;filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 1.5px 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper)) drop-shadow(0 8px 10px var(--shade))}
+.chronicle-page .cr .cr-help-cut--talk{bottom:0;left:-5%;width:46%}
+.chronicle-page .cr .cr-help-cut--mug{z-index:3;bottom:-15%;left:38%;width:19%}
+.chronicle-page .cr .cr-help-cut--notes{z-index:3;right:-5%;bottom:-24%;width:21%;rotate:6deg}
+.chronicle-page .cr .cr-help-cut--taxi{z-index:3;top:-30px;left:-24px;width:clamp(64px,20%,96px);rotate:-10deg;filter:drop-shadow(0 4px 4px var(--shade))}
+/* next year's entry, still empty */
+body.editorial-page.chronicle-page .cr a.cr-next{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;width:fit-content;margin:64px 0 24px;padding:26px 30px 22px;border:2px dashed var(--muted);color:var(--text) !important;font:700 22px/1.4 var(--serif);text-decoration:none;rotate:-1.6deg}
+.chronicle-page .cr-next::before{position:absolute;top:-14px;left:50%;width:96px;height:26px;content:"";translate:-50% 0;rotate:-3deg;background:var(--tape-c);opacity:.9}
+.chronicle-page .cr-next .cutout{--cutout-h:52px}
+.chronicle-page .cr-next-name{min-width:210px;border-bottom:2px solid var(--muted)}
+body.editorial-page.chronicle-page .cr a.cr-next:hover{border-color:var(--yellow);color:var(--yellow) !important}
+
 .chronicle-page .cr-join{padding:88px 0 96px;border-top:1px dashed var(--line)}
 body.editorial-page.chronicle-page .cr p.cr-join-lead{margin-top:12px;color:var(--soft) !important;font-size:20px}
 .chronicle-page .cr-join-steps{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:40px 32px;margin:48px 0 40px;counter-reset:step}
@@ -353,13 +388,6 @@ body.editorial-page.chronicle-page .pl-notes .pl-handbook a{display:inline-flex;
   .chronicle-page section.cr-year::after{top:36px;width:72px}
   .chronicle-page .cr-rail h2 .cutout{--cutout-h:60px}
   .chronicle-page .cr-grid{gap:36px}
-  .chronicle-page .cr-lines thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .chronicle-page .cr-lines tr{display:grid;grid-template-columns:40px 52px minmax(0,1fr);column-gap:10px;padding:10px 12px 10px 0;border-top:1px solid color-mix(in srgb,var(--text) 9%,transparent)}
-  .chronicle-page .cr-lines td{padding:0;border:0}
-  .chronicle-page .cr-lines .cr-ln{width:auto;grid-row:1 / span 3}
-  .chronicle-page .cr-lines td:nth-child(2){width:auto;grid-row:1 / span 3}
-  .chronicle-page .cr-lines td:nth-child(n+3){grid-column:3}
-  .chronicle-page .cr-lines td:nth-child(5):empty{display:none}
   .chronicle-page .cr-pair,.chronicle-page .cr-pair:has(> .cr-polaroid ~ .cr-polaroid ~ .cr-polaroid){grid-template-columns:minmax(0,1fr);gap:28px}
   .chronicle-page .cr-pair > .cr-card{grid-row:auto;width:auto !important}
   .chronicle-page .cr-pair > .cr-polaroid{grid-column:1 !important;margin:0}
@@ -377,3 +405,30 @@ body.editorial-page.chronicle-page .pl-notes .pl-handbook a{display:inline-flex;
   html:has(body.chronicle-page){scroll-behavior:auto}
   .chronicle-page *{transition:none !important}
 }
+@media (max-width:860px){
+  .chronicle-page .cr-help{padding:56px 0 72px}
+  .chronicle-page .cr-help-in{grid-template-columns:minmax(0,1fr)}
+  .chronicle-page .cr-help-note{padding:44px 22px 26px}
+  .chronicle-page .cr .cr-help-cut--talk{left:-2%}
+  .chronicle-page .cr .cr-help-cut--notes{right:-1%}
+  .chronicle-page .cr .cr-help-cut--taxi{left:-6px}
+  body.editorial-page.chronicle-page .cr a.cr-next{margin-top:48px;padding:24px 20px 20px}
+}
+@media (max-width:860px){
+  .chronicle-page .sb-spread .sb-photo.is-full{justify-self:center;width:min(96%,72svh)}
+  .chronicle-page .sb-photo.is-full ~ .sb-note{margin-top:4px}
+}
+@media (max-width:860px){
+  .chronicle-page .cr-lines thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* two columns: the number, then two lines, the event with its year and the award with its detail */
+  .chronicle-page .cr-lines tr{position:relative;display:block;--ln:clamp(12.5px,4vw,16px);padding:9px 10px 9px 46px;border-top:1px solid color-mix(in srgb,var(--text) 9%,transparent);font-size:var(--ln);white-space:nowrap}
+  .chronicle-page :is(.cr-lines,.cr-lines tbody){display:block}
+  .chronicle-page .cr-lines td{padding:0;border:0}
+  .chronicle-page .cr-lines .cr-ln{position:absolute;top:9px;bottom:9px;left:0;width:36px;padding-right:9px}
+  .chronicle-page .cr-lines td:nth-child(2){display:block}
+  .chronicle-page .cr-lines td:nth-child(n+3){display:inline}
+  .chronicle-page .cr-lines td:nth-child(4){font-size:calc(var(--ln) - 2px)}
+  .chronicle-page .cr-lines td:nth-child(4):not(:empty)::before{content:", "}
+  body.editorial-page.chronicle-page .cr .cr-lines :is(a,.cr-ev){font-size:var(--ln)}
+}
+@media (max-width:560px){.chronicle-page .cr-lines .cr-wide{display:none}}

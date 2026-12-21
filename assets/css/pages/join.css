@@ -1,0 +1,236 @@
+/* Join (join.html). Loads after timeline.css and uses its tokens, papers, tape, .cr-polaroid prints and .cr-link.
+   editorial.css forces type on headings, p, li and links with !important, so rules that must win repeat it. */
+
+/* ---------- Shared bits ---------- */
+body.editorial-page.join-page .cr h1{font-size:clamp(38px,4.7vw,60px) !important;line-height:1.24 !important}
+body.editorial-page.join-page .cr p.jn-big{margin-top:16px;color:var(--text) !important;font-size:clamp(21px,2vw,25px);line-height:1.45}
+body.editorial-page.join-page .cr p.jn-big + p{margin-top:12px}
+body.editorial-page.join-page .cr p.jn-shout{color:var(--yellow) !important;font:700 clamp(40px,5vw,64px)/1.15 var(--serif)}
+.join-page .cr-polaroid img{aspect-ratio:auto}
+.join-page .jn-pen{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:.16em}
+.join-page .jn-item{display:flex;align-items:flex-start;gap:.5em}
+/* a number ringed by hand */
+.join-page .jn-num{display:inline-grid;place-items:center;flex:none;width:1.45em;height:1.4em;border:2px solid var(--yellow);border-radius:47% 53% 55% 45%/52% 46% 54% 48% !important;color:var(--yellow);font-size:.85em;line-height:1;rotate:-6deg}
+/* a white paper edge around a scissor cut-out */
+.join-page :is(.jn-mug,.jn-trophies,.jn-tower,.jn-flag,.jn-iitg,.jn-torn){height:auto;filter:drop-shadow(2px 0 0 var(--paper)) drop-shadow(-2px 0 0 var(--paper)) drop-shadow(0 2px 0 var(--paper)) drop-shadow(0 -2px 0 var(--paper)) drop-shadow(0 10px 12px var(--shade))}
+
+.join-page .jn-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px 72px}
+.join-page .jn-split--flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.join-page .jn-split--flip .jn-prints{grid-area:1/1}
+.join-page .jn-prints{position:relative;padding-bottom:72px}
+.join-page .jn-prints .jn-over{position:absolute;z-index:2;bottom:0;left:-7%;width:42%;padding:7px;background:var(--newsprint);rotate:-6deg;box-shadow:0 12px 24px var(--shade)}
+.join-page .jn-over img{box-shadow:none}
+.join-page .jn-over figcaption{margin-top:6px;color:var(--paper-ink)}
+.join-page .jn-over::after{background:var(--tape-a)}
+.join-page .jn-split:not(.jn-split--flip) .jn-prints:not(.jn-prints--trip) figcaption{text-align:right}
+
+/* ---------- 1. The desk ---------- */
+.join-page .jn-hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;padding-bottom:72px}
+.join-page .jn-hero .cr-intro{grid-area:1/2}
+.join-page .jn-desk{position:relative;grid-area:1/1}
+.join-page .jn-iitg{position:absolute;bottom:-9%;left:-5%;width:25%;rotate:-7deg}
+.join-page .jn-mug{position:absolute;bottom:-11%;left:15%;width:24%}
+
+.join-page .jn-sowhat{padding-block:0 80px}
+body.editorial-page.join-page .cr .jn-sowhat p:not(.jn-shout){color:var(--text) !important;font-size:clamp(21px,2.2vw,27px);line-height:1.4}
+.join-page .jn-sowhat .jn-shout{margin:4px 0 8px}
+.join-page .jn-sowhat p:last-child{margin-left:clamp(0px,12vw,160px)}
+
+/* ---------- 1. Shibpur ---------- */
+.join-page .jn-campus{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:32px 64px}
+.join-page .jn-tower{width:100%;max-width:440px}
+.join-page .jn-flag{float:right;width:clamp(120px,34%,210px);margin:20px 0 0 28px}
+.join-page .jn-alumni{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 28px;margin-top:64px}
+body.editorial-page.join-page .cr .jn-alumni li{position:relative;display:flex;align-items:flex-start;gap:20px;grid-column:span 7;padding:32px 28px 24px;background:var(--paper);color:var(--paper-ink) !important;rotate:-1deg;box-shadow:0 14px 24px var(--shade)}
+body.editorial-page.join-page .cr .jn-alumni li:nth-child(2){grid-column:5 / span 8;background:var(--newsprint);rotate:.8deg}
+body.editorial-page.join-page .cr .jn-alumni li:nth-child(3){grid-column:2 / span 6;rotate:-.6deg}
+.join-page .jn-alumni li::before{position:absolute;top:-13px;left:40px;width:96px;height:26px;content:"";rotate:-5deg;background:var(--tape-c);opacity:.9}
+.join-page .jn-alumni li:nth-child(even)::before{right:40px;left:auto;rotate:4deg;background:var(--tape-a);opacity:.8}
+.join-page .jn-alumni img{flex:none;width:72px;height:auto}
+body.editorial-page.join-page .cr .jn-alumni :is(h3,p){color:var(--paper-ink) !important}
+body.editorial-page.join-page .cr .jn-alumni p{margin-top:4px;font-size:18px;line-height:1.5}
+.join-page .jn-countless{display:flex;align-items:center;gap:20px;max-width:760px;margin:56px 0 0 auto}
+.join-page .jn-countless img{flex:none;width:92px;height:auto;rotate:-8deg}
+body.editorial-page.join-page .cr p.jn-countless{color:var(--text) !important;font-size:clamp(20px,2vw,24px);line-height:1.4}
+
+/* ---------- 2. The resume ---------- */
+.join-page .jn-gain{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:end;gap:56px;margin-top:56px}
+.join-page .jn-trophies{justify-self:end;width:100%;max-width:270px}
+/* An A4 sheet in Times New Roman. Every size is in em off the sheet's own width (cqw), so it scales like paper. */
+.join-page .jn-resume{--resume:"Times New Roman",Times,"Liberation Serif",serif;position:relative;width:min(100%,clamp(380px,(100svh - 110px) * .707,450px));aspect-ratio:210/297;container-type:inline-size;background:var(--paper);rotate:1.2deg;box-shadow:0 14px 26px var(--shade)}
+.join-page .jn-resume::before{position:absolute;z-index:1;top:-14px;left:50%;width:120px;height:28px;content:"";translate:-50% 0;rotate:-3deg;background:var(--tape-c);opacity:.9}
+.join-page .jn-a4{position:relative;display:flex;flex-direction:column;height:100%;padding:3em 3.2em 2.4em;font-size:2.92cqw}
+/* filler on purpose: hidden from screen readers, faint so the two real lines stand out */
+.join-page .jn-faint{opacity:.36;user-select:none}
+body.editorial-page.join-page .cr .jn-a4 p{color:var(--paper-ink) !important;font:400 1em/1.42 var(--resume)}
+body.editorial-page.join-page .cr .jn-a4 p.jn-name{margin-left:2.4em;font-size:2.5em;line-height:1.15;text-align:center}
+body.editorial-page.join-page .cr .jn-a4 p.jn-contact{margin:.2em 0 1.4em 6em;text-align:center}
+.join-page .jn-logo{position:absolute;top:2.3em;left:3.2em;width:5.8em;height:auto}
+body.editorial-page.join-page .cr .jn-a4 p.jn-rule{margin:.7em 0 .35em;border-bottom:1px solid currentColor;font-size:1.2em;font-weight:700}
+.join-page .jn-line{display:flex;justify-content:space-between;gap:1em}
+.join-page .jn-a4 .jn-dot{display:list-item;margin-left:1.6em;list-style:disc}
+.join-page .jn-a4 .jn-dot + .jn-line{margin-top:.4em}
+body.editorial-page.join-page .cr .jn-a4 p.jn-real{margin-top:auto;font-size:1.35em}
+body.editorial-page.join-page .cr .jn-a4 li{color:var(--paper-ink) !important;font:700 1.6em/1.45 var(--resume)}
+.join-page .jn-a4 li + li{margin-top:.3em}
+body.editorial-page.join-page .cr .jn-a4 li .jn-dot{font-size:.83em;line-height:1.35}
+.join-page .jn-a4 mark{padding:.02em .18em;background:var(--yellow);color:inherit}
+
+/* ---------- 2. Mock interview and GD ---------- */
+.join-page .jn-prep{margin-top:36px}
+.join-page .jn-prep .jn-scrap--note{background:var(--paper);rotate:-1deg}
+.join-page .jn-prep .jn-scrap--kraft{width:94%;margin:22px 0 0 auto}
+.join-page .jn-prep .jn-scrap--kraft::before{right:auto;left:26px;rotate:-4deg;background:var(--tape-c)}
+body.editorial-page.join-page .cr .jn-prep :is(h3,p){color:var(--paper-ink) !important}
+body.editorial-page.join-page .cr .jn-prep p{margin-top:6px;font-size:18px}
+body.editorial-page.join-page .cr p.jn-same{margin-top:30px;color:var(--text) !important;font-size:20px;line-height:1.5}
+
+/* ---------- 3. What you end up doing: an open exercise book with things stuck into it ---------- */
+.join-page .jn-book{--rule:34px;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px;border:12px solid var(--kraft);color:var(--paper-ink);
+  background:linear-gradient(90deg,#0000 calc(50% - 44px),color-mix(in srgb,var(--paper-ink) 18%,transparent) 50%,#0000 calc(50% + 44px)),repeating-linear-gradient(var(--paper) 0 calc(var(--rule) - 1px),var(--rule-blue) 0 var(--rule));
+  box-shadow:0 18px 30px var(--shade)}
+.join-page .jn-page{display:flex;flex-direction:column;gap:calc(2 * var(--rule));min-width:0;padding:calc(1.5 * var(--rule)) 40px calc(4 * var(--rule));list-style:none}
+.join-page .jn-page > li{position:relative;min-width:0}
+body.editorial-page.join-page .cr .jn-book :is(p,li,h3){color:var(--paper-ink) !important}
+body.editorial-page.join-page .cr .jn-book p{font-size:19px;line-height:var(--rule)}
+.join-page .jn-book .jn-num{border-color:var(--red);color:var(--red);font-size:25px}
+body.editorial-page.join-page .cr .jn-book h3.jn-do{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:14px;font-size:30px !important}
+.join-page .jn-book .cutout{--cutout-h:54px}
+.join-page .jn-plus{white-space:nowrap}
+.join-page .jn-boxed{display:inline-block;padding:0 .25em;border:2px solid var(--red);rotate:-1.5deg}
+.join-page .jn-book u{text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.18em}
+.join-page .jn-to{display:flex;align-items:center;gap:14px}
+body.editorial-page.join-page .cr .jn-to li{font:700 22px/var(--rule) var(--serif)}
+.join-page .jn-arrow{flex:none;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* prints with a white border, scraps of other paper, stickers */
+.join-page .jn-white{padding:8px 8px 0;background:var(--newsprint);box-shadow:0 10px 18px var(--shade)}
+.join-page .jn-white img{box-shadow:none}
+.join-page .jn-white figcaption{margin:0;padding:7px 2px 9px;color:var(--paper-ink)}
+.join-page .jn-white:not(:has(figcaption)){padding-bottom:8px}
+.join-page .jn-scrap{position:relative;z-index:2;padding:22px 24px 18px;box-shadow:0 10px 18px var(--shade)}
+.join-page .jn-scrap::before{position:absolute;top:-12px;right:26px;width:84px;height:24px;content:"";rotate:5deg;background:repeating-linear-gradient(90deg,var(--tape-a) 0 8px,var(--tape-b) 0 16px);opacity:.9}
+.join-page .jn-scrap--kraft{background:var(--kraft);rotate:1.4deg}
+.join-page .jn-scrap--pink{background:var(--ticket);rotate:-2deg}
+.join-page .jn-scrap .jn-arrow{stroke:var(--paper-ink)}
+body.editorial-page.join-page .cr .jn-scrap p{line-height:1.5}
+.join-page .jn-stk{position:absolute;z-index:3;height:auto;pointer-events:none;filter:drop-shadow(0 4px 4px var(--shade))}
+
+/* the left page */
+.join-page .jn-coffee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);column-gap:22px}
+.join-page .jn-coffee h3{grid-column:1 / -1}
+.join-page .jn-coffee .jn-white{align-self:start;width:calc(100% + 14px);margin-top:6px;rotate:4deg}
+.join-page .jn-stk--chai{top:-22px;right:4%;width:78px;rotate:9deg}
+.join-page .jn-laptop .jn-white{width:86%;margin-left:-68px;rotate:-3deg}
+.join-page .jn-laptop .jn-scrap{width:80%;margin:-22px 0 0 auto}
+.join-page .jn-laptop .jn-printouts{width:56%;margin:-20px 0 0 -30px;rotate:3deg}
+.join-page .jn-printouts::after{background:var(--tape-a)}
+.join-page .jn-laptop .jn-scrap .jn-to{margin-top:6px}
+
+body.editorial-page.join-page .cr .jn-scrap p.jn-why{margin-top:10px;font-weight:700}
+body.editorial-page.join-page .cr .jn-scrap p.jn-honest{margin-top:8px;font-size:17px;font-style:italic}
+body.editorial-page.join-page .cr .jn-firms li{line-height:1.3}
+.join-page .jn-firms li + li{margin-top:6px}
+.join-page .jn-firms span{display:block;font:400 17px/1.4 var(--serif)}
+
+/* the right page */
+.join-page .jn-torn{position:relative;z-index:1;width:calc(100% + 40px);max-width:none;margin:14px 0 0 -8px;rotate:1.5deg}
+.join-page .jn-notes .jn-scrap{width:min(100%,370px);margin:-22px 0 0 -14px}
+.join-page .jn-speak{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);column-gap:26px}
+.join-page .jn-speak h3{grid-column:1 / -1}
+.join-page .jn-speak .jn-white{align-self:start;rotate:-3deg}
+.join-page .jn-stk--mic{top:-12px;right:0;width:clamp(62px,7vw,92px);rotate:12deg}
+/* one strip of paper across both pages */
+body.editorial-page.join-page .cr .jn-book p.jn-strip{position:absolute;bottom:22px;left:50%;z-index:3;padding:12px 30px;background:var(--yellow);font:700 clamp(24px,2.6vw,32px)/1.25 var(--serif);translate:-50% 0;rotate:-1.6deg;box-shadow:0 8px 14px var(--shade)}
+
+/* ---------- 3 and 4. The doubts, as a chat on paper ---------- */
+.join-page .jn-chat{display:grid;gap:22px;max-width:860px;margin-inline:auto;list-style:none}
+body.editorial-page.join-page .cr .jn-chat li{justify-self:start;max-width:min(78%,520px);padding:16px 22px 18px;background:var(--card-c);color:var(--text) !important;box-shadow:0 10px 18px var(--shade);rotate:-.7deg}
+body.editorial-page.join-page .cr .jn-chat li.is-us{justify-self:end;background:var(--paper);color:var(--paper-ink) !important;rotate:.6deg}
+.join-page .jn-chat b{font:600 15px/1.4 var(--serif);opacity:.8}
+body.editorial-page.join-page .cr .jn-chat p{color:inherit !important;font-size:20px;line-height:1.5}
+.join-page .jn-chat strong{font-size:1.25em}
+
+/* ---------- The journey ---------- */
+.join-page .jn-story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;margin-top:48px}
+.join-page .jn-story .cr-polaroid{grid-area:1/1/2/8;rotate:-1.5deg}
+.join-page .jn-story .jn-scrap{grid-area:1/7/2/13;padding:34px 36px 30px;background:var(--paper);rotate:1deg}
+body.editorial-page.join-page .cr .jn-story p{color:var(--paper-ink) !important;font-size:19px;line-height:1.55}
+.join-page .jn-story p + p{margin-top:14px}
+body.editorial-page.join-page .cr .jn-story p.jn-nothing{font-size:24px;font-weight:700;line-height:1.4}
+.join-page .jn-story mark{padding:.02em .18em;background:var(--yellow);color:inherit}
+.join-page .jn-hurt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px 64px;margin-top:96px}
+body.editorial-page.join-page .cr .jn-hurt p.jn-big{margin-top:0}
+body.editorial-page.join-page .cr :is(.jn-hurt,.jn-maniacs) p:not(.jn-big,.jn-shout){margin-top:16px;font-size:19px;line-height:1.6}
+.join-page .jn-hurt .jn-pen{color:var(--text)}
+.join-page .jn-dusk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.join-page .jn-dusk .cr-polaroid{rotate:-2deg}
+.join-page .jn-dusk .cr-polaroid:nth-child(2){margin-top:44px;rotate:1.5deg}
+.join-page .jn-dusk .cr-polaroid:nth-child(3){margin-top:-12px;rotate:-1deg}
+.join-page .jn-dusk img{aspect-ratio:3/4}
+.join-page .jn-maniacs{max-width:860px;margin:96px 0 0 auto}
+.join-page .jn-maniacs .jn-shout{margin-top:10px}
+.join-page .jn-went{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:48px 32px;margin-top:104px}
+.join-page .jn-went > .jn-big{grid-column:1 / span 9}
+.join-page .jn-went .cr-polaroid{grid-column:span 5;rotate:-1.2deg}
+.join-page .jn-went .cr-polaroid:nth-of-type(even){rotate:1.4deg}
+.join-page .jn-went .cr-polaroid:nth-of-type(even)::after{background:var(--tape-a)}
+.join-page .jn-went .cr-polaroid:is(:nth-of-type(2),:nth-of-type(5)){grid-column:span 4}
+.join-page .jn-went .cr-polaroid:is(:nth-of-type(3),:nth-of-type(4)){grid-column:span 3}
+.join-page .jn-went .cr-polaroid:nth-of-type(7){grid-column:span 7}
+.join-page .jn-together{grid-column:span 5}
+body.editorial-page.join-page .cr .jn-together p:not(.jn-shout){color:var(--text) !important;font-size:clamp(20px,2vw,24px);line-height:1.5}
+body.editorial-page.join-page .cr .jn-together p.jn-shout{margin-top:12px;font-size:clamp(36px,3.8vw,50px)}
+
+/* ---------- 4. The end ---------- */
+.join-page .jn-end .jn-shout{margin:20px 0 12px}
+.join-page .jn-prints--trip{padding:0 0 23% 14%}
+.join-page .jn-prints--trip > :first-child{width:70%}
+.join-page .jn-prints--trip .jn-over{bottom:0;left:0;width:44%;rotate:-3deg}
+.join-page .jn-prints--trip .jn-over--2{top:9%;right:0;bottom:auto;left:auto;width:40%;rotate:5deg}
+
+@media (max-width:860px){
+  .join-page :is(.jn-hero,.jn-split,.jn-campus,.jn-gain){grid-template-columns:minmax(0,1fr)}
+  .join-page :is(.jn-hero .cr-intro,.jn-desk,.jn-split--flip .jn-prints){grid-area:auto}
+  .join-page .jn-prints .jn-over{left:-1%}
+  .join-page .jn-prints--trip .jn-over--2{right:0;left:auto}
+  .join-page .cr-join{padding-block:64px 72px}
+  .join-page .jn-tower{max-width:320px}
+  .join-page .jn-alumni{display:grid;grid-template-columns:minmax(0,1fr);margin-top:48px}
+  body.editorial-page.join-page .cr .jn-alumni li:nth-child(n){grid-column:1;padding:30px 20px 20px;gap:16px}
+  .join-page .jn-alumni img{width:56px}
+  .join-page .jn-trophies{justify-self:center;max-width:210px}
+  .join-page .jn-gain{gap:36px}
+  .join-page .jn-countless img{width:68px}
+  /* the book becomes one long page */
+  .join-page .jn-book{grid-template-columns:minmax(0,1fr);border-width:8px;background:repeating-linear-gradient(var(--paper) 0 calc(var(--rule) - 1px),var(--rule-blue) 0 var(--rule))}
+  .join-page .jn-page{padding:calc(1.2 * var(--rule)) 18px var(--rule)}
+  .join-page .jn-page:last-of-type{padding-bottom:calc(4 * var(--rule))}
+  .join-page .jn-book .cutout{--cutout-h:46px}
+  body.editorial-page.join-page .cr .jn-book h3.jn-do{font-size:26px !important}
+  .join-page .jn-laptop .jn-white{width:94%;margin-left:-8px}
+  .join-page .jn-laptop .jn-scrap{width:92%;margin-top:14px}
+  .join-page .jn-laptop .jn-printouts{width:74%;margin:16px 0 0 -6px}
+  .join-page .jn-torn{width:calc(100% + 16px);margin-left:-8px}
+  body.editorial-page.join-page .cr .jn-book p.jn-strip{padding:10px 18px;white-space:nowrap}
+}
+@media (max-width:560px){
+  .join-page :is(.jn-coffee,.jn-speak){display:block}
+  .join-page .jn-coffee .jn-white{width:84%;margin:20px 0 0 auto}
+
+  .join-page .jn-notes .jn-scrap{width:96%;margin:-10px 0 0 0}
+  .join-page .jn-speak .jn-white{width:78%;margin:6px 0 22px}
+}
+@media (max-width:860px){
+  body.editorial-page.join-page .cr .jn-chat li{max-width:88%}
+}
+@media (max-width:1100px){.join-page .cr img.jn-stk--chai{display:none}}
+@media (max-width:860px){
+  .join-page .jn-story{display:block;margin-top:36px}
+  .join-page .jn-story .jn-scrap{width:94%;margin:-24px 0 0 auto;padding:30px 22px 24px}
+  .join-page .jn-hurt{grid-template-columns:minmax(0,1fr);margin-top:64px}
+  .join-page .jn-dusk{gap:12px}
+  .join-page :is(.jn-maniacs,.jn-went){margin-top:72px}
+  .join-page .jn-went{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+  .join-page .jn-went :is(.jn-big,.jn-together,.cr-polaroid:nth-of-type(n)){grid-column:1 / -1}
+  .join-page .jn-went .cr-polaroid:is(:nth-of-type(3),:nth-of-type(4)){grid-column:span 1}
+}

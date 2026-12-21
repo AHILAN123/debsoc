@@ -22,9 +22,6 @@
 
   /* ---------- counts, taken from the cards on the page ---------- */
   root.querySelector('[data-count="entries"]').textContent = cards.length;
-  root.querySelector('[data-count="years"]').textContent = years.filter(function (y) {
-    return y.querySelector('.cr-card');
-  }).length;
 
   /* ---------- filter ---------- */
   var current = 'all';

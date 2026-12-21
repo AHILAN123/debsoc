@@ -11,3 +11,9 @@ nitmun.mp4
 
 # Local Claude Code skills (third-party)
 .claude/skills/
+
+# Join page: idea sheets and original photos stay on this computer. The site only uses the .webp copies.
+assets/images/join/*.jpeg
+assets/images/join/*.jpg
+assets/images/join/*.JPG
+assets/images/join/*.png
